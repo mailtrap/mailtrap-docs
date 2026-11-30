@@ -15,7 +15,9 @@ Attachments make each email larger. Large emails are slower to deliver and can l
 
 * Up to 5 files per campaign
 * Up to 5 MB for all files together
-* Allowed file types: PDF, PNG, JPG, GIF, WebP, TXT, CSV, ICS, DOCX, XLSX, PPTX
+* Allowed file types: PDF, PNG, JPG, GIF, WebP, TXT, ICS
+
+To send a document, a spreadsheet or a presentation, save it as a PDF first.
 
 Mailtrap checks the content of each file, not only its name. A file whose content does not match its extension is rejected. If the content is an allowed type but the extension is wrong, Mailtrap corrects the extension.
 
