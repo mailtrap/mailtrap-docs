@@ -1,5 +1,5 @@
 ---
-cover: ../.gitbook/assets/stripo-cover (1).png
+cover: ../.gitbook/assets/stripo-cover.png
 coverY: 0
 ---
 

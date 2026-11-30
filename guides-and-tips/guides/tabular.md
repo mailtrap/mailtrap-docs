@@ -1,5 +1,5 @@
 ---
-cover: ../.gitbook/assets/tabular-cover (1).png
+cover: ../.gitbook/assets/tabular-cover.png
 coverY: 0
 ---
 

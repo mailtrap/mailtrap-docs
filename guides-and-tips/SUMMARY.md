@@ -69,6 +69,7 @@
 * [Bolt.new](ai-powered/bolt-new.md)
 * [BuildAI](ai-powered/buildai.md)
 * [Claude](ai-powered/claude.md)
+* [Cline](ai-powered/cline.md)
 * [Codex](ai-powered/codex.md)
 * [Cursor](ai-powered/cursor.md)
 * [Devin AI (ex Windsurf)](ai-powered/windsurf.md)

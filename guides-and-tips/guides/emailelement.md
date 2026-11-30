@@ -1,5 +1,5 @@
 ---
-cover: ../.gitbook/assets/emailelement-cover (1).png
+cover: ../.gitbook/assets/emailelement-cover.png
 coverY: 0
 ---
 

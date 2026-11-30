@@ -377,7 +377,7 @@ Set `MAILER_DSN` per environment, so your development and staging servers send t
 
 ### Webhooks for Symfony
 
-Symfony Mailtrap Mailer includes a parser for Mailtrap [webhooks](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/webhooks). It verifies the signature of each request and turns Mailtrap events into Symfony's mailer events.
+Symfony Mailtrap Mailer includes a parser for Mailtrap [webhooks](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/general/webhooks). It verifies the signature of each request and turns Mailtrap events into Symfony's mailer events.
 
 {% hint style="warning" %}
 Only these versions always check the signature:
@@ -487,7 +487,7 @@ Symfony passes each event to your consumer through Symfony Messenger. If your ap
 * Before Symfony 8.2, Symfony Mailtrap Mailer can't send Mailtrap email templates. Neither can the `mailtrap+sdk` transport, which requires an HTML or text body. Use the SDK client instead.
 * Batch sending isn't available through Symfony Mailer. Use the SDK client's `batchSend()`.
 * An email can have one category. Symfony Mailtrap Mailer throws an error if you add a second `TagHeader`.
-* The webhook parser accepts only the JSON payload format and the Mailtrap events listed in the Webhooks for Symfony section. If a request contains an event it doesn't know, it rejects the whole request, and Mailtrap ends up pausing the webhook, as described in [Troubleshooting](#troubleshooting).
+* The webhook parser accepts only the JSON payload format and the Mailtrap events listed in the Webhooks for Symfony section. If a request contains an event it doesn't know, it rejects the whole request, and Mailtrap ends up pausing the webhook, as described in [Troubleshooting](symfony.md#troubleshooting).
 * Neither bridge receives inbound email.
 
 ### Troubleshooting
@@ -514,6 +514,6 @@ The sender address doesn't use a verified sending domain. Make sure every `from`
 
 * **Mailtrap paused your webhook**
 
-Mailtrap [retries](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/webhooks#retry-schedule) every batch the parser rejects. If all retries fail, it pauses the webhook and notifies you by email. The parser rejects a batch when its signature doesn't match `MAILTRAP_WEBHOOK_SECRET`, for example after you reset the Signing Secret in Mailtrap, or when it contains an event the parser doesn't know. Fix the cause, then resume the webhook in Mailtrap.
+Mailtrap [retries](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/general/webhooks#retry-schedule) every batch the parser rejects. If all retries fail, it pauses the webhook and notifies you by email. The parser rejects a batch when its signature doesn't match `MAILTRAP_WEBHOOK_SECRET`, for example after you reset the Signing Secret in Mailtrap, or when it contains an event the parser doesn't know. Fix the cause, then resume the webhook in Mailtrap.
 
 If you need help with your Symfony integration, contact our support team at **support@mailtrap.io**.

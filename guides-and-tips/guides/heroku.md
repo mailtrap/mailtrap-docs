@@ -1,5 +1,5 @@
 ---
-cover: ../.gitbook/assets/heroku-cover (1).png
+cover: ../.gitbook/assets/heroku-cover.png
 coverY: 0
 ---
 
