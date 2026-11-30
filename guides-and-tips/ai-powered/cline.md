@@ -2,6 +2,8 @@
 description: >-
   Learn how to integrate Mailtrap with Cline using the Mailtrap MCP server to
   send emails directly from your editor with simple AI prompts.
+cover: ../.gitbook/assets/cline-cover.png
+coverY: 0
 ---
 
 # Cline
