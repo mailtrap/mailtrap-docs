@@ -19,7 +19,10 @@ Attachments make each email larger. Large emails are slower to deliver and can l
 
 To send a document, a spreadsheet or a presentation, save it as a PDF first.
 
-Mailtrap checks the content of each file, not only its name. A file whose content does not match its extension is rejected. If the content is an allowed type but the extension is wrong, Mailtrap corrects the extension.
+Mailtrap checks the content of each file, not only its name:
+
+* If the content is an allowed type but the extension is wrong, Mailtrap corrects the extension.
+* If the content is not an allowed type, Mailtrap rejects the file, even when its name ends in an allowed extension.
 
 ## Add files to a campaign
 
