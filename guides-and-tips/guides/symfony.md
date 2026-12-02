@@ -19,7 +19,7 @@ Integrate Mailtrap with Symfony apps and projects to send and test emails using 
 Mailtrap can be integrated with Symfony apps and projects for email sending and testing. You can connect it in three ways:
 
 * **Symfony Mailtrap Mailer (recommended)**: Symfony's own `symfony/mailtrap-mailer` bridge, available in Symfony 7.2 and later. It needs no service registration, maps Symfony's standard tag and metadata headers to Mailtrap categories and custom variables, and includes a webhook parser.
-* **SDK integration**: the Symfony bridge in the [Mailtrap PHP SDK](https://github.com/mailtrap/mailtrap-php) adds a `mailtrap+sdk` transport to Symfony Mailer. Use it on Symfony 6.0 to 7.1, or when your app also needs the Mailtrap API client for templates, batch sending, or contacts.
+* **SDK integration**: the Symfony bridge in the [Mailtrap PHP SDK](https://github.com/mailtrap/mailtrap-php) adds a `mailtrap+sdk` transport to Symfony Mailer. Use it on Symfony 6.0 to 7.1, or when your app also needs the Mailtrap API client for batch sending, contacts, or templates before Symfony 8.2.
 * **SMTP integration**: Symfony Mailer's built-in SMTP transport with your Mailtrap SMTP credentials. It needs no extra package and works on any Symfony version, including those before 6.0.
 
 #### Which integration to use
@@ -139,7 +139,7 @@ If your app uses Symfony Messenger, Mailer sends emails asynchronously by defaul
 
 #### Send with a remote template
 
-In Symfony 8.2 and later, Symfony Mailtrap Mailer can send a [Mailtrap email template](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/general/email-templates) through `MailerInterface`. Use `RemoteTemplateEmail` with the template's UUID and variables. You'll find the UUID in the template's **Integration** tab:
+On Symfony 8.2 and later, Symfony Mailtrap Mailer can send a [Mailtrap email template](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/general/email-templates) through `MailerInterface`. Use `RemoteTemplateEmail` with the template's UUID and variables. You'll find the UUID in the template's **Integration** tab:
 
 ```php
 use Symfony\Component\Mailer\RemoteTemplateEmail;
@@ -154,12 +154,10 @@ $email = (new RemoteTemplateEmail())
 $mailer->send($email);
 ```
 
-The template defines the subject, the body, and the category. You can still add custom variables with `MetadataHeader`.
-
-`RemoteTemplateEmail` works with the `mailtrap+api` and `mailtrap+sandbox` schemes. The `mailtrap+smtp`, `smtp`, and `mailtrap+sdk` transports throw an error instead of sending it.
+`RemoteTemplateEmail` works with the `mailtrap+api` and `mailtrap+sandbox` schemes. The `mailtrap+smtp`, `smtp`, and `mailtrap+sdk` transports throw an error. You can add custom variables with `MetadataHeader`.
 
 {% hint style="info" %}
-Don't set a subject, a category (`TagHeader`), or a text or HTML body on a `RemoteTemplateEmail`. Symfony throws an error if you add them.
+Don't set a subject, a category (`TagHeader`), or a text or HTML body on a `RemoteTemplateEmail`. The template defines them, and Symfony throws an error if you add them.
 {% endhint %}
 
 #### SDK integration
@@ -239,7 +237,7 @@ Each email can have one category. Custom variables are limited to 1,000 bytes pe
 
 #### Send with an email template
 
-The `mailtrap+sdk` transport requires an HTML or text body. To send a [Mailtrap email template](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/general/email-templates), use the SDK client directly. On Symfony 8.2 and later, you can also send it through Symfony Mailtrap Mailer with a `mailtrap+api` or `mailtrap+sandbox` DSN, as shown in [Send with a remote template](symfony.md#send-with-a-remote-template). The `mailtrap+sdk` transport can't send it.
+The `mailtrap+sdk` transport requires an HTML or text body, so it can't send a [Mailtrap email template](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/general/email-templates). Use the SDK client directly, or, on Symfony 8.2 and later, Symfony Mailtrap Mailer with a `mailtrap+api` or `mailtrap+sandbox` DSN, as shown in [Send with a remote template](symfony.md#send-with-a-remote-template).
 
 * Add your API token to the `.env` file:
 
@@ -442,16 +440,7 @@ framework:
                 secret: '%env(MAILTRAP_WEBHOOK_SECRET)%'
 ```
 
-In Symfony 8.2 and later, the Webhook component has its own top-level `webhook` key, and `framework.webhook` is an alias of it. Symfony Flex creates `config/packages/webhook.yaml` with that key, so you can add `routing` under it instead:
-
-```yaml
-webhook:
-    # ...
-    routing:
-        mailtrap:
-            service: 'mailer.webhook.request_parser.mailtrap'
-            secret: '%env(MAILTRAP_WEBHOOK_SECRET)%'
-```
+On Symfony 8.2 and later, `framework.webhook` is an alias of a top-level `webhook` key, which Symfony Flex adds to `config/packages/webhook.yaml`. You can put the same `routing` entries under that key instead.
 
 * In Mailtrap, go to **Webhooks**, click **Create New Webhook**, and set:
   * **Webhook URL**: `https://yoursite.example.com/webhook/mailtrap`
@@ -520,8 +509,7 @@ Symfony passes each event to your consumer through Symfony Messenger. If your ap
 ### Known limits
 
 * The `mailtrap+smtp` scheme always connects to `live.smtp.mailtrap.io` and ignores the host in the DSN, so it can't send through the Bulk Stream. Use `mailtrap+api` with the bulk host, or the `smtp` scheme with `bulk.smtp.mailtrap.io`, instead.
-* Before Symfony 8.2, Symfony Mailtrap Mailer can't send Mailtrap email templates. The `mailtrap+sdk` transport can't send them on any Symfony version: it requires an HTML or text body. Use the SDK client instead.
-* On Symfony 8.2 and later, Symfony Mailtrap Mailer sends templates only through the `mailtrap+api` and `mailtrap+sandbox` schemes. The `mailtrap+smtp` scheme can't send a `RemoteTemplateEmail`.
+* Symfony Mailtrap Mailer sends Mailtrap email templates only on Symfony 8.2 and later, and only through the `mailtrap+api` and `mailtrap+sandbox` schemes, not `mailtrap+smtp`. The `mailtrap+sdk` transport can't send them on any version, because it requires an HTML or text body. Use the SDK client instead.
 * Batch sending isn't available through Symfony Mailer. Use the SDK client's `batchSend()`.
 * An email can have one category. Symfony Mailtrap Mailer throws an error if you add a second `TagHeader`.
 * The webhook parser accepts only the JSON payload format and the Mailtrap events listed in the Webhooks for Symfony section. If a request contains an event it doesn't know, it rejects the whole request, and Mailtrap ends up pausing the webhook, as described in [Troubleshooting](symfony.md#troubleshooting).
