@@ -6,7 +6,7 @@
 
 * [.NET](sdk/dotnet-integration.md)
 * [Elixir](sdk/elixir-integration.md)
-* [Go](sdk/go-integration.md)
+* [Gom](sdk/go-integration.md)
 * [Java](sdk/java-integration.md)
 * [Node.js](sdk/nodejs-integration.md)
 * [Perl](sdk/perl-integration.md)
