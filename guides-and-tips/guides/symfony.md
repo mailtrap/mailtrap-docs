@@ -139,7 +139,9 @@ If your app uses Symfony Messenger, Mailer sends emails asynchronously by defaul
 
 #### Send with a remote template
 
-On Symfony 8.2 and later, Symfony Mailtrap Mailer can send a [Mailtrap email template](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/general/email-templates) through `MailerInterface`. Use `RemoteTemplateEmail` with the template's UUID and variables. You'll find the UUID in the template's **Integration** tab:
+From `symfony/mailtrap-mailer` 8.2, which requires Symfony 8.2 or later, Symfony Mailtrap Mailer can send a [Mailtrap email template](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/general/email-templates) through `MailerInterface`. Upgrade the bridge together with `symfony/mailer`. The 8.1 bridge also installs next to `symfony/mailer` 8.2, and then the `mailtrap+api` transport throws an error saying it doesn't support emails rendered from a remote template.
+
+Use `RemoteTemplateEmail` with the template's UUID and variables. You'll find the UUID in the template's **Integration** tab:
 
 ```php
 use Symfony\Component\Mailer\RemoteTemplateEmail;
@@ -211,6 +213,8 @@ framework:
     mailer:
         dsn: '%env(MAILER_DSN)%'
 ```
+
+On Symfony 8.2 and later, `framework.mailer` is an alias of a top-level `mailer` key, which Symfony Flex adds to `config/packages/mailer.yaml` with the same `dsn` entry.
 
 #### Categories and custom variables
 
