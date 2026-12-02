@@ -8,13 +8,13 @@ icon: code
 
 {% if visitor.claims.unsigned.region != "eu" %}
 {% hint style="info" %}
-Examples show hosts for the **Global** region. Is your account in the EU region? <a href="?visitor.region=eu" class="button secondary">Show EU hosts</a>
+Examples show hosts for the **Global** region. Is your account in the EU region? <a href="https://docs.mailtrap.io/developers?visitor.region=eu" class="button secondary">Show EU hosts</a>
 {% endhint %}
 {% endif %}
 
 {% if visitor.claims.unsigned.region == "eu" %}
 {% hint style="info" %}
-Examples show hosts for the **EU** region where they can. API reference pages and SDK examples still show Global hosts: use `eu.mailtrap.io`, `send.api.eu.mailtrap.io`, `bulk.api.eu.mailtrap.io` and `sandbox.api.eu.mailtrap.io` instead. <a href="?visitor.region=global" class="button secondary">Show Global hosts</a>
+Examples show hosts for the **EU** region where they can. API reference pages and SDK examples still show Global hosts: use `eu.mailtrap.io`, `send.api.eu.mailtrap.io`, `bulk.api.eu.mailtrap.io` and `sandbox.api.eu.mailtrap.io` instead. <a href="https://docs.mailtrap.io/developers?visitor.region=global" class="button secondary">Show Global hosts</a>
 {% endhint %}
 {% endif %}
 
