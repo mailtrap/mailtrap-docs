@@ -1,0 +1,20 @@
+guides-and-tips/guides/symfony.md
+  s_a66f9ad93f741a::t_67e22bab09d854 142-144
+  s_a66f9ad93f741a::t_25c7fd52b0c6d4 217-218
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "bf33a022f72aacc71cbb993ea4ccca8de312f7f1",
+  "prompts": {},
+  "sessions": {
+    "s_a66f9ad93f741a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a5bd5d23-499e-411d-8281-c7ff7ae054ae",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Maciej Walusiak <maciej.walusiak@railsware.com>"
+    }
+  }
+}
