@@ -97,3 +97,9 @@ API integration can be used with any PHP framework or library that supports HTTP
 <div align="left" data-with-frame="true"><img src="../.gitbook/assets/mailtrap-php-api-integration.png" alt="" width="563"></div>
 
 Read more about API integration [here](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/email-live-sending/setup/api-integration).
+
+### Inbound Email for PHP
+
+To integrate Inbound Email for PHP, open your inbox and use the configuration available among **Code samples**.
+
+<figure><img src="../.gitbook/assets/Screenshot 2026-12-01 at 20.14.02.png" alt=""><figcaption></figcaption></figure>
