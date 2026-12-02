@@ -139,7 +139,7 @@ If your app uses Symfony Messenger, Mailer sends emails asynchronously by defaul
 
 #### Send with a remote template
 
-From `symfony/mailtrap-mailer` 8.2, which requires Symfony 8.2 or later, Symfony Mailtrap Mailer can send a [Mailtrap email template](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/general/email-templates) through `MailerInterface`. Upgrade the bridge together with `symfony/mailer`. The 8.1 bridge also installs next to `symfony/mailer` 8.2, and then the `mailtrap+api` transport throws an error saying it doesn't support emails rendered from a remote template.
+On Symfony 8.2 and later, Symfony Mailtrap Mailer can send a [Mailtrap email template](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/general/email-templates) through `MailerInterface`. It needs `symfony/mailtrap-mailer` 8.2 or later, so upgrade the bridge together with `symfony/mailer`.
 
 Use `RemoteTemplateEmail` with the template's UUID and variables. You'll find the UUID in the template's **Integration** tab:
 
@@ -156,7 +156,7 @@ $email = (new RemoteTemplateEmail())
 $mailer->send($email);
 ```
 
-`RemoteTemplateEmail` works with the `mailtrap+api` and `mailtrap+sandbox` schemes. The `mailtrap+smtp`, `smtp`, and `mailtrap+sdk` transports throw an error. You can add custom variables with `MetadataHeader`.
+`RemoteTemplateEmail` works with the `mailtrap+api` and `mailtrap+sandbox` schemes. Other transports throw a "transport does not support sending emails rendered from a remote template" error: `mailtrap+smtp`, `smtp`, `mailtrap+sdk`, and `mailtrap+api` from a `symfony/mailtrap-mailer` version before 8.2, which still installs next to `symfony/mailer` 8.2. You can add custom variables with `MetadataHeader`.
 
 {% hint style="info" %}
 Don't set a subject, a category (`TagHeader`), or a text or HTML body on a `RemoteTemplateEmail`. The template defines them, and Symfony throws an error if you add them.
@@ -214,7 +214,7 @@ framework:
         dsn: '%env(MAILER_DSN)%'
 ```
 
-On Symfony 8.2 and later, `framework.mailer` is an alias of a top-level `mailer` key, which Symfony Flex adds to `config/packages/mailer.yaml` with the same `dsn` entry.
+On Symfony 8.2 and later, Symfony Flex writes the same `dsn` entry under a top-level `mailer` key in `config/packages/mailer.yaml`. `framework.mailer` is an alias of that key, so either form works.
 
 #### Categories and custom variables
 
@@ -513,7 +513,7 @@ Symfony passes each event to your consumer through Symfony Messenger. If your ap
 ### Known limits
 
 * The `mailtrap+smtp` scheme always connects to `live.smtp.mailtrap.io` and ignores the host in the DSN, so it can't send through the Bulk Stream. Use `mailtrap+api` with the bulk host, or the `smtp` scheme with `bulk.smtp.mailtrap.io`, instead.
-* Symfony Mailtrap Mailer sends Mailtrap email templates only on Symfony 8.2 and later, and only through the `mailtrap+api` and `mailtrap+sandbox` schemes, not `mailtrap+smtp`. The `mailtrap+sdk` transport can't send them on any version, because it requires an HTML or text body. Use the SDK client instead.
+* Symfony Mailtrap Mailer sends Mailtrap email templates only with `symfony/mailtrap-mailer` 8.2 or later, and only through the `mailtrap+api` and `mailtrap+sandbox` schemes, not `mailtrap+smtp`. The `mailtrap+sdk` transport can't send them on any version, because it requires an HTML or text body. Use the SDK client instead.
 * Batch sending isn't available through Symfony Mailer. Use the SDK client's `batchSend()`.
 * An email can have one category. Symfony Mailtrap Mailer throws an error if you add a second `TagHeader`.
 * The webhook parser accepts only the JSON payload format and the Mailtrap events listed in the Webhooks for Symfony section. If a request contains an event it doesn't know, it rejects the whole request, and Mailtrap ends up pausing the webhook, as described in [Troubleshooting](symfony.md#troubleshooting).
