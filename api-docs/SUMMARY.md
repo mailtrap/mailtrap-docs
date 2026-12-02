@@ -17,7 +17,7 @@
     spec:
       ref:
         kind: openapi
-        spec: email-sending-transactional
+        spec: v1-email-sending-transactional
   ```
 * ```yaml
   type: builtin:openapi
@@ -29,7 +29,7 @@
     spec:
       ref:
         kind: openapi
-        spec: email-sending-bulk
+        spec: v1-email-sending-bulk
   ```
 * ```yaml
   type: builtin:openapi
@@ -41,7 +41,7 @@
     spec:
       ref:
         kind: openapi
-        spec: email-sending
+        spec: v1-email-sending
   ```
 
 ## Email Sandbox
@@ -56,7 +56,7 @@
     spec:
       ref:
         kind: openapi
-        spec: sandbox-sending
+        spec: v1-sandbox-sending
   ```
 * ```yaml
   type: builtin:openapi
@@ -68,7 +68,7 @@
     spec:
       ref:
         kind: openapi
-        spec: sandbox
+        spec: v1-sandbox
   ```
 
 ## Email Marketing
@@ -83,7 +83,7 @@
     spec:
       ref:
         kind: openapi
-        spec: contacts
+        spec: v1-contacts
   ```
 * ```yaml
   type: builtin:openapi
@@ -95,7 +95,7 @@
     spec:
       ref:
         kind: openapi
-        spec: email-campaigns
+        spec: v1-email-campaigns
   ```
 
 ## Inbound
@@ -110,7 +110,7 @@
     spec:
       ref:
         kind: openapi
-        spec: inbound
+        spec: v1-inbound
   ```
 
 ## Templates
@@ -125,7 +125,7 @@
     spec:
       ref:
         kind: openapi
-        spec: templates
+        spec: v1-templates
   ```
 
 ## Account Management
@@ -140,5 +140,5 @@
     spec:
       ref:
         kind: openapi
-        spec: account-management
+        spec: v1-account-management
   ```
