@@ -103,3 +103,9 @@ Read more about API integration [here](https://app.gitbook.com/s/S3xyr7ba7aGO19r
 To integrate Inbound Email for PHP, open your inbox and use the configuration available among **Code samples**.
 
 <div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-01 at 20.14.02.png" alt=""><figcaption></figcaption></figure></div>
+
+### Inbound Email for PHP
+
+To integrate Inbound Email for PHP, open your inbox and use the configuration available among **Code samples**.
+
+<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-02 at 13.47.10.png" alt=""><figcaption></figcaption></figure></div>

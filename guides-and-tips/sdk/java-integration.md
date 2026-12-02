@@ -133,3 +133,9 @@ API integration can be used with any Java framework or library that supports HTT
 <div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-02 at 11.47.04.png" alt=""><figcaption></figcaption></figure></div>
 
 Read more about API integration [here](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/email-live-sending/setup/api-integration).
+
+### Inbound Email for Java
+
+To integrate Inbound Email for Java, open your inbox and use the configuration available among **Code samples**.
+
+<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-02 at 13.15.03.png" alt=""><figcaption></figcaption></figure></div>

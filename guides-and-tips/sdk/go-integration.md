@@ -6,7 +6,7 @@ cover: ../.gitbook/assets/go-cover.png
 coverY: 0
 ---
 
-# Gom
+# Go
 
 <a href="https://github.com/mailtrap/mailtrap-go" class="button primary">Mailtrap Go SDK on GitHub</a>
 
@@ -135,3 +135,9 @@ API integration can be used with any Go framework or library that supports HTTP 
 <div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-02 at 12.25.56.png" alt=""><figcaption></figcaption></figure></div>
 
 Read more about API integration [here](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/email-live-sending/setup/api-integration).
+
+### Inbound Email for Go
+
+To integrate Inbound Email for Go, open your inbox and use the configuration available among **Code samples**.
+
+<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-02 at 13.13.26 (1).png" alt=""><figcaption></figcaption></figure></div>

@@ -90,3 +90,9 @@ API integration can be used with any .NET programming language or library that s
 <div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-02 at 11.43.42.png" alt=""><figcaption></figcaption></figure></div>
 
 Read more about API integration [here](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/email-live-sending/setup/api-integration).
+
+### Inbound Email for .NET
+
+To integrate Inbound Email for .NET, open your inbox and use the configuration available among **Code samples**.
+
+<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-02 at 13.11.16.png" alt=""><figcaption></figcaption></figure></div>

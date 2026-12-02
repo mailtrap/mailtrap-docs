@@ -35,3 +35,9 @@ For more details, refer to the [API documentation](https://api-docs.mailtrap.io/
 <div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-02 at 12.15.41 (2).png" alt=""><figcaption></figcaption></figure></div>
 
 Read more about API integration in the [here](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/email-live-sending/setup/api-integration).
+
+### Inbound Email for Perl
+
+To integrate Inbound Email for Perl, open your inbox and use the configuration available among **Code samples**.
+
+<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-02 at 13.13.26 (2).png" alt=""><figcaption></figcaption></figure></div>

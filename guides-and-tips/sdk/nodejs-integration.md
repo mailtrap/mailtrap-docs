@@ -93,3 +93,9 @@ API integration can be used with any Node.js framework or library that supports 
 <div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-02 at 12.42.01.png" alt=""><figcaption></figcaption></figure></div>
 
 Read more about API integration in the [Email Live Sending - API Integration](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/email-live-sending/setup/api-integration) article.
+
+### Inbound Email for Node.js
+
+To integrate Inbound Email for Node.js, open your inbox and use the configuration available among **Code samples**.
+
+<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-02 at 13.16.41.png" alt=""><figcaption></figcaption></figure></div>
