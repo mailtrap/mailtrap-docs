@@ -1,0 +1,32 @@
+# GitBook commits edits of the Developers space straight to main, so the EU copy is rebuilt after
+# every push that touches api-docs/ rather than checked in a pull request.
+name: Build EU API docs
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'api-docs/**'
+      - 'scripts/build-eu-api-docs.mjs'
+
+concurrency: ${{ github.workflow }}
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node scripts/build-eu-api-docs.mjs
+      - name: Commit api-docs-eu when it changed
+        run: |
+          git add api-docs-eu
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rebuild EU API docs"
+          git push
