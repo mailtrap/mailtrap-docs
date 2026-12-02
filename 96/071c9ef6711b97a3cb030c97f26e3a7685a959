@@ -1,0 +1,21 @@
+api-docs-eu/SUMMARY.md
+  s_10283f368a61f9::t_83e559aa8fac6c 20,32,44,59,71,86,98,113,128,143
+api-docs/SUMMARY.md
+  s_10283f368a61f9::t_a7ca28f3f43f8d 20,32,44,59,71,86,98,113,128,143
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "96071c9ef6711b97a3cb030c97f26e3a7685a959",
+  "prompts": {},
+  "sessions": {
+    "s_10283f368a61f9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "66a836e2-1b6f-427b-bf8e-0b5c799e8e6b",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Volodymyr Pihol <volodymyr.pihol@railsware.com>"
+    }
+  }
+}
