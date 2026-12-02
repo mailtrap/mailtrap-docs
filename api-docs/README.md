@@ -6,6 +6,18 @@ icon: code
 
 # Overview
 
+{% if visitor.claims.unsigned.region != "eu" %}
+{% hint style="info" %}
+Examples show hosts for the **Global** region. Is your account in the EU region? <a href="?visitor.region=eu" class="button secondary">Show EU hosts</a>
+{% endhint %}
+{% endif %}
+
+{% if visitor.claims.unsigned.region == "eu" %}
+{% hint style="info" %}
+Examples show hosts for the **EU** region where they can. API reference pages and SDK examples still show Global hosts: use `eu.mailtrap.io`, `send.api.eu.mailtrap.io`, `bulk.api.eu.mailtrap.io` and `sandbox.api.eu.mailtrap.io` instead. <a href="?visitor.region=global" class="button secondary">Show Global hosts</a>
+{% endhint %}
+{% endif %}
+
 Welcome to the Mailtrap API documentation. Our APIs provide comprehensive access to email sending, testing, contact management, and account administration features.
 
 The Mailtrap API follows REST principles. Authenticated users can interact with any endpoint using standard HTTP methods. All requests must be sent over HTTPS, as TLS encryption is enforced.
@@ -65,8 +77,15 @@ Endpoints for programmatic management of account details and access permissions.
 {% step %}
 **Get API Credentials**
 
+{% if visitor.claims.unsigned.region != "eu" %}
 1. Navigate to [API Tokens](https://mailtrap.io/settings/api-tokens).
 2. Generate a new API token with the required permissions.
+{% endif %}
+
+{% if visitor.claims.unsigned.region == "eu" %}
+1. Navigate to [API Tokens](https://eu.mailtrap.io/settings/api-tokens).
+2. Generate a new API token with the required permissions.
+{% endif %}
 
 {% hint style="info" %}
 You must have a [verified domain](https://docs.mailtrap.io/email-api-smtp/setup/sending-domain) to send emails.
@@ -165,7 +184,43 @@ mix deps.get
 
 Below are minimal examples for sending an email:
 
+{% if visitor.claims.unsigned.region == "eu" %}
+{% hint style="warning" %}
+The SDKs send to the Global region. For an EU account use the cURL example until the SDKs can target the EU region.
+{% endhint %}
+{% endif %}
+
 {% tabs %}
+{% tab title="cURL" %}
+{% if visitor.claims.unsigned.region != "eu" %}
+```bash
+curl -X POST https://send.api.mailtrap.io/api/send \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "from": {"email": "sender@example.com", "name": "Mailtrap Test"},
+    "to": [{"email": "recipient@example.com"}],
+    "subject": "Hello from Mailtrap",
+    "text": "Plain text body"
+  }'
+```
+{% endif %}
+
+{% if visitor.claims.unsigned.region == "eu" %}
+```bash
+curl -X POST https://send.api.eu.mailtrap.io/api/send \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "from": {"email": "sender@example.com", "name": "Mailtrap Test"},
+    "to": [{"email": "recipient@example.com"}],
+    "subject": "Hello from Mailtrap",
+    "text": "Plain text body"
+  }'
+```
+{% endif %}
+{% endtab %}
+
 {% tab title="Node.js" %}
 ```javascript
 import { MailtrapClient } from "mailtrap";
@@ -390,7 +445,7 @@ Best suited for real-time, one-to-one emails triggered by user actions, such as:
 
 **Endpoint**:
 
-`https://send.api.mailtrap.io/api/send`
+<code class="expression">visitor.claims.unsigned.region == "eu" ? "https://send.api.eu.mailtrap.io/api/send" : "https://send.api.mailtrap.io/api/send"</code>
 
 #### Bulk stream
 
@@ -403,7 +458,7 @@ Optimized for high-volume marketing and promotional campaigns, including:
 
 **Endpoint**:
 
-`https://bulk.api.mailtrap.io/api/send`
+<code class="expression">visitor.claims.unsigned.region == "eu" ? "https://bulk.api.eu.mailtrap.io/api/send" : "https://bulk.api.mailtrap.io/api/send"</code>
 
 #### Batch sending
 
@@ -417,9 +472,9 @@ Send up to **500** **emails** in a single API call. Useful for:
 **Endpoints**:
 
 * Transactional:\
-  `https://send.api.mailtrap.io/api/batch`
+  <code class="expression">visitor.claims.unsigned.region == "eu" ? "https://send.api.eu.mailtrap.io/api/batch" : "https://send.api.mailtrap.io/api/batch"</code>
 * Bulk:\
-  `https://bulk.api.mailtrap.io/api/batch`
+  <code class="expression">visitor.claims.unsigned.region == "eu" ? "https://bulk.api.eu.mailtrap.io/api/batch" : "https://bulk.api.mailtrap.io/api/batch"</code>
 
 ### Testing with Email Sandbox
 
@@ -427,7 +482,43 @@ Before going to production, test your email integration using **Email Sandbox**.
 
 We recommend using environment variables to manage the switch between Sandbox and Production modes.
 
+{% if visitor.claims.unsigned.region == "eu" %}
+{% hint style="warning" %}
+The SDKs send to the Global region. For an EU account use the cURL example until the SDKs can target the EU region.
+{% endhint %}
+{% endif %}
+
 {% tabs %}
+{% tab title="cURL" %}
+{% if visitor.claims.unsigned.region != "eu" %}
+```bash
+curl -X POST https://sandbox.api.mailtrap.io/api/send/YOUR_SANDBOX_ID \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "from": {"email": "sender@example.com", "name": "Mailtrap Test"},
+    "to": [{"email": "recipient@example.com"}],
+    "subject": "Hello from Mailtrap Sandbox",
+    "text": "Plain text body"
+  }'
+```
+{% endif %}
+
+{% if visitor.claims.unsigned.region == "eu" %}
+```bash
+curl -X POST https://sandbox.api.eu.mailtrap.io/api/send/YOUR_SANDBOX_ID \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "from": {"email": "sender@example.com", "name": "Mailtrap Test"},
+    "to": [{"email": "recipient@example.com"}],
+    "subject": "Hello from Mailtrap Sandbox",
+    "text": "Plain text body"
+  }'
+```
+{% endif %}
+{% endtab %}
+
 {% tab title="Node.js" %}
 Requires the Mailtrap Node.js SDK 6.2.0 or later.
 
@@ -624,5 +715,5 @@ To find your **Sandbox ID**:
 1. Open your Sandbox in Mailtrap.
 2. Copy the ID from the Sandbox URL.
 
-**Example**: `https://mailtrap.io/sandboxes/2564102`\
+**Example**: <code class="expression">visitor.claims.unsigned.region == "eu" ? "https://eu.mailtrap.io/sandboxes/2564102" : "https://mailtrap.io/sandboxes/2564102"</code>\
 Sandbox ID: **2564102**
