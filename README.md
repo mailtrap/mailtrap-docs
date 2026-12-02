@@ -49,3 +49,15 @@ Changes are previewed through GitBook's integration. For immediate feedback, you
 ## License
 
 This documentation is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+## EU API docs
+
+`api-docs-eu/` is the Developers space for accounts in the EU region. It is generated from `api-docs/`: EU hosts,
+the `-eu` OpenAPI specs, links to `/developers/eu`, and only the code examples that name the API host (cURL). Edit
+`api-docs/` only, then regenerate and commit the result:
+
+```bash
+node scripts/build-eu-api-docs.mjs
+```
+
+CI fails when `api-docs-eu/` does not match the generator's output.

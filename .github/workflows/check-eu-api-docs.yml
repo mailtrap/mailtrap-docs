@@ -1,0 +1,39 @@
+name: Check EU API docs
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'api-docs/**'
+      - 'api-docs-eu/**'
+      - 'scripts/build-eu-api-docs.mjs'
+      - '.github/workflows/check-eu-api-docs.yml'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'api-docs/**'
+      - 'api-docs-eu/**'
+      - 'scripts/build-eu-api-docs.mjs'
+      - '.github/workflows/check-eu-api-docs.yml'
+
+jobs:
+  check:
+    name: Check that api-docs-eu is up to date
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Check that api-docs-eu is up to date
+        run: |
+          node scripts/build-eu-api-docs.mjs
+          git add -N api-docs-eu
+          git diff --exit-code -- api-docs-eu || {
+            echo "::error::api-docs-eu is stale. Run 'node scripts/build-eu-api-docs.mjs' and commit the result."
+            exit 1
+          }
