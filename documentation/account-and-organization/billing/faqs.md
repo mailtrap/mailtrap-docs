@@ -18,6 +18,10 @@ All plans are based on the plans' limits. For example, Email Sandbox plans give 
 
 When you exhaust your Email Live Sending plan's monthly sending volume, any additional emails you send are counted as overage and billed separately.
 
+{% hint style="info" %}
+When you hit limit on Email Sandbox or Email Marketing plans, you'll need to upgrade to send more. We'll also send you an email notifying you upfront.
+{% endhint %}
+
 Overage lets you send a limited number of extra emails beyond your plan’s monthly sending limit, giving you extra flexibility. Each plan sets a maximum on these additional emails since it's not intended to be used as an extended allowance.
 
 The overage bill is calculated and added to your invoice separately. For example, if you have a Basic 10K plan and you sent 12K emails during the month, your invoice will include:
@@ -27,7 +31,7 @@ The overage bill is calculated and added to your invoice separately. For example
 
 The price for every additional 1,000 emails varies depending on the plan. You can check detailed information on [our pricing page](https://mailtrap.io/pricing/).
 
-You’ll get notified via email as you use 80%, 90%, and 100% of your overage limit. Once your overage limit is used up, further emails will be rejected. If an overage payment fails, you can't use any more overage until you pay the outstanding balance. You can pay it at any time from Billing Overview. For details, see Payment issues.
+You’ll get notified via email as you use 80%, 90%, and 100% of your overage limit. Once your overage limit is used up, further emails will be rejected. If an overage payment fails, you can't use any more overage until you pay the outstanding balance. You can pay it at any time from Billing Overview. For details, see [Payment issues](https://docs.mailtrap.io/account-and-organization/billing/payment-issues).
 
 {% hint style="info" %}
 If you anticipate higher or recurring spikes in sending volume, consider upgrading to a higher plan or contact customer support for more information.
@@ -56,7 +60,7 @@ On your next regular billing date (August 10), you will be billed for:
 
 * The full price of the Business 100K plan;
 * The overage amount for 22K emails.
-  * You were paying a prorated amount for 88K emails during the upgrade, so the overage will be 110K (actual sent emails) - 88K (paid during the upgrade) = 22K)
+  * You were paying a prorated amount for 88K emails during the upgrade, so the ov[Ready to merge](https://app.gitbook.com/o/v74qRpPPxS0pEfrGYqGj/sites/site_eWuT2/s/S3xyr7ba7aGO19rc8dSK/~/edit/~/changes/637/account-and-organization/billing/faqs/~/merge-status)erage will be 110K (actual sent emails) - 88K (paid during the upgrade) = 22K)
 
 ### How can I pay?
 
