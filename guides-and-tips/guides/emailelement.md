@@ -31,7 +31,7 @@ The webhook sends delivery events back to EmailElement.
 ### Create an API token
 
 1. In Mailtrap, go to **Settings** → **API Tokens** and click **Add Token**.
-2. Under **Permissions** → **API/SMTP**, select **Admin** for the domain you use in EmailElement.
+2. Under **Permissions** → **Live Sending**, select **Admin** for the domain you use in EmailElement.
 3. Click **Save** and copy the token.
 
 ### Add Mailtrap to EmailElement

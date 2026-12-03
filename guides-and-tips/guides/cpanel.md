@@ -12,7 +12,7 @@ You can use Mailtrap Email Live Sending as an SMTP relay (Smarthost) in cPanel.
 
 ## Prerequisites
 
-1. In your Mailtrap account, go to **Sending Domains** and click on the verified domain. Then, navigate to the **SMTP/API Settings** tab.
+1. In your Mailtrap account, go to **Sending Domains** and click on the verified domain. Then, navigate to the **Live Sending Settings** tab.
 2. Locate your `/etc/exim.conf` file and open it with a text editor. You'll need root access to change the configuration settings for the Exim server.
 
 ## Configuration
