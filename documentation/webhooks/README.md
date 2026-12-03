@@ -929,22 +929,69 @@ func webhookHandler(w http.ResponseWriter, r *http.Request) {
 
 #### Troubleshooting
 
-**Signature verification fails:**
+<details>
+
+<summary>Signature verification fails</summary>
 
 * **Check the raw body** – Make sure you're using the raw request body, not parsed JSON.
 * **Verify encoding** – Ensure you're handling UTF-8 encoding correctly.
 * **Check secret** – Confirm you're using the correct signing secret for the webhook.
 * **Header name** – The header is case-insensitive, but ensure you're reading it correctly (\`Mailtrap-Signature\`).
 
-**Signature header is missing:**
+</details>
+
+<details>
+
+<summary>Signature header is missing</summary>
 
 * This could indicate the request is not from Mailtrap
 * Reject the request with a 400 Bad Request status
 
-**Different payload formats:**
+</details>
+
+<details>
+
+<summary>Different payload formats</summary>
 
 * The signature is computed on the raw body regardless of payload format (JSON or JSONL)
 * Both formats use the same verification process
+
+</details>
+
+<details>
+
+<summary>Can’t create a webhook or getting a 403 error?</summary>
+
+You might need different account permissions, and the permissions you need depend on the webhook’s scope:
+
+* **One sending domain**: You need administrative access to that domain, or account-level administrative access.
+* **All sending domains**: You need account-level administrative access. Having Domain Admin access to several domains does not grant account-wide webhook management.
+* **Other webhook areas**: Ask your Account Owner or Account Admin to check your access for the selected area.
+
+If the _Create New Webhook_ button is missing, ask an administrator to review your permissions.
+
+If the creation form opens but saving returns 403 Forbidden, check the selected domain and webhook area. You may have permission to create a webhook for one domain, but not for the scope you selected.
+
+For API requests, also check the permissions assigned to the API token.
+
+</details>
+
+<details>
+
+<summary>The webhook test succeeds, but I don’t receive a Bounce event</summary>
+
+A successful _**Run Test**_ confirms that your endpoint accepts the sample payload. It does not confirm that a real message has generated a Bounce event.
+
+If you didn't receive a Bounce event:
+
+1. Find the message in [Email Logs](https://docs.mailtrap.io/email-api-smtp/analytics/logs) and inspect its event history.
+2. Check whether the recorded event is Bounce, Soft bounce, or Reject.
+3. Confirm that the webhook configuration matches the message’s sending domain, stream, and event type.
+4. If the expected event exists, check your endpoint’s request logs for the corresponding webhook request.
+
+When contacting Support, include the message ID, sending time, domain, and webhook configuration. Do not include API tokens or webhook secrets.
+
+</details>
 
 ### Static IPs for sending & webhooks
 
