@@ -12,7 +12,7 @@ description: >-
 
 The **Organization & Sub-Accounts** structure is designed to help you manage complex setups involving multiple teams, clients, environments, or products - all under a single Organization.
 
-Each **sub-account** functions as a fully isolated workspace with its own set of projects, sending domains, email templates, stats, credentials (SMTP/API), and even team members. This separation ensures that data, permissions, and sending behavior in one sub‑account will never affect the others.
+Each **sub-account** functions as a fully isolated workspace with its own set of projects, sending domains, email templates, stats, credentials (Live Sending), and even team members. This separation ensures that data, permissions, and sending behavior in one sub‑account will never affect the others.
 
 At the same time, your **Organization** acts as the central hub:
 

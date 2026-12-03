@@ -64,6 +64,10 @@ We process the payments automatically on a monthly (for monthly plans) and annua
 
 Monthly plans are charged the plan price and any overage once a month. Annual plans are paid 12 months upfront. If you go over your monthly allowance on an annual plan, you'll get a separate overage invoice for each month you exceed it.
 
+{% hint style="info" %}
+Only Email Live Sending plans have overages.
+{% endhint %}
+
 ### Can I pay for Mailtrap by invoice using a bank transfer?
 
 Unfortunately, this option isn't available for monthly subscriptions. You can only pay with a credit card.

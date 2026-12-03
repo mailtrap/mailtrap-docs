@@ -31,7 +31,7 @@ Check your [API tokens](https://mailtrap.io/settings/api-tokens) and verify the 
 
 **3. Incorrect credentials**
 
-Make sure you're using the correct SMTP/API credentials provided in the Integration tab of your domain.
+Make sure you're using the correct Live Sending credentials provided in the Integration tab of your domain.
 
 <div align="left" data-with-frame="true"><figure><img src="../../.gitbook/assets/SCR-20260925-ughe-2.png" alt="Integration tab showing SMTP and API credentials for both Transactional Stream and Bulk Stream in Mailtrap" width="563"><figcaption><p>SMTP and API credentials in Integration tab</p></figcaption></figure></div>
 
