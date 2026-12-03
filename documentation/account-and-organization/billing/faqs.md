@@ -62,7 +62,7 @@ On your next regular billing date (August 10), you will be billed for:
 
 We process the payments automatically on a monthly (for monthly plans) and annual basis (for annual plans). For monthly plans, we support only credit card payments. For annual subscriptions, you can pay with a credit card or bank transfer (upon request).
 
-Each month (or year), we charge the price of your plan and the overage (if any) from your payment method.
+Monthly plans are charged the plan price and any overage once a month. Annual plans are paid 12 months upfront. If you go over your monthly allowance on an annual plan, you'll get a separate overage invoice for each month you exceed it.
 
 ### Can I pay for Mailtrap by invoice using a bank transfer?
 
@@ -99,6 +99,10 @@ Yes, we do. You can get a 20% discount if you opt for an annual subscription. Th
 The account owner, account admin, or billing owner can make changes to the plan.
 
 In your [account under Billing](https://mailtrap.io/settings/billing/dashboard), you can view your current plans and upgrade to the needed plan by clicking the Upgrade button.
+
+{% hint style="info" %}
+Overage is still billed monthly, for each month you go over your allowance.
+{% endhint %}
 
 ### When will I be charged for the change to the subscription plan?
 
