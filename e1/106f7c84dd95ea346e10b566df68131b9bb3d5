@@ -1,0 +1,19 @@
+documentation/email-marketing/campaigns/attachments.md
+  s_03316471f1fb05::t_f33ebbd5b82452 27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e1106f7c84dd95ea346e10b566df68131b9bb3d5",
+  "prompts": {},
+  "sessions": {
+    "s_03316471f1fb05": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "abbac77f-71ac-436c-b525-a2fa26d7a62b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "IzikAJ <izikaj@gmail.com>"
+    }
+  }
+}
