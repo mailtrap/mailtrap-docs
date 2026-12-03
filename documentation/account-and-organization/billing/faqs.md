@@ -10,9 +10,9 @@ description: >-
 
 ### How does Mailtrap pricing work?
 
-We have separate subscription plans for our products: [Email Sandbox](https://mailtrap.io/email-sandbox/) and [Email Live Sending](https://mailtrap.io/email-sending/).
+We have separate subscription plans for our products: [Email Sandbox](https://mailtrap.io/email-sandbox/), [Email Live Sending](https://mailtrap.io/email-sending/), and [Email Marketing](https://mailtrap.io/pricing/?tab=email-marketing).
 
-Both plans are based on the plans' limits. For example, Email Sandbox plans give you a certain amount of credits you can use for testing, whereas Email Live Sending plans give you monthly email sending limits along with a pre-set number of allowed contacts.
+All plans are based on the plans' limits. For example, Email Sandbox plans give you a certain amount of credits you can use for testing, Email Live Sending plans give you monthly email sending limits, and Email Marketing comes with a pre-set number of allowed contacts.
 
 ### What happens if I hit the email limit in my plan?
 
