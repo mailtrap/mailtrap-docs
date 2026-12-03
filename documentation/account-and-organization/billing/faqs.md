@@ -27,7 +27,7 @@ The overage bill is calculated and added to your invoice separately. For example
 
 The price for every additional 1,000 emails varies depending on the plan. You can check detailed information on [our pricing page](https://mailtrap.io/pricing/).
 
-You’ll get notified via email as you use 80%, 90%, and 100% of your overage limit. Once your overage limit is used up, further emails will be rejected.
+You’ll get notified via email as you use 80%, 90%, and 100% of your overage limit. Once your overage limit is used up, further emails will be rejected. If an overage payment fails, you can't use any more overage until you pay the outstanding balance. You can pay it at any time from Billing Overview. For details, see Payment issues.
 
 {% hint style="info" %}
 If you anticipate higher or recurring spikes in sending volume, consider upgrading to a higher plan or contact customer support for more information.
