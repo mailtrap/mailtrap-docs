@@ -24,6 +24,7 @@ Mailtrap checks the content of each file, not only its name:
 
 * If the content is an allowed type but the extension is wrong, Mailtrap corrects the extension.
 * If the content is not an allowed type, Mailtrap rejects the file, even when its name ends in an allowed extension.
+* If a PDF has scripts, embedded files or password protection, Mailtrap rejects it. To send it, print it to a new PDF.
 
 Mailtrap also removes quotes and control characters from file names.
 
