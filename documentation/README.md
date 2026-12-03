@@ -60,6 +60,14 @@ Choose your product and get up and running quickly with our step-by-step guides.
 
 <table data-view="cards"><thead><tr><th></th><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><i class="fa-paper-plane">:paper-plane:</i> <strong>Email Live Sending</strong></td><td>Send Production Emails</td><td><em>Deliver transactional emails reliably with our API or SMTP service. Get detailed analytics and ensure high deliverability.</em></td><td><a href="getting-started/email-live-sending.md">email-live-sending.md</a></td><td></td></tr><tr><td><i class="fa-bug">:bug:</i> <strong>Email Sandbox</strong></td><td>Test Before Sending</td><td><em>Catch and inspect emails in a safe testing environment. Preview, analyze, and debug emails before they reach real inboxes.</em></td><td><a href="getting-started/email-sandbox.md">email-sandbox.md</a></td><td></td></tr><tr><td><i class="fa-cart-arrow-up">:cart-arrow-up:</i> <strong>Email Marketing</strong></td><td>Run Email Campaigns</td><td><em>Design, send, and track marketing campaigns. Manage subscribers and analyze campaign performance.</em></td><td><a href="getting-started/email-marketing.md">email-marketing.md</a></td><td></td></tr></tbody></table>
 
+## Having trouble?
+
+* **Can’t add a sending domain?** Check [domain setup and permissions](https://docs.mailtrap.io/general/sending-domain).
+* **Recipient rejected or suppressed?** See [Suppressions](https://docs.mailtrap.io/general/suppressions-list).
+* **Webhook missing or returning 403?** See [Webhooks](https://docs.mailtrap.io/general/webhooks).
+* **Need to replace an API token?** See [API Tokens](https://docs.mailtrap.io/general/api-tokens).
+* **Testing verification emails or magic links?** See [Sandbox API integration](https://docs.mailtrap.io/email-sandbox/setup/sandbox-api-integration).
+
 ## Explore features
 
 Discover the full range of features and capabilities across our email platform.
