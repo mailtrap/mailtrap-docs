@@ -5,7 +5,7 @@ description: >-
   reasons for enforcement, and how to clear suspensions or appeal bans.
 ---
 
-# Suspensions and Bans
+# Suspensions and bans
 
 Suspensions and bans at Mailtrap exist to ensure that customers comply with our [Terms of Service](https://mailtrap.io/terms/).
 
@@ -30,6 +30,8 @@ If we detect suspicious sending activity or need to clarify any important accoun
 A ban is a **permanent** state applied to a customer account.
 
 Once an account is banned, all emails are rejected. Unlike with suspensions, emails attempted during the ban period are lost and cannot be recovered, even if the ban is lifted later.
+
+Furthermore, banned accounts can't buy, upgrade, or request custom plans.
 
 {% hint style="info" %}
 Bans apply not only to the domain level but to the entire account, stopping all email-sending capabilities.
