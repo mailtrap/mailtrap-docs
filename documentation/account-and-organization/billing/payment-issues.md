@@ -34,6 +34,10 @@ If your account has an unpaid balance, you can pay it at any time from **Billing
 
 <figure><img src="../../.gitbook/assets/2-outstanding-balance-and-next-payment copy (1).png" alt=""><figcaption></figcaption></figure>
 
+If an overage payment fails, you can't use any more overage until you pay the outstanding balance. You can still send emails within your plan's monthly limit.
+
+The outstanding balance stays on **Billing Overview** until you pay it. You can pay it there at any time. You don't need to renew your subscription or buy a new plan to do it.
+
 ### Zip/postal code error
 
 While you add a payment method, our billing system sends the payment request to your bank where the card was issued. The zip/postal code error occurs when your bank sends data back to our billing processor.
