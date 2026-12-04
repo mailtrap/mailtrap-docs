@@ -60,4 +60,6 @@ the `-eu` OpenAPI specs, links to `/developers/eu`, and only the code examples t
 node scripts/build-eu-api-docs.mjs
 ```
 
-CI fails when `api-docs-eu/` does not match the generator's output.
+CI fails a pull request when `api-docs-eu/` does not match the generator's output. Pushes to `main` that skip a pull
+request, such as edits made in the GitBook editor, get `api-docs-eu/` regenerated and committed by CI instead, so edits
+made in the EU space itself are overwritten.
