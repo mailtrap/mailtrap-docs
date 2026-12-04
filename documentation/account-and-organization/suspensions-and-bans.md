@@ -68,7 +68,7 @@ Your account might be suspended or banned for one of the following reasons:
 
 ### How to clear a suspension or a ban
 
-If you believe your account has been suspended or banned unjustifiably, please contact our customer support team. They will ask you to answer a few questions and provide relevant documents if needed.
+If you believe your account has been suspended or banned unjustifiably, please contact our customer support team at support@mailtrap.io. They will ask you to answer a few questions and provide relevant documents if needed.
 
 {% hint style="info" %}
 If you don't respond to our support team's emails for 14 days regarding suspension, your account will be automatically banned. This process helps us clean up accounts that are inactive, unresponsive, or are not interested in using our sending service anymore.
