@@ -14,9 +14,9 @@ Attachments make each email larger. Large emails are slower to deliver and can l
 ## Limits
 
 * Up to 5 files per campaign
-* Up to 5 MB for all files together. One file can use all 5 MB.
+* Up to 1 MB per file
 * Empty files are not allowed.
-* Allowed file types: PDF, PNG, JPG, GIF, WebP, TXT, ICS
+* Allowed file types: PDF, PNG, JPG, GIF, TXT, ICS
 
 To send a document, a spreadsheet or a presentation, save it as a PDF first.
 
@@ -38,17 +38,29 @@ Create a campaign, or open a draft campaign, and go to the **Design** step.
 {% endstep %}
 
 {% step %}
-#### Attach the files
+#### Open the Attachments window
 
-Above the editor, click **Attach Files** and select one or more files. Each file shows its upload progress, and the line next to the button shows how much space is left.
+Below the editor, click **Attach Files**. When the campaign has files, the button shows their number, for example **Attach Files (2)**.
+{% endstep %}
 
-While files upload, **Continue** and **Send Test** are not available. When a campaign has 5 files, **Attach Files** is not available. If Mailtrap rejects a file, a message says why.
+{% step %}
+#### Add the files
+
+Click **Browse files**, or drag files to the window. You can add more than one file at a time.
+
+If Mailtrap rejects a file, a message below the drop area says why. When the campaign has 5 files, you cannot add more. If you add more files than there is space for, Mailtrap attaches only the first files that fit.
 {% endstep %}
 
 {% step %}
 #### Remove a file
 
-To remove a file, click the **×** on it.
+To remove a file, click the **×** next to it.
+{% endstep %}
+
+{% step %}
+#### Close the window
+
+Click **Done**.
 {% endstep %}
 {% endstepper %}
 
@@ -57,12 +69,12 @@ You can add or remove files only while the campaign is a draft. To change the fi
 ## Test the files
 
 * **Send Test** → **Email address** sends the test email with the files.
-* **Send Test** → **Device Previews** sends to a sandbox without the files. To check the files, send a test to your own email address.
+* **Send Test** → **Device Previews** sends to a sandbox without the files. To check the files, send a test email to your own address.
 
 ## What to know
 
 * Links inside the files are not tracked.
 * A campaign with files can take longer to start, because Mailtrap reviews it before sending.
-* The campaign page shows the files in the **Design** section, and you can download them there.
+* The campaign page shows the number of files and their size in the **Attachments** section. On a draft, click **Edit** there to change the files. After the campaign is scheduled or sent, click the number of files to see and download them.
 * When you duplicate a campaign, the copy gets the same files. Deleting one campaign does not remove the files from the other.
 * Attachments are available for campaigns only. Email templates, automations and the API do not support them.
