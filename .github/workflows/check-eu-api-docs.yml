@@ -16,6 +16,9 @@ on:
       - 'scripts/build-eu-api-docs.mjs'
       - '.github/workflows/check-eu-api-docs.yml'
 
+permissions:
+  contents: read
+
 jobs:
   check:
     name: Check that api-docs-eu is up to date

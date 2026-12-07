@@ -437,7 +437,7 @@ Send up to **500** **emails** in a single API call. Useful for:
 
 ### Testing with Email Sandbox
 
-Before going to production, test your email integration using **Email Sandbox**. All official SDKs support Sandbox mode and allow you to easily switch between testing and production environments.
+Before going to production, test your email integration using **Email Sandbox**. Sandbox accepts the same requests as production, so switching between testing and production only changes the endpoint.
 
 We recommend using environment variables to manage the switch between Sandbox and Production modes.
 
