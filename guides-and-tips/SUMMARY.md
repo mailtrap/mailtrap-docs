@@ -30,6 +30,7 @@
 * [EmailElement](guides/emailelement.md)
 * [FastAPI](guides/fastapi.md)
 * [Firebase](guides/firebase.md)
+* [FluentCRM + FluentSMTP](guides/fluentcrm.md)
 * [Heroku](guides/heroku.md)
 * [Hono](guides/hono.md)
 * [Laravel](guides/laravel.md)
