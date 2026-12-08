@@ -35,7 +35,7 @@ When a new email arrives, Mailtrap POSTs a JSON payload to your webhook URL. The
 Payloads are signed with HMAC-SHA256 via the `mailtrap-signature` header so you can verify they came from Mailtrap.
 
 {% hint style="info" %}
-Failed deliveries are retried every 5 minutes, for up to 40 attempts. The same retry schedule applies to outbound webhooks.
+Failed deliveries are retried every 5 minutes, for up to 35 attempts in total. The same retry schedule applies to outbound webhooks.
 {% endhint %}
 
 #### Step 1. Either [create your webhook via API](https://docs.mailtrap.io/developers/email-sending/webhooks) or go to [Mailtrap webhooks](https://mailtrap.io/webhooks), click on Create New Webhook

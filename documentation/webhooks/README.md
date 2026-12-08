@@ -263,7 +263,7 @@ Mailtrap sends a `POST` request to your webhook URL with events as a JSON object
 
 | <mark style="color:$success;">`200`</mark> | Return 200 to acknowledge successful receipt             |
 | ------------------------------------------ | -------------------------------------------------------- |
-| <mark style="color:$danger;">`500`</mark>  | Any other status triggers retry (40 retries every 5 min) |
+| <mark style="color:$danger;">`500`</mark>  | Any other status triggers retry (every 5 min, up to 35 attempts) |
 
 **Payload**
 
@@ -664,7 +664,7 @@ Each line is a separate JSON object. Parse line by line.
 
 | <mark style="color:$success;">`200`</mark> | Return 200 to acknowledge successful receipt             |
 | ------------------------------------------ | -------------------------------------------------------- |
-| <mark style="color:$danger;">`500`</mark>  | Any other status triggers retry (40 retries every 5 min) |
+| <mark style="color:$danger;">`500`</mark>  | Any other status triggers retry (every 5 min, up to 35 attempts) |
 
 **Payload**
 
@@ -726,7 +726,7 @@ All stats are built on the events, and you get most event information from the M
 
 If your endpoint is down and doesn't respond with 200 OK, we'll retry multiple times. The scheduling logic is as follows:
 
-* **Retry** - 40 retries every 5 minutes. The webhook will be considered failed if we don't receive 200 OK with all retries. If the webhook fails, we'll pause it and notify you by email. You'll need to check its settings and resume it manually.
+* **Retry** - every 5 minutes, up to 35 delivery attempts in total. If an event still hasn't received a 200 OK after the last attempt, we'll pause the webhook and notify you by email. You'll need to check its settings and resume it manually.
 * **Timeout** - 30 seconds. If your endpoint doesn't respond within that time, the webhook event batch will go to the retry schedule.
 
 #### Batches
