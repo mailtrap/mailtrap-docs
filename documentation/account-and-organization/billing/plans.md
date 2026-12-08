@@ -27,8 +27,6 @@ layout:
 
 # Pricing Plans
 
-## Pricing plans
-
 Mailtrap has three products, each with its own plans: **Email Live Sending** (including Inbound Email), **Email Sandbox** and **Email Marketing**. You can use one product or mix them on the same account. Each product is priced and billed separately.
 
 This page explains what each plan includes, so you can check whether a feature is available on your plan.
@@ -91,13 +89,25 @@ Inbound Email is included on every plan, including Free. You get a dedicated rec
 
 Every Sandbox plan includes API access, two-factor authentication and full compliance coverage.
 
-| Plan       | Test emails per month | Sandboxes | Emails per sandbox | Forwards per month | Users     | Max email size |
-| ---------- | --------------------- | --------- | ------------------ | ------------------ | --------- | -------------- |
-| Free       | 50                    | 1         | 10                 | —                  | 1         | 5 MB           |
-| Basic      | 500                   | —         | —                  | 100                | 3         | 7 MB           |
-| Team       | 5,000                 | 5         | —                  | 500                | 5         | 10 MB          |
-| Business   | 50,000                | 50        | —                  | 2,000              | 50        | 15 MB          |
-| Enterprise | Unlimited             | 300       | —                  | 10,000             | Unlimited | 25 MB          |
+|                               | Free  | Basic             | Team              | Business            | Enterprise          |
+| ----------------------------- | ----- | ----------------- | ----------------- | ------------------- | ------------------- |
+| Test emails per month         | 50    | 500               | 5,000             | 50,000              | Unlimited           |
+| Sandboxes                     | 1     | 1                 | 5                 | 50                  | 300                 |
+| Max emails per sandbox        | 10    | 50                | 200               | 600                 | 1,000               |
+| Sending limit per 10 seconds  | 1     | 10                | 25                | 50                  | 150                 |
+| Forwarded emails per month    | ✗     | 100               | 500               | 2,000               | 10,000              |
+| Manual forwarding recipients  | ✗     | 10                | 25                | 100                 | 300                 |
+| Users                         | 1     | 3                 | 5                 | 50                  | Unlimited           |
+| Max email size                | 5 MB  | 7 MB              | 10 MB             | 15 MB               | 25 MB               |
+| Sandbox email address         | ✗     | ✓                 | ✓                 | ✓                   | ✓                   |
+| Tech info and Bcc             | ✗     | ✓                 | ✓                 | ✓                   | ✓                   |
+| User management               | ✗     | ✓                 | ✓                 | ✓                   | ✓                   |
+| Device Previews               | ✗     | Add-on on request | Add-on on request | Add-on on request   | Add-on on request   |
+| Support                       | Email | Email             | Email             | Email and live chat | Email and live chat |
+| Priority support              | ✗     | ✗                 | ✓                 | ✓                   | ✓                   |
+| Organization and sub-accounts | ✗     | ✗                 | ✗                 | ✓                   | ✓                   |
+| SSO                           | ✗     | ✗                 | ✗                 | ✗                   | ✓                   |
+| Audit logs                    | ✗     | ✗                 | ✗                 | ✗                   | ✓                   |
 
 ### [Email Marketing](https://mailtrap.io/pricing/?tab=email-marketing)
 
@@ -260,3 +270,4 @@ On Email Live Sending and Email Marketing, extra emails are billed as overage ra
 Yes — the account owner, an admin, or a billing-permissioned user can upgrade or downgrade from Billing in account settings. Upgrades are prorated immediately; downgrades apply next cycle. See How do I change my plan?
 
 </details>
+
