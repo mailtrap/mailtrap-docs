@@ -12,7 +12,7 @@ coverY: 0
 
 This guide shows how to:
 
-1. Connect FluentSMTP to Mailtrap's **Bulk Stream**, which is meant for newsletters and other marketing emails.
+1. Connect FluentSMTP to Mailtrap's [**Bulk Stream**](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/email-live-sending/setup/bulk-stream), which is meant for newsletters and other marketing emails.
 2. Set up FluentCRM's footer to use Mailtrap's unsubscribe link.
 
 ## Before you start
