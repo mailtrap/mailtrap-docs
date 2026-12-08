@@ -166,6 +166,20 @@ mix deps.get
 Below are minimal examples for sending an email:
 
 {% tabs %}
+{% tab title="cURL" %}
+```bash
+curl -X POST https://send.api.mailtrap.io/api/send \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "from": {"email": "sender@example.com", "name": "Mailtrap Test"},
+    "to": [{"email": "recipient@example.com"}],
+    "subject": "Hello from Mailtrap",
+    "text": "Plain text body"
+  }'
+```
+{% endtab %}
+
 {% tab title="Node.js" %}
 ```javascript
 import { MailtrapClient } from "mailtrap";
@@ -423,11 +437,25 @@ Send up to **500** **emails** in a single API call. Useful for:
 
 ### Testing with Email Sandbox
 
-Before going to production, test your email integration using **Email Sandbox**. All official SDKs support Sandbox mode and allow you to easily switch between testing and production environments.
+Before going to production, test your email integration using **Email Sandbox**. Sandbox accepts the same requests as production, so switching between testing and production only changes the endpoint.
 
 We recommend using environment variables to manage the switch between Sandbox and Production modes.
 
 {% tabs %}
+{% tab title="cURL" %}
+```bash
+curl -X POST https://sandbox.api.mailtrap.io/api/send/YOUR_SANDBOX_ID \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "from": {"email": "sender@example.com", "name": "Mailtrap Test"},
+    "to": [{"email": "recipient@example.com"}],
+    "subject": "Hello from Mailtrap Sandbox",
+    "text": "Plain text body"
+  }'
+```
+{% endtab %}
+
 {% tab title="Node.js" %}
 Requires the Mailtrap Node.js SDK 6.2.0 or later.
 

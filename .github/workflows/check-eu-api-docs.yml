@@ -1,0 +1,82 @@
+name: EU API docs
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'api-docs/**'
+      - 'api-docs-eu/**'
+      - 'scripts/build-eu-api-docs.mjs'
+      - '.github/workflows/check-eu-api-docs.yml'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'api-docs/**'
+      - 'api-docs-eu/**'
+      - 'scripts/build-eu-api-docs.mjs'
+      - '.github/workflows/check-eu-api-docs.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check that api-docs-eu is up to date
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Check that api-docs-eu is up to date
+        run: |
+          node scripts/build-eu-api-docs.mjs
+          if [ -n "$(git status --porcelain -- api-docs-eu)" ]; then
+            git status --short -- api-docs-eu
+            echo "::error::api-docs-eu is stale. Run 'node scripts/build-eu-api-docs.mjs' and commit the result."
+            exit 1
+          fi
+
+  regenerate:
+    name: Regenerate api-docs-eu
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: regenerate-eu-api-docs
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Regenerate and push api-docs-eu
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            node scripts/build-eu-api-docs.mjs
+            if [ -z "$(git status --porcelain -- api-docs-eu)" ]; then
+              echo "api-docs-eu is up to date."
+              exit 0
+            fi
+            git add -A api-docs-eu
+            git commit -m "Regenerate api-docs-eu from api-docs"
+            git push origin HEAD:main && exit 0
+            echo "Push rejected, retrying on the new main."
+          done
+          echo "::error::Could not push the regenerated api-docs-eu."
+          exit 1
