@@ -34,10 +34,10 @@ For more details, refer to the [API documentation](https://api-docs.mailtrap.io/
 
 Read more about API integration in the [here](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/email-live-sending/setup/api-integration).
 
-<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-02 at 12.15.41 (3).png" alt=""><figcaption></figcaption></figure></div>
+<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-02 at 12.15.41.png" alt=""><figcaption></figcaption></figure></div>
 
 ### Inbound Email for Scala
 
 To integrate Inbound Email for Scala, open your inbox and use the configuration available among **Code samples**.
 
-<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-02 at 13.13.26 (3).png" alt=""><figcaption></figcaption></figure></div>
+<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-02 at 13.13.26.png" alt=""><figcaption></figcaption></figure></div>

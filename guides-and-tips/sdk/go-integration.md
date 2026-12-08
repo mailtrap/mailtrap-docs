@@ -140,4 +140,4 @@ Read more about API integration [here](https://app.gitbook.com/s/S3xyr7ba7aGO19r
 
 To integrate Inbound Email for Go, open your inbox and use the configuration available among **Code samples**.
 
-<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-02 at 13.13.26 (1).png" alt=""><figcaption></figcaption></figure></div>
+<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-02 at 13.13.26.png" alt=""><figcaption></figcaption></figure></div>

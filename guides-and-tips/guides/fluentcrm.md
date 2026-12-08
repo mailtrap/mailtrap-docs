@@ -2,6 +2,8 @@
 description: >-
   Send FluentCRM campaigns through the Mailtrap Bulk Stream using FluentSMTP,
   and add Mailtrap's unsubscribe link to the FluentCRM email footer.
+cover: ../.gitbook/assets/fluentcrm-docs-cover.png
+coverY: 0
 ---
 
 # FluentCRM + FluentSMTP
@@ -24,14 +26,15 @@ You need:
 ## Step 1. Get your Bulk Stream SMTP credentials
 
 In Mailtrap, open [**Sending Setup**](https://mailtrap.io/api-smtp/sending-setup?stream=bulk). Select your domain, choose the **Bulk** stream, and switch to **SMTP**.
+
 <div align="left" data-with-frame="true"><img src="../.gitbook/assets/fluentcrm-mailtrap-sending-setup-bulk-smtp.png" alt="Sending Setup: Bulk stream SMTP credentials" width="563"></div>
 
-| Setting | Value |
-|---|---|
-| Host | `bulk.smtp.mailtrap.io` |
-| Port | `587` (recommended) |
-| Username | `api` |
-| Password | Your API token |
+| Setting  | Value                   |
+| -------- | ----------------------- |
+| Host     | `bulk.smtp.mailtrap.io` |
+| Port     | `587` (recommended)     |
+| Username | `api`                   |
+| Password | Your API token          |
 
 {% hint style="info" %}
 **EU accounts:** use `bulk.smtp.eu.mailtrap.io` as the host.
@@ -41,6 +44,7 @@ In Mailtrap, open [**Sending Setup**](https://mailtrap.io/api-smtp/sending-setup
 
 1. In WordPress, go to **Settings → FluentSMTP** and click **Add Connection**.
 2. Choose **Other SMTP**.
+
 <div align="left" data-with-frame="true"><img src="../.gitbook/assets/fluentcrm-fluentsmtp-choose-other-smtp.png" alt="Choose Other SMTP in FluentSMTP" width="563"></div>
 
 3. Fill in the connection:
@@ -52,6 +56,7 @@ In Mailtrap, open [**Sending Setup**](https://mailtrap.io/api-smtp/sending-setup
    * **SMTP Password:** your Mailtrap API token
    * **From Email:** an address on your verified sending domain, for example `news@yourdomain.com`
    * **From Name:** your brand or newsletter name
+
 <div align="left" data-with-frame="true"><img src="../.gitbook/assets/fluentcrm-fluentsmtp-connection-settings.png" alt="FluentSMTP connection settings for Mailtrap" width="563"></div>
 
 4. Click **Save Connection Settings**.
@@ -62,14 +67,17 @@ FluentCRM campaigns now go out through the Mailtrap Bulk Stream.
 ## Step 3. Add Mailtrap's unsubscribe link to FluentCRM's footer
 
 Every email sent through the Mailtrap Bulk Stream needs an unsubscribe link. Mailtrap gives you a tag for it, `__unsubscribe_url__`, which you can place anywhere in your email. You can find it in Mailtrap under **Domains → your domain → Footer & Links → Template links**.
+
 <div align="left" data-with-frame="true"><img src="../.gitbook/assets/fluentcrm-mailtrap-template-links.png" alt="Mailtrap template links" width="563"></div>
 
 When Mailtrap finds this tag, it turns it into a working unsubscribe link. Because it's a regular HTML link, you can style it however you like. If an email has no Mailtrap unsubscribe link, Mailtrap adds a default footer with one:
+
 <div align="left" data-with-frame="true"><img src="../.gitbook/assets/fluentcrm-mailtrap-bulk-footer.png" alt="Mailtrap Bulk stream email footer" width="563"></div>
 
 The best place for the tag is FluentCRM's global footer, which is added to every campaign.
 
 **1. Fill in your business details.** In FluentCRM, go to **Settings → Business Setup**. Fill in **Business Name** and **Full business address**, then click **Save**. The footer shows these, and anti-spam laws such as CAN-SPAM require them.
+
 <div align="left" data-with-frame="true"><img src="../.gitbook/assets/fluentcrm-business-setup.png" alt="FluentCRM Business Setup" width="563"></div>
 
 **2. Edit the footer.** Go to **Settings → Email Settings → Global Email Settings** and scroll to **Email Footer Settings**. Switch the editor to the **Text** tab.
@@ -87,9 +95,11 @@ Replace it with Mailtrap's link, and add your own styling if you like:
 ```
 
 Leave the rest of the footer as is, then click **Save**.
+
 <div align="left" data-with-frame="true"><img src="../.gitbook/assets/fluentcrm-footer-text-tab.png" alt="FluentCRM footer with the Mailtrap unsubscribe link" width="563"></div>
 
 **3. Check the result.** Open any campaign's preview. The footer shows your business details and your styled unsubscribe link:
+
 <div align="left" data-with-frame="true"><img src="../.gitbook/assets/fluentcrm-preview-footer.png" alt="Campaign preview with the styled unsubscribe link" width="563"></div>
 
 When the email is sent through Mailtrap:
