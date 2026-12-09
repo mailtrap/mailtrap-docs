@@ -107,7 +107,7 @@ To integrate SMTP with your Ruby app, navigate to the **Integrations** tab, choo
 SMTP integration is compatible with any Ruby framework or library that sends emails via SMTP.
 {% endhint %}
 
-<div data-with-frame="true"><img src="../.gitbook/assets/mailtrap-ruby-smtp-integration.png" alt=""></div>
+<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-02 at 11.55.07.png" alt=""><figcaption></figcaption></figure></div>
 
 Read more about SMTP integration in the [Email Live Sending - SMTP Integration](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/email-live-sending/setup/smtp-integration) article.
 
@@ -117,6 +117,12 @@ To integrate Mailtrap using RESTful API, use the configuration available among *
 
 API integration can be used with any Ruby framework or library that supports HTTP requests. For more details, refer to the [API documentation](https://api-docs.mailtrap.io/docs/mailtrap-api-docs/5tjdeg9545058-mailtrap-api).
 
-<div data-with-frame="true"><img src="../.gitbook/assets/mailtrap-ruby-api-integration.png" alt=""></div>
+<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-02 at 11.55.21.png" alt=""><figcaption></figcaption></figure></div>
 
 Read more about API integration in the [Email Live Sending - API Integration](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/email-live-sending/setup/api-integration) article.
+
+### Inbound Email for Ruby
+
+To integrate Inbound Email for Ruby, open your inbox and use the configuration available among **Code samples**.
+
+<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-02 at 13.50.04.png" alt=""><figcaption></figcaption></figure></div>

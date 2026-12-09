@@ -10,13 +10,17 @@ description: >-
 
 ### How does Mailtrap pricing work?
 
-We have separate subscription plans for our products: [Email Sandbox](https://mailtrap.io/email-sandbox/) and [Email Live Sending](https://mailtrap.io/email-sending/).
+We have separate subscription plans for our products: [Email Sandbox](https://mailtrap.io/email-sandbox/), [Email Live Sending](https://mailtrap.io/email-sending/), and [Email Marketing](https://mailtrap.io/pricing/?tab=email-marketing).
 
-Both plans are based on the plans' limits. For example, Email Sandbox plans give you a certain amount of credits you can use for testing, whereas Email Live Sending plans give you monthly email sending limits along with a pre-set number of allowed contacts.
+All plans are based on the plans' limits. For example, Email Sandbox plans give you a certain amount of credits you can use for testing, Email Live Sending plans give you monthly email sending limits, and Email Marketing comes with a pre-set number of allowed contacts.
 
 ### What happens if I hit the email limit in my plan?
 
 When you exhaust your Email Live Sending plan's monthly sending volume, any additional emails you send are counted as overage and billed separately.
+
+{% hint style="info" %}
+When you hit limit on Email Sandbox or Email Marketing plans, you'll need to upgrade to send more. We'll also send you an email notifying you upfront.
+{% endhint %}
 
 Overage lets you send a limited number of extra emails beyond your plan’s monthly sending limit, giving you extra flexibility. Each plan sets a maximum on these additional emails since it's not intended to be used as an extended allowance.
 
@@ -27,7 +31,7 @@ The overage bill is calculated and added to your invoice separately. For example
 
 The price for every additional 1,000 emails varies depending on the plan. You can check detailed information on [our pricing page](https://mailtrap.io/pricing/).
 
-You’ll get notified via email as you use 80%, 90%, and 100% of your overage limit. Once your overage limit is used up, further emails will be rejected.
+You’ll get notified via email as you use 80%, 90%, and 100% of your overage limit. Once your overage limit is used up, further emails will be rejected. If an overage payment fails, you can't use any more overage until you pay the outstanding balance. You can pay it at any time from Billing Overview. For details, see [Payment issues](https://docs.mailtrap.io/account-and-organization/billing/payment-issues).
 
 {% hint style="info" %}
 If you anticipate higher or recurring spikes in sending volume, consider upgrading to a higher plan or contact customer support for more information.
@@ -56,13 +60,17 @@ On your next regular billing date (August 10), you will be billed for:
 
 * The full price of the Business 100K plan;
 * The overage amount for 22K emails.
-  * You were paying a prorated amount for 88K emails during the upgrade, so the overage will be 110K (actual sent emails) - 88K (paid during the upgrade) = 22K)
+  * You were paying a prorated amount for 88K emails during the upgrade, so the ov[Ready to merge](https://app.gitbook.com/o/v74qRpPPxS0pEfrGYqGj/sites/site_eWuT2/s/S3xyr7ba7aGO19rc8dSK/~/edit/~/changes/637/account-and-organization/billing/faqs/~/merge-status)erage will be 110K (actual sent emails) - 88K (paid during the upgrade) = 22K)
 
 ### How can I pay?
 
 We process the payments automatically on a monthly (for monthly plans) and annual basis (for annual plans). For monthly plans, we support only credit card payments. For annual subscriptions, you can pay with a credit card or bank transfer (upon request).
 
-Each month (or year), we charge the price of your plan and the overage (if any) from your payment method.
+Monthly plans are charged the plan price and any overage once a month. Annual plans are paid 12 months upfront. If you go over your monthly allowance on an annual plan, you'll get a separate overage invoice for each month you exceed it.
+
+{% hint style="info" %}
+Only Email Live Sending plans have overages.
+{% endhint %}
 
 ### Can I pay for Mailtrap by invoice using a bank transfer?
 
@@ -99,6 +107,10 @@ Yes, we do. You can get a 20% discount if you opt for an annual subscription. Th
 The account owner, account admin, or billing owner can make changes to the plan.
 
 In your [account under Billing](https://mailtrap.io/settings/billing/dashboard), you can view your current plans and upgrade to the needed plan by clicking the Upgrade button.
+
+{% hint style="info" %}
+Overage is still billed monthly, for each month you go over your allowance.
+{% endhint %}
 
 ### When will I be charged for the change to the subscription plan?
 

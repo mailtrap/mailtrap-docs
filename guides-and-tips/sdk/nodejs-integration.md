@@ -80,7 +80,7 @@ To integrate SMTP with your Node.js app, navigate to the **Integration** tab und
 You'll have to use Nodemailer, as Node.js doesn't have built-in support for SMTP sending. For the full setup, including the Mailtrap transport for Nodemailer, see the [Nodemailer guide](../guides/nodemailer.md).
 {% endhint %}
 
-<div align="left" data-with-frame="true"><img src="../.gitbook/assets/mailtrap-nodejs-smtp-integration.png" alt=""></div>
+<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-02 at 11.47.26.png" alt=""><figcaption></figcaption></figure></div>
 
 Read more about SMTP integration in the [Email Live Sending - SMTP Integration](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/email-live-sending/setup/smtp-integration) article.
 
@@ -90,6 +90,12 @@ To integrate Mailtrap using RESTful API, use the sample configuration among **Co
 
 API integration can be used with any Node.js framework or library that supports HTTP requests. For more details, refer to the [API documentation](https://api-docs.mailtrap.io/docs/mailtrap-api-docs/5tjdeg9545058-mailtrap-api).
 
-<div data-with-frame="true"><img src="../.gitbook/assets/mailtrap-nodejs-api-integration.png" alt=""></div>
+<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-02 at 12.42.01.png" alt=""><figcaption></figcaption></figure></div>
 
 Read more about API integration in the [Email Live Sending - API Integration](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/email-live-sending/setup/api-integration) article.
+
+### Inbound Email for Node.js
+
+To integrate Inbound Email for Node.js, open your inbox and use the configuration available among **Code samples**.
+
+<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-02 at 13.16.41.png" alt=""><figcaption></figcaption></figure></div>

@@ -20,15 +20,31 @@ You can export the whole Suppressions list.
 
 <div align="left" data-with-frame="true"><img src="../../.gitbook/assets/SCR-20260924-tmke-2.png" alt="" width="563"></div>
 
-### How to remove an email from a suppression list
+#### Why was my email rejected with “Recipient in suppression list”?
 
-If you believe an email landed on a suppression list by accident, you can remove it by clicking the **Reactivate** button to the right.
+Search for the recipient under Suppressions. Check the suppression reason and the applicable domain and sending stream.
+
+For example, “Reason 4.2.2 mailbox full” means the address has a hard-bounce suppression. So, make sure to investigate the original delivery failure before attempting to send again.
+
+<figure><img src="../../.gitbook/assets/Screenshot 2026-12-03 at 12.04.16.png" alt=""><figcaption></figcaption></figure>
+
+#### How do I remove a hard bounce or unsubscribe from suppressions?
+
+Mailtrap calls this action **Reactivate**.
+
+* Navigate to **Unsubscribes** -> **Suppressions**.
+
+{% hint style="info" %}
+Can’t see **Reactivate**? Ask your Account Owner or Account Admin to review your permissions.
+{% endhint %}
+
+* Search for the recipient’s email address.
+* Check the suppression reason and domain.
+* If the suppression was a mistake and sending is appropriate, click Reactivate beside the relevant entry.
 
 <div align="left" data-with-frame="true"><img src="../../.gitbook/assets/SCR-20260924-tmke-3.png" alt="" width="563"></div>
 
-However, we advise you not to misuse the feature.
-
-If someone decided to report your message as spam or leave your email list, you really don’t want to be emailing them again (unless they explicitly told you they had done it by mistake). Any further attempts will probably result in the same outcome, immediately hurting your email deliverability.
+Do not reactivate an unsubscribe or spam complaint simply to resume campaigns. Confirm that the recipient wants to receive your emails again.
 
 ### Suppression list filters
 

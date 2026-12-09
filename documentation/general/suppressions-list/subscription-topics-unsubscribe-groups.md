@@ -19,7 +19,7 @@ You create topics that match the types of emails you send.
 
 <div align="left" data-with-frame="true"><img src="../../.gitbook/assets/Pasted image 2026-11-17 13.41.52.png" alt="" height="175" width="534"></div>
 
-When a recipient unsubscribes from a topic, they stop receiving future campaigns and automation emails assigned to that topic. Their preferences for other topics remain unchanged.
+When a recipient unsubscribes from a topic, they stop receiving future campaigns and automation emails assigned to that topic from the same sending domain. Their preferences for other topics, and for that topic on your other domains, remain unchanged.
 
 For example, a recipient who unsubscribes from **Promotions** can still receive emails assigned to **Product updates**.
 
@@ -78,9 +78,9 @@ The **Automations** page shows the topics used by each automation in a separate 
 
 ### How recipients manage their preferences
 
-The Unsubscribe link in a marketing email opts the recipient out of all marketing emails from the domain, regardless of the email’s Subscription Topic. To change individual topic preferences, recipients use Manage subscriptions.
+The Unsubscribe link in a marketing email opts the recipient out of all marketing emails from the domain, regardless of the email’s Subscription Topic. This applies to your template’s `__unsubscribe_url__` link, the automatic footer’s Unsubscribe, and the unsubscribe option in mail clients such as Gmail (the List-Unsubscribe header).
 
-When at least two topics are available for the email’s sending domain, the footer can also include a **Manage subscriptions** link. This opens a page where recipients can choose which topics they want to receive and click Save to confirm their preferences.
+To change individual topic preferences, recipients use the **Manage subscriptions** link, in your template or in the automatic footer as **Manage subscriptions | Unsubscribe**. Mailtrap keeps the link only when at least two topics are available for the email’s sending domain, including topics assigned to All domains. Opening the page changes nothing until they click Save. See [Manage subscriptions link](../../email-live-sending/advanced/unsubscribe-settings-footers-and-links.md#manage-subscriptions-link) for how Mailtrap adds and removes the link.
 
 The Manage subscriptions page displays topic names and descriptions. Recipients can:
 
@@ -96,7 +96,7 @@ The Manage subscriptions page displays topic names and descriptions. Recipients 
 
 Mailtrap checks unsubscribe preferences at send time, including for previously scheduled campaigns.
 
-Topic preferences apply across campaigns and automation emails. For example, opting out of Promotions excludes the recipient from future campaigns and automation emails assigned to that topic.
+Topic preferences apply across campaigns and automation emails, and belong to the sending domain. For example, opting out of Promotions through an email from one domain excludes the recipient from future campaigns and automation emails assigned to that topic and sent from that domain. Emails of that topic from your other domains still reach them.
 
 {% hint style="info" %}
 Default Mailtrap email templates now include the **Manage subscriptions** link. However, campaigns and automations created using earlier template versions, and your own templates are not updated automatically. To add the link, manually edit their content and select **Manage** **subscriptions** from the editor’s link options. In HTML, use **\_\_manage\_subscriptions\_url\_\_** as the link destination.
@@ -153,7 +153,7 @@ Disabled automations are excluded from this automatic assignment. Choose topics 
 
 Eligible account users receive an in-app notification and an email titled “Review your new subscription topic assignments”, with links to Campaigns and Automations.
 
-Review the assignments and either rename **General** or create more specific topics. A recipient who unsubscribes from **General** stops receiving every marketing email still assigned to it.
+Review the assignments and either rename **General** or create more specific topics. A recipient who unsubscribes from **General** through an email from one domain stops receiving every marketing email still assigned to it and sent from that domain.
 
 ### Use cases
 

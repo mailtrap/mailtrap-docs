@@ -91,7 +91,7 @@ To integrate SMTP with your Go app, navigate to the **Integrations** tab and cop
 SMTP integration is compatible with any Go framework or library that sends emails via SMTP.
 {% endhint %}
 
-<div align="left" data-with-frame="true"><img src="../.gitbook/assets/mailtrap-go-smtp-integration.png" alt="" width="563"></div>
+<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-02 at 11.45.16.png" alt=""><figcaption></figcaption></figure></div>
 
 The standard library's `net/smtp` package is all you need — no third-party dependencies:
 
@@ -132,6 +132,12 @@ To integrate Mailtrap using RESTful API, use the configuration available among *
 
 API integration can be used with any Go framework or library that supports HTTP requests. For more details, refer to the [API documentation](https://api-docs.mailtrap.io/docs/mailtrap-api-docs/5tjdeg9545058-mailtrap-api).
 
-<div align="left" data-with-frame="true"><img src="../.gitbook/assets/mailtrap-go-api-integration.png" alt="" width="563"></div>
+<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-02 at 12.25.56.png" alt=""><figcaption></figcaption></figure></div>
 
 Read more about API integration [here](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/email-live-sending/setup/api-integration).
+
+### Inbound Email for Go
+
+To integrate Inbound Email for Go, open your inbox and use the configuration available among **Code samples**.
+
+<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-02 at 13.13.26.png" alt=""><figcaption></figcaption></figure></div>

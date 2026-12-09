@@ -9,7 +9,7 @@ Codex is OpenAI’s open-source AI coding agent, available as a CLI tool, deskto
 
 Once configured, Codex can help you with email sending operations, including email logs, statistics, email templates, and sending domain management. Also, you can use sandbox operations - all through natural language prompts.
 
-**Note**: Mailtrap offers a free, 4000 email/month Email API and SMTP plan.
+**Note**: Mailtrap offers a free, 4000 email/month Live Sending plan.
 
 ### Prerequisites
 
@@ -46,11 +46,11 @@ For a project-scoped setup, place a `codex.toml` file with the same MCP block in
 
 If you used `codex mcp add`, open `~/.codex/config.toml` and add the `env` block under `[mcp_servers.mailtrap]`. Replace the placeholder values:
 
-| MAILTRAP\_API\_TOKEN      | Required for all operations; copy from Sending Settings → API Tokens → Add Token |
-| ------------------------- | -------------------------------------------------------------------------------- |
-| DEFAULT\_FROM\_EMAIL      | Required for sending; must be on your verified sending domain                    |
-| MAILTRAP\_ACCOUNT\_ID     | Required for template management; find under Settings → Account Settings         |
-| MAILTRAP\_SANDBOX\_ID     | Required for sandbox operations; visible in your Sandbox URL                     |
+| MAILTRAP\_API\_TOKEN  | Required for all operations; copy from Sending Settings → API Tokens → Add Token |
+| --------------------- | -------------------------------------------------------------------------------- |
+| DEFAULT\_FROM\_EMAIL  | Required for sending; must be on your verified sending domain                    |
+| MAILTRAP\_ACCOUNT\_ID | Required for template management; find under Settings → Account Settings         |
+| MAILTRAP\_SANDBOX\_ID | Required for sandbox operations; visible in your Sandbox URL                     |
 
 Codex reads standard env vars, so exporting `MAILTRAP_API_TOKEN` in your shell profile works as expected.
 

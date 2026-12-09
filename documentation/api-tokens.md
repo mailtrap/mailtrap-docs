@@ -38,6 +38,16 @@ Click the **Save** button and preview the new token under the **API Tokens** mai
 {% endstep %}
 {% endstepper %}
 
+#### Lost your API token or need to replace it?
+
+Open **Settings** → **API Tokens**, identify the token used by your application, then update every location that uses it, including local environment variables, deployed applications, CI secrets, and background workers.\
+\
+After updating the credentials, test the integration.\
+\
+If you are troubleshooting an SMTP password, first identify whether the application uses Email Sandbox SMTP or Live Sending SMTP. Follow the credentials instructions for that product rather than assuming the Sandbox API token is the SMTP password.\
+\
+If a token has been exposed, make sure to [delete the token](api-tokens.md#how-to-delete-a-token).
+
 ### How to reset API Tokens from the API Tokens menu
 
 Go to API Tokens, click the three-dot menu icon next to the token you want to reset, and click Reset API Token.

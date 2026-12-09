@@ -54,11 +54,21 @@ Furthermore, if your emails mention, promote, or link to **another domain that b
 {% step %}
 **Add domain**
 
-Go to _Domains_ in the left navigation panel and click _Add Domain_.
+Go to _Domains_ in the left navigation panel, type in the domain from which you want to send emails and click **Add Your Domain**. Remember that you should be the domain owner with access to its DNS records/have someone with access to DNS records.
 
-Type in the domain from which you want to send emails and click Add. Remember that you should be the domain owner with access to its DNS records/have someone with access to DNS records.
+<figure><img src="../.gitbook/assets/Screenshot 2026-12-03 at 11.35.47.png" alt=""><figcaption></figcaption></figure>
 
 After this step, you’ll see the Domain Verification page.
+
+{% hint style="info" %}
+#### Can’t see the Add Your Domain button?
+
+First, check that you have selected the correct Mailtrap account. If it's correct, check your account access.\
+\
+Adding a sending domain requires account-level administrative access, whereas Domain Admin access lets you manage an existing domain, but does not grant permission to add new domains.\
+\
+If this is the case, ask your Account Owner or Account Admin to add the domain or review your account permissions.
+{% endhint %}
 {% endstep %}
 
 {% step %}

@@ -11,7 +11,7 @@ OpenCode Integration with Mailtrap
 
 This guide shows how to connect it to Mailtrap using the [Mailtrap MCP server](https://docs.mailtrap.io/guides/ai-powered-integrations/mcp-server), giving your agent the ability to add email sending to your project, inspect sandbox inboxes, manage templates, and check delivery stats; all from natural-language prompts.
 
-**Note**: Mailtrap offers a free, 4000 email/month Email API and SMTP plan.
+**Note**: Mailtrap offers a free, 4000 email/month Live Sending plan.
 
 ### Prerequisites
 
@@ -51,11 +51,11 @@ For a global setup (available across all projects), place the same file at `~/.c
 
 Replace the placeholder values in `opencode.json`:
 
-| MAILTRAP\_API\_TOKEN      | Required for all operations; copy from Sending Domains → Integration → API |
-| ------------------------- | -------------------------------------------------------------------------- |
-| DEFAULT\_FROM\_EMAIL      | Required for sending; must be an address on your verified sending domain   |
-| MAILTRAP\_ACCOUNT\_ID     | Required for template management; find under Settings → Account Settings   |
-| MAILTRAP\_SANDBOX\_ID     | Required for sandbox operations; visible in your Sandbox URL               |
+| MAILTRAP\_API\_TOKEN  | Required for all operations; copy from Sending Domains → Integration → API |
+| --------------------- | -------------------------------------------------------------------------- |
+| DEFAULT\_FROM\_EMAIL  | Required for sending; must be an address on your verified sending domain   |
+| MAILTRAP\_ACCOUNT\_ID | Required for template management; find under Settings → Account Settings   |
+| MAILTRAP\_SANDBOX\_ID | Required for sandbox operations; visible in your Sandbox URL               |
 
 OpenCode also supports environment variable substitution via `{env:VAR_NAME}` syntax. If you’d rather keep credentials out of the config file, set them as environment variables and reference them like this:
 

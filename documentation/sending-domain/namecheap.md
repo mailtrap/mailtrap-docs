@@ -87,3 +87,28 @@ If you add all the required DNS records correctly, the Status of DNS records wil
 {% hint style="info" %}
 If you have additional questions, consult the official [Namecheap documentation](https://www.namecheap.com/support/knowledgebase/article.aspx/434/2237/how-do-i-set-up-host-records-for-a-domain/) or contact us at [support@mailtrap.io](mailto:support@mailtrap.io).
 {% endhint %}
+
+### Troubleshooting
+
+#### Can’t find Host Records in Advanced DNS?
+
+These instructions apply when your DNS is managed through **Namecheap BasicDNS**, **FreeDNS**, or **PremiumDNS**.\
+\
+To find Host Records, check **Domain List** → **Manage** → **Nameservers**.\
+\
+If your domain uses another DNS provider, add the records there. If it uses Namecheap hosting nameservers, manage the records in cPanel.\
+\
+Registering a domain with Namecheap does not necessarily mean its DNS records are managed in the Namecheap dashboard.
+
+#### How to enter the correct Host value
+
+Namecheap’s Host field contains the record name relative to the domain you are editing.\
+\
+For example, when editing the DNS zone for [`example.com`](http://example.com):
+
+* `rwmt1._`[`domainkey.example.com`](http://domainkey.example.com) → enter `rwmt1._domainkey`
+* `_`[`dmarc.example.com`](http://dmarc.example.com) → enter `_dmarc`
+
+If Mailtrap already displays only the relative name, use it as shown.\
+\
+Copy the record’s Value exactly. Remove the domain suffix from the Host field only; do not remove it from the Value.
