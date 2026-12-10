@@ -37,7 +37,13 @@ When you're ready to move from Sandbox to live sending, the switch depends on yo
 
 — If using a Mailtrap SDK: all official SDKs use the same pattern — a sandbox boolean flag and a Sandbox ID in the client constructor. To switch to live sending, set sandbox to false and drop the Sandbox ID.
 
-— If using the API directly: change the endpoint from the Sandbox API (`https://sandbox.api.mailtrap.io/api/send/{inbox_id}`) to the Transactional (`https://send.api.mailtrap.io/api/send`) or Bulk (`https://bulk.api.mailtrap.io/api/send`) sending endpoint.
+— If using the API directly:&#x20;
+
+**For Global**: change the endpoint from the Sandbox API (`https://sandbox.api.mailtrap.io/api/send/{inbox_id}`) to the Transactional (`https://send.api.mailtrap.io/api/send`) or Bulk (`https://bulk.api.mailtrap.io/api/send`) sending endpoint.
+
+**For EU**: change the endpoint from the Sandbox API (`https://sandbox.api.mailtrap.io/api/send/{inbox_id}`) to the Transactional (`https://send.api.mailtrap.io/api/send`) or Bulk (`https://bulk.api.mailtrap.io/api/send`) sending endpoint.
+
+
 
 </details>
 

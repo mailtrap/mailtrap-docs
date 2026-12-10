@@ -27,14 +27,29 @@ In summary, an agent inbox:
 4. On webhook receipt, call the Messages API to fetch the fully parsed email.
 5. Reply in-thread with a single API call when your agent is ready to respond.
 
+{% tabs %}
+{% tab title="Global" %}
 ```bash
 curl -X GET https://mailtrap.io/api/inbound/folders \
   -H 'Authorization: Bearer YOUR_API_KEY'
 ```
+{% endtab %}
+
+{% tab title="EU" %}
+{% code expandable="true" %}
+```bash
+curl -X GET https://eu.mailtrap.io/api/inbound/folders \
+  -H 'Authorization: Bearer YOUR_API_KEY'
+```
+{% endcode %}
+{% endtab %}
+{% endtabs %}
 
 {% hint style="info" %}
-Start on a hosted address to prototype immediately. When you're ready for production, connect your own domain through the same API and webhook flow.
+Mailtrap has two regions: Global and EU. If your account is in the EU, use the hosts listed in EU Data Residency.
 {% endhint %}
+
+**Pro tip**: Start on a hosted address to prototype immediately. When you're ready for production, connect your own domain through the same API and webhook flow.
 
 #### Example parsed message
 
@@ -79,12 +94,12 @@ Start on a hosted address to prototype immediately. When you're ready for produc
 
 #### Endpoints
 
-| `GET /api/inbound/folders`                                  | Group inboxes by agent, project, or workflow |
-| ----------------------------------------------------------- | -------------------------------------------- |
-| `POST /api/inbound/folders/{folder_id}/inboxes`             | Create a hosted or custom-domain inbox       |
-| `GET /api/inbound/inboxes/{inbox_id}/messages`              | List and fetch parsed messages               |
-| `POST /api/webhooks`                                        | Register an `inbound_receiving` webhook      |
-| `POST /api/inbound/inboxes/{inbox_id}/messages/{id}/reply`  | Reply in-thread                              |
+| `GET /api/inbound/folders`                                 | Group inboxes by agent, project, or workflow |
+| ---------------------------------------------------------- | -------------------------------------------- |
+| `POST /api/inbound/folders/{folder_id}/inboxes`            | Create a hosted or custom-domain inbox       |
+| `GET /api/inbound/inboxes/{inbox_id}/messages`             | List and fetch parsed messages               |
+| `POST /api/webhooks`                                       | Register an `inbound_receiving` webhook      |
+| `POST /api/inbound/inboxes/{inbox_id}/messages/{id}/reply` | Reply in-thread                              |
 
 ### Use cases
 

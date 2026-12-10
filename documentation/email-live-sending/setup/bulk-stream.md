@@ -117,7 +117,9 @@ Check our [Sending Domain Setup Guide](../../sending-domain/) for detailed instr
 
 To send emails via Bulk Stream SMTP, use the bulk-specific credentials:
 
-* **Host**: `bulk.smtp.mailtrap.io`
+* **Host**:&#x20;
+  * **Global**: `bulk.smtp.mailtrap.io`
+  * **EU**: `bulk.api.eu.mailtrap.io`
 * **Port**: 587 (or 25, 2525, 465 with SSL)
 * **Authentication**: Your stream-specific username and password
 

@@ -183,67 +183,162 @@ Your contacts are now available under **Contacts** and in their assigned **Lists
 
 ### Quick Start
 
+{% hint style="info" %}
+Mailtrap has two regions: Global and EU. If your account is in the EU, use the hosts listed in EU Data Residency.
+{% endhint %}
+
+**Global**:
+
 {% tabs %}
 {% tab title="cURL" %}
-{% code title="Add single contact" %}
+{% code title="Add a single contact" expandable="true" %}
 ```bash
-curl -X POST https://api.mailtrap.io/contacts \
+curl -X POST https://mailtrap.io/api/contacts \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "email": "user@example.com",
-    "first_name": "John",
-    "last_name": "Doe",
-    "lists": ["list_id_1", "list_id_2"]
+    "contact": {
+      "email": "user@example.com",
+      "fields": {
+        "first_name": "John",
+        "last_name": "Doe"
+      },
+      "list_ids": [1, 2]
+    }
   }'
 ```
 {% endcode %}
 {% endtab %}
 
 {% tab title="Node.js" %}
-{% code title="Add multiple contacts" %}
+{% code title="Add multiple contacts" expandable="true" %}
 ```javascript
 const contacts = [
   {
     email: "user1@example.com",
-    first_name: "John",
-    custom_fields: { company: "Acme Corp" }
+    fields: { first_name: "John", company: "Acme Corp" },
+    list_ids_included: [1]
   },
   {
     email: "user2@example.com",
-    first_name: "Jane",
-    custom_fields: { company: "Tech Inc" }
+    fields: { first_name: "Jane", company: "Tech Inc" },
+    list_ids_included: [1]
   }
 ];
 
-await fetch('https://api.mailtrap.io/contacts/batch', {
-  method: 'POST',
+await fetch("https://mailtrap.io/api/contacts/imports", {
+  method: "POST",
   headers: {
-    'Authorization': 'Bearer YOUR_API_KEY',
-    'Content-Type': 'application/json'
+    "Authorization": "Bearer YOUR_API_KEY",
+    "Content-Type": "application/json"
   },
-  body: JSON.stringify({ contacts, lists: ["list_id"] })
+  body: JSON.stringify({ contacts })
 });
 ```
 {% endcode %}
 {% endtab %}
 
 {% tab title="Python" %}
-{% code title="Update contact" %}
+{% code title="Update contact" expandable="true" %}
 ```python
 import requests
+from urllib.parse import quote
+
+email = "user@example.com"
 
 contact_data = {
-    "email": "user@example.com",
-    "first_name": "John",
-    "last_name": "Updated",
-    "custom_fields": {
-        "last_activity": "2024-01-20"
+    "contact": {
+        "email": email,
+        "fields": {
+            "first_name": "John",
+            "last_name": "Updated",
+            "last_activity": "2024-01-20"
+        }
     }
 }
 
-response = requests.put(
-    "https://api.mailtrap.io/contacts/user@example.com",
+response = requests.patch(
+    f"https://mailtrap.io/api/contacts/{quote(email)}",
+    headers={"Authorization": "Bearer YOUR_API_KEY"},
+    json=contact_data
+)
+```
+{% endcode %}
+{% endtab %}
+{% endtabs %}
+
+**EU**:
+
+{% tabs %}
+{% tab title="cURL" %}
+{% code title="Add a single contact" expandable="true" %}
+```bash
+curl -X POST https://eu.mailtrap.io/api/contacts \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "contact": {
+      "email": "user@example.com",
+      "fields": {
+        "first_name": "John",
+        "last_name": "Doe"
+      },
+      "list_ids": [1, 2]
+    }
+  }'
+```
+{% endcode %}
+{% endtab %}
+
+{% tab title="Node.js" %}
+{% code title="Add multiple contacts" expandable="true" %}
+```javascript
+const contacts = [
+  {
+    email: "user1@example.com",
+    fields: { first_name: "John", company: "Acme Corp" },
+    list_ids_included: [1]
+  },
+  {
+    email: "user2@example.com",
+    fields: { first_name: "Jane", company: "Tech Inc" },
+    list_ids_included: [1]
+  }
+];
+
+await fetch("https://eu.mailtrap.io/api/contacts/imports", {
+  method: "POST",
+  headers: {
+    "Authorization": "Bearer YOUR_API_KEY",
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({ contacts })
+});
+```
+{% endcode %}
+{% endtab %}
+
+{% tab title="Python" %}
+{% code title="Update contacts" expandable="true" %}
+```python
+import requests
+from urllib.parse import quote
+
+email = "user@example.com"
+
+contact_data = {
+    "contact": {
+        "email": email,
+        "fields": {
+            "first_name": "John",
+            "last_name": "Updated",
+            "last_activity": "2024-01-20"
+        }
+    }
+}
+
+response = requests.patch(
+    f"https://eu.mailtrap.io/api/contacts/{quote(email)}",
     headers={"Authorization": "Bearer YOUR_API_KEY"},
     json=contact_data
 )
