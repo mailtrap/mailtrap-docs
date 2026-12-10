@@ -192,6 +192,8 @@ You can also send with Nodemailer's built-in SMTP transport. To get your credent
 
 Create the transport with your credentials:
 
+{% tabs %}
+{% tab title="Global" %}
 ```javascript
 import Nodemailer from "nodemailer";
 
@@ -204,8 +206,29 @@ const transport = Nodemailer.createTransport({
   },
 });
 ```
+{% endtab %}
 
-For the Bulk Stream, use `host: "bulk.smtp.mailtrap.io"` with the Bulk Stream credentials. Mailtrap SMTP supports ports 587 (recommended), 2525, 25, and 465. Set `secure: true` only when you use port 465.
+{% tab title="EU" %}
+```javascript
+import Nodemailer from "nodemailer";
+
+const transport = Nodemailer.createTransport({
+  host: "live.smtp.eu.mailtrap.io",
+  port: 587,
+  auth: {
+    user: "api",
+    pass: process.env.MAILTRAP_API_TOKEN,
+  },
+});
+```
+{% endtab %}
+{% endtabs %}
+
+{% hint style="info" %}
+Mailtrap has two regions: Global and EU. If your account is in the EU, use the hosts listed in EU Data Residency.
+{% endhint %}
+
+For the Bulk Stream, use `host: "bulk.smtp.mailtrap.io"` or `host: "bulk.smtp.eu. mailtrap.io"`with the Bulk Stream credentials. Mailtrap SMTP supports ports 587 (recommended), 2525, 25, and 465. Set `secure: true` only when you use port 465.
 
 To add a category and custom variables to emails sent over SMTP, set the `X-MT-Category` and `X-MT-Custom-Variables` headers:
 
