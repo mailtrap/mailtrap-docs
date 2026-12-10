@@ -618,5 +618,5 @@ No, monthly email quotas don't roll over. However:
 </details>
 
 {% hint style="info" %}
-Haven't found what you're looking for? Feel free to ask over at [Mailtrap Community](https://community.mailtrap.io/). We're happy to help!
+Haven't found what you're looking for? Feel free to ask over at [Mailtrap Community](https://community.mailtrap.io/)(Global accounts only). We're happy to help!
 {% endhint %}

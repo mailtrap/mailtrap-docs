@@ -273,4 +273,4 @@ We don't store information about the server or IP address that sent messages. As
 
 #### Need more help?
 
-If you can't find the solution to your problem here, feel free to ask a question over at [Mailtrap Community](https://community.mailtrap.io/) or contact our support at [support@mailtrap.io](mailto:support@mailtrap.io). We're happy to help!
+If you can't find the solution to your problem here, feel free to ask a question over at [Mailtrap Community](https://community.mailtrap.io/) (Global accounts only) or contact our support at [support@mailtrap.io](mailto:support@mailtrap.io). We're happy to help!
