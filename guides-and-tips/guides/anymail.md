@@ -7,6 +7,10 @@ coverY: 0
 
 Integrate Mailtrap with Django apps using Anymail or SMTP to send and test emails.
 
+{% hint style="info" %}
+Mailtrap has two regions: Global and EU. If your account is in the EU, use the hosts listed in EU Data Residency.
+{% endhint %}
+
 ### Overview
 
 Mailtrap can be integrated with Django apps for email sending and testing. You can connect it in two ways:
@@ -221,6 +225,8 @@ You can also send with Django's built-in SMTP backend. To get your credentials:
 
 Add the credentials to `settings.py`:
 
+{% tabs %}
+{% tab title="Global" %}
 ```python
 import os
 
@@ -233,8 +239,25 @@ EMAIL_HOST_PASSWORD = os.environ["MAILTRAP_API_TOKEN"]
 
 DEFAULT_FROM_EMAIL = "hello@yourdomain.com"
 ```
+{% endtab %}
 
-For the Bulk Stream, use `EMAIL_HOST = "bulk.smtp.mailtrap.io"` with the Bulk Stream credentials. Mailtrap SMTP supports ports 587 (recommended), 2525, 25, and 465. For port 465, set `EMAIL_USE_SSL = True` instead of `EMAIL_USE_TLS`.
+{% tab title="EU" %}
+```python
+import os
+
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_HOST = "live.smtp.eu.mailtrap.io"
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = "api"
+EMAIL_HOST_PASSWORD = os.environ["MAILTRAP_API_TOKEN"]
+
+DEFAULT_FROM_EMAIL = "hello@yourdomain.com"
+```
+{% endtab %}
+{% endtabs %}
+
+For the Bulk Stream, use `EMAIL_HOST = "bulk.smtp.mailtrap.io"` (Global) or `bulk.smtp.eu.mailtrap.io` (EU) with the Bulk Stream credentials. Mailtrap SMTP supports ports 587 (recommended), 2525, 25, and 465. For port 465, set `EMAIL_USE_SSL = True` instead of `EMAIL_USE_TLS`.
 
 To add a category and custom variables to emails sent over SMTP, set the `X-MT-Category` and `X-MT-Custom-Variables` headers:
 
@@ -287,6 +310,8 @@ Email Sandbox doesn't trigger webhook events.
 
 To use the SMTP backend, go to **Sandboxes**, open your sandbox, and copy the credentials from the **Integration** tab. You can also pick your language or framework under **Code Samples** and copy the ready-made configuration:
 
+{% tabs %}
+{% tab title="Global" %}
 ```python
 EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
 EMAIL_HOST = "sandbox.smtp.mailtrap.io"
@@ -295,6 +320,19 @@ EMAIL_USE_TLS = True
 EMAIL_HOST_USER = "YOUR_SANDBOX_USERNAME"
 EMAIL_HOST_PASSWORD = "YOUR_SANDBOX_PASSWORD"
 ```
+{% endtab %}
+
+{% tab title="EU" %}
+```python
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_HOST = "sandbox.smtp.eu.mailtrap.io"
+EMAIL_PORT = 2525
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = "YOUR_SANDBOX_USERNAME"
+EMAIL_HOST_PASSWORD = "YOUR_SANDBOX_PASSWORD"
+```
+{% endtab %}
+{% endtabs %}
 
 Each sandbox has its own username and password. Read more in the [Sandbox SMTP integration guide](https://docs.mailtrap.io/email-sandbox/setup/sandbox-smtp-integration).
 
