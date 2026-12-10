@@ -15,11 +15,25 @@ If you can't connect to the Sandbox SMTP server and receive errors like **Connec
 {% step %}
 **Test your connection using the Telnet utility**
 
+> Mailtrap has two regions: Global and EU. If your account is in the EU, use the hosts listed in EU Data Residency.
+
+{% tabs %}
+{% tab title="Global" %}
 {% code title="Terminal" %}
 ```bash
 telnet sandbox.smtp.mailtrap.io 2525
 ```
 {% endcode %}
+{% endtab %}
+
+{% tab title="EU" %}
+{% code title="Terminal" %}
+```shellscript
+telnet sandbox.smtp.eu.mailtrap.io 2525
+```
+{% endcode %}
+{% endtab %}
+{% endtabs %}
 
 If Telnet shows that a connection can't be established with our server, you should:
 {% endstep %}
