@@ -35,6 +35,8 @@ Additionally, there are available [discounts for non-profit organizations and op
 
 {% hint style="info" %}
 The add-on works with Sales Cloud, Service Cloud, Experience Cloud and platform email, including Flow, Apex, email alerts and templates. It doesn't work with Marketing Cloud.
+
+Available for Global-region accounts only.
 {% endhint %}
 
 ## Step 1. Install the Email Sandbox add-on
