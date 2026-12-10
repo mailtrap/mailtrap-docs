@@ -2,7 +2,7 @@
 
 * [Overview](README.md)
 
-## SDK
+## <i class="fa-box-open">:box-open:</i> SDK
 
 * [.NET](sdk/dotnet-integration.md)
 * [Elixir](sdk/elixir-integration.md)
@@ -15,7 +15,7 @@
 * [Ruby](sdk/ruby-integration.md)
 * [Scala](sdk/scala-integration.md)
 
-## Guides
+## <i class="fa-gears">:gears:</i> Guides
 
 * [Anymail](guides/anymail.md)
 * [Apache Airflow](guides/apache-airflow.md)
@@ -61,7 +61,7 @@
 * [Wget](guides/wget.md)
 * [Zapier](guides/zapier.md)
 
-## AI-Powered
+## <i class="fa-brain-circuit">:brain-circuit:</i> AI-Powered
 
 * [Antigravity](ai-powered/antigravity.md)
 * [Anything](ai-powered/anything.md)
