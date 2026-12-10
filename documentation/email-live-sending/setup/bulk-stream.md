@@ -11,8 +11,10 @@ description: >-
 
 Bulk Stream is Mailtrap's dedicated infrastructure for sending marketing, promotional, and non-transactional emails. It's designed to handle high-volume email campaigns while maintaining optimal deliverability and compliance with industry standards.
 
-{% hint style="warning" %}
-**Important**: Mailtrap requires you to use the Bulk Stream for all marketing and promotional emails. This separation protects your transactional email reputation and ensures compliance with email provider requirements.
+**Mailtrap requires you to use the Bulk Stream for all marketing and promotional emails.** This separation protects your transactional email reputation and ensures compliance with email provider requirements.
+
+{% hint style="info" %}
+Mailtrap has two regions: Global and EU. If your account is in the EU, use the hosts listed in EU Data Residency.
 {% endhint %}
 
 ## Why use Bulk Stream?
@@ -49,10 +51,21 @@ Mailtrap automatically adds required elements to comply with Google, Yahoo, and 
 
 The main difference from a user perspective is the endpoint/host you use:
 
+{% tabs %}
+{% tab title="Global" %}
 | Stream        | SMTP Host               | API Base URL                       |
 | ------------- | ----------------------- | ---------------------------------- |
 | Transactional | `live.smtp.mailtrap.io` | `https://send.api.mailtrap.io/api` |
 | Bulk          | `bulk.smtp.mailtrap.io` | `https://bulk.api.mailtrap.io/api` |
+{% endtab %}
+
+{% tab title="EU" %}
+| Stream        | SMTP Host               | API Base URL                          |
+| ------------- | ----------------------- | ------------------------------------- |
+| Transactional | `live.smtp.mailtrap.io` | `https://send.api.eu.mailtrap.io/api` |
+| Bulk          | `bulk.smtp.mailtrap.io` | `https://bulk.api.eu.mailtrap.io/api` |
+{% endtab %}
+{% endtabs %}
 
 **Important**: The API structure and calls remain the same - only the domain changes.
 

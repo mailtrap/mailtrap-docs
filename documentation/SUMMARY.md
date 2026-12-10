@@ -2,14 +2,14 @@
 
 * [Documentation](README.md)
 
-## Getting Started
+## <i class="fa-rocket-launch">:rocket-launch:</i> Getting Started
 
 * [Email Live Sending](getting-started/email-live-sending.md)
 * [Email Sandbox](getting-started/email-sandbox.md)
 * [Email Marketing](getting-started/email-marketing.md)
 * [Before you start sending](getting-started/before-you-start-sending.md)
 
-## For AI agents
+## <i class="fa-microchip-ai">:microchip-ai:</i> For AI agents
 
 * [AI Onboarding](for-ai-agents/ai-onboarding.md)
 * [Tools](for-ai-agents/tools/README.md)
@@ -19,7 +19,7 @@
   * [Prompts](for-ai-agents/tools/prompts.md)
   * [AI inbox](for-ai-agents/tools/ai-inbox.md)
 
-## General
+## <i class="fa-globe">:globe:</i> General
 
 * [Domains](sending-domain/README.md)
   * [AWS Route 53](sending-domain/aws-route-53.md)
@@ -44,7 +44,7 @@
   * [Migrate templates](email-templates/migrate-templates.md)
 * [FAQ](faq.md)
 
-## Email Live Sending
+## <i class="fa-paper-plane">:paper-plane:</i> Email Live Sending
 
 * [Overview](email-live-sending/overview.md)
 * [Setup & configuration](email-live-sending/setup/README.md)
@@ -73,7 +73,7 @@
   * [Office 365 quarantine](email-live-sending/troubleshooting/ms-office-365-quarantine.md)
 * [Sending glossary](email-live-sending/glossary.md)
 
-## Inbound Email
+## <i class="fa-inbox-in">:inbox-in:</i> Inbound Email
 
 * [Overview](inbound-email/overview.md)
 * [Managing Inbound Emails in the UI](inbound-email/managing-inbound-emails-in-the-ui.md)
@@ -81,7 +81,7 @@
 * [Inbound Auto-Forwarding rules](inbound-email/inbound-auto-forwarding-rules.md)
 * [Webhooks](inbound-email/webhooks.md)
 
-## Email Sandbox
+## <i class="fa-bug">:bug:</i> Email Sandbox
 
 * [Overview](email-sandbox/overview.md)
 * [Setup & Configuration](email-sandbox/setup/README.md)
@@ -108,7 +108,7 @@
 * [Troubleshooting](email-sandbox/troubleshooting.md)
 * [Sandbox glossary](email-sandbox/glossary.md)
 
-## Email Marketing
+## <i class="fa-cart-arrow-up">:cart-arrow-up:</i> Email Marketing
 
 * [Overview](email-marketing/overview.md)
 * [Campaign management](email-marketing/campaigns/README.md)
@@ -127,7 +127,7 @@
   * [Lists](email-marketing/contacts/lists.md)
   * [Segments](email-marketing/contacts/segments.md)
 
-## Deliverability
+## <i class="fa-inbox-out">:inbox-out:</i> Deliverability
 
 * [Reputation Alerts](deliverability/deliverability-alerts.md)
 * [Dedicated IP](deliverability/ip-warmup.md)
@@ -136,7 +136,7 @@
 * [Automated Domain Reputation Monitoring](deliverability/automated-domain-reputation-monitoring.md)
 * [Protecting your domain](deliverability/protecting-domain-security.md)
 
-## Account & Organization
+## <i class="fa-file-user">:file-user:</i> Account & Organization
 
 * [User Management & Organizations](account-and-organization/management/README.md)
   * [Organization & Sub-Accounts](account-and-organization/management/organization-and-sub-accounts.md)
