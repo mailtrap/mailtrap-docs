@@ -22,7 +22,9 @@ llms-full.txt — [https://docs.mailtrap.io/llms-full.txt](https://docs.mailtrap
 
 For setup with AI assistant follow these steps. Pause and confirm with the user before proceeding at steps marked with ⏸️.
 
-1. Add a sending domain via the Mailtrap API (POST [https://mailtrap.io/api/accounts/{account\_id}/sending\_domains](https://mailtrap.io/api/accounts/%7Baccount_id%7D/sending_domains)) with my domain name.
+1. Add a sending domain via the Mailtrap API with my domain name.&#x20;
+   1. **Global**: `POST https://mailtrap.io/api/accounts/{account_id}/sending_domains`
+   2. **EU**: `POST https://eu.mailtrap.io/api/accounts/{account_id}/sending_domains`
 2. Retrieve the DNS records from the API response — expect 4 CNAME records (domain verification, 2× DKIM, tracking) and 1 TXT record (DMARC).
 3. Add the DNS records at my domain registrar. If I give you API credentials for my registrar (Cloudflare, AWS Route 53, etc.), configure them programmatically.
 4. Check DNS propagation using dig CNAME \<record> or a DNS checker tool. DNS can take 15 minutes to 24 hours.
