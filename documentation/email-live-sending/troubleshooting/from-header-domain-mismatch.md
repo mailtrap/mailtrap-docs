@@ -107,8 +107,12 @@ Send a test email and verify:
 
 **Laravel**
 
-In your `.env` file:
+In your `.env` file:&#x20;
 
+> Mailtrap has two regions: Global and EU. If your account is in the EU, use the hosts listed in EU Data Residency.
+
+{% tabs %}
+{% tab title="Global" %}
 {% code title=".env" %}
 ```bash
 MAIL_MAILER=smtp
@@ -121,6 +125,23 @@ MAIL_FROM_ADDRESS=noreply@yourdomain.com
 MAIL_FROM_NAME="${APP_NAME}"
 ```
 {% endcode %}
+{% endtab %}
+
+{% tab title="EU" %}
+{% code title=".env" %}
+```shellscript
+MAIL_MAILER=smtp
+MAIL_HOST=live.smtp.eu.mailtrap.io
+MAIL_PORT=587
+MAIL_USERNAME=your-smtp-username
+MAIL_PASSWORD=your-smtp-password
+MAIL_ENCRYPTION=tls
+MAIL_FROM_ADDRESS=noreply@yourdomain.com
+MAIL_FROM_NAME="${APP_NAME}"
+```
+{% endcode %}
+{% endtab %}
+{% endtabs %}
 
 Ensure `MAIL_FROM_ADDRESS` uses your verified domain.
 

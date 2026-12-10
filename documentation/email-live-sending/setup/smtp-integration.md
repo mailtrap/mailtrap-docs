@@ -55,6 +55,8 @@ To send emails from Salesforce, simply add your Mailtrap credentials to your Ema
 
 If you have a programming project, you can also copy/paste one of the pre-made code samples for various programming languages and frameworks. For instance:
 
+* **Global**:
+
 {% tabs %}
 {% tab title="Nodemailer" %}
 For Nodemailer, all you need to do is copy/paste the pre-made transporter object from Mailtrap into your main configuration file (i.e., **index.js**).
@@ -83,6 +85,37 @@ MAIL_PASSWORD=<YOUR_API_TOKEN>
 ```
 {% endtab %}
 {% endtabs %}
+
+* **EU**:
+
+{% tabs %}
+{% tab title="Global" %}
+```javascript
+var transport = nodemailer.createTransport({
+  host: "live.smtp.eu.mailtrap.io",
+  port: 587,
+  auth: {
+    user: "api",
+    pass: "<YOUR_API_TOKEN>"
+  }
+});
+```
+{% endtab %}
+
+{% tab title="EU" %}
+```java
+MAIL_MAILER=smtp
+MAIL_HOST=live.smtp.eu.mailtrap.io
+MAIL_PORT=587
+MAIL_USERNAME=api
+MAIL_PASSWORD=<YOUR_API_TOKEN>
+```
+{% endtab %}
+{% endtabs %}
+
+{% hint style="info" %}
+Mailtrap has two regions: Global and EU. If your account is in the EU, use the hosts listed in EU Data Residency.
+{% endhint %}
 
 ### Verifying your configuration
 

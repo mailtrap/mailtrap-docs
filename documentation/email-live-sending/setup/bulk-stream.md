@@ -60,10 +60,10 @@ The main difference from a user perspective is the endpoint/host you use:
 {% endtab %}
 
 {% tab title="EU" %}
-| Stream        | SMTP Host               | API Base URL                          |
-| ------------- | ----------------------- | ------------------------------------- |
-| Transactional | `live.smtp.mailtrap.io` | `https://send.api.eu.mailtrap.io/api` |
-| Bulk          | `bulk.smtp.mailtrap.io` | `https://bulk.api.eu.mailtrap.io/api` |
+| Stream        | SMTP Host                  | API Base URL                          |
+| ------------- | -------------------------- | ------------------------------------- |
+| Transactional | `live.smtp.mailtrap.io`    | `https://send.api.eu.mailtrap.io/api` |
+| Bulk          | `bulk.smtp.eu.mailtrap.io` | `https://bulk.api.eu.mailtrap.io/api` |
 {% endtab %}
 {% endtabs %}
 
