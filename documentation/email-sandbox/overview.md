@@ -45,7 +45,7 @@ When you're ready to move from Sandbox to live sending, the switch depends on yo
 
 **For Global**: change the endpoint from the Sandbox API (`https://sandbox.api.mailtrap.io/api/send/{inbox_id}`) to the Transactional (`https://send.api.mailtrap.io/api/send`) or Bulk (`https://bulk.api.mailtrap.io/api/send`) sending endpoint.
 
-**For EU**: change the endpoint from the Sandbox API (`https://sandbox.api.mailtrap.io/api/send/{inbox_id}`) to the Transactional (`https://send.api.mailtrap.io/api/send`) or Bulk (`https://bulk.api.mailtrap.io/api/send`) sending endpoint.
+**For EU**: change the endpoint from the Sandbox API (`https://sandbox.api.eu.mailtrap.io/api/send/{inbox_id}`) to the Transactional (`https://send.api.eu.mailtrap.io/api/send`) or Bulk (`https://bulk.api.eu.mailtrap.io/api/send`) sending endpoint.
 
 
 
@@ -132,12 +132,26 @@ Choose your integration method:
 
 **SMTP Configuration:**
 
+{% tabs %}
+{% tab title="Global" %}
+<pre><code><strong>Host: sandbox.smtp.mailtrap.io
+</strong>Port: 2525
+Username: YOUR_SANDBOX_USERNAME
+Password: YOUR_SANDBOX_PASSWORD
+</code></pre>
+{% endtab %}
+
+{% tab title="EU" %}
+{% code expandable="true" %}
 ```
-Host: sandbox.smtp.mailtrap.io
+Host: sandbox.smtp.eu.mailtrap.io
 Port: 2525
 Username: YOUR_SANDBOX_USERNAME
 Password: YOUR_SANDBOX_PASSWORD
 ```
+{% endcode %}
+{% endtab %}
+{% endtabs %}
 
 **Unique Email Addresses:** Each sandbox provides unique @mailtrap.io addresses for inbound testing.
 

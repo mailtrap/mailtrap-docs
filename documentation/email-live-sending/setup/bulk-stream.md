@@ -49,14 +49,14 @@ Mailtrap automatically adds required elements to comply with Google, Yahoo, and 
 
 ### Key differences from Transactional Stream
 
-The main difference from a user perspective is the endpoint/host you use:
+The main difference from a user perspective is the endpoint/host you use:[https://bulk.api.eu.mailtrap.io](https://bulk.api.eu.mailtrap.io)
 
 {% tabs %}
 {% tab title="Global" %}
 | Stream        | SMTP Host               | API Base URL                       |
 | ------------- | ----------------------- | ---------------------------------- |
-| Transactional | `live.smtp.mailtrap.io` | `https://send.api.mailtrap.io/api` |
-| Bulk          | `bulk.smtp.mailtrap.io` | `https://bulk.api.mailtrap.io/api` |
+| Transactional | `live.smtp.mailtrap.io` | `https://bulk.api.mailtrap.io/api` |
+| Bulk          | `bulk.smtp.mailtrap.io` | `https://bulk.api.eu.mailtrap.io`  |
 {% endtab %}
 
 {% tab title="EU" %}

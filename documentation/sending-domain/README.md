@@ -28,7 +28,9 @@ For setup with AI assistant follow these steps. Pause and confirm with the user 
 2. Retrieve the DNS records from the API response — expect 4 CNAME records (domain verification, 2× DKIM, tracking) and 1 TXT record (DMARC).
 3. Add the DNS records at my domain registrar. If I give you API credentials for my registrar (Cloudflare, AWS Route 53, etc.), configure them programmatically.
 4. Check DNS propagation using dig CNAME \<record> or a DNS checker tool. DNS can take 15 minutes to 24 hours.
-5. Verify the domain via the API (GET [https://mailtrap.io/api/accounts/{account\_id}/sending\_domains/{sending\_domain\_id}](https://mailtrap.io/api/accounts/%7Baccount_id%7D/sending_domains/%7Bsending_domain_id%7D)) or tell me to click Verify DNS Records in Sending Domains ([https://mailtrap.io/domains](https://mailtrap.io/domains)).
+5. Verify the domain via the API&#x20;
+   1. **Global**: `GET https://mailtrap.io/api/accounts/{account_id}/sending_domains/{sending_domain_id}` or tell me to click Verify DNS Records in Sending Domains [https://mailtrap.io/domains](https://mailtrap.io/domains).
+   2. **EU**:  `GET https://eu. mailtrap.io/api/accounts/{account_id}/sending_domains/{sending_domain_id}` or tell me to click Verify DNS Records in Sending Domains [https://mailtrap.io/domains](https://mailtrap.io/domains).
 6. ⏸️ DNS takes time — test with Sandbox now? While waiting, send a test email to Mailtrap Sandbox so we validate the integration code.
 7. ⏸️ Domain verified — send a live email? Once verified, generate sending code using my domain and send a test email.
 

@@ -102,7 +102,7 @@ var transport = nodemailer.createTransport({
 ```
 {% endtab %}
 
-{% tab title="EU" %}
+{% tab title="Laravel" %}
 ```java
 MAIL_MAILER=smtp
 MAIL_HOST=live.smtp.eu.mailtrap.io

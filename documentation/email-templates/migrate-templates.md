@@ -389,7 +389,7 @@ curl --request PATCH \
 ```
 {% endtab %}
 
-{% tab title="Second Tab" %}
+{% tab title="EU" %}
 {% code expandable="true" %}
 ```bash
 curl --request PATCH \
