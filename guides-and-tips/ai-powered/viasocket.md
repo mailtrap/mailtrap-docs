@@ -126,21 +126,55 @@ Inbound Email organises addresses as folders containing inboxes. You need both. 
 
 Create a folder:
 
-```json
+{% tabs %}
+{% tab title="Global" %}
+```bash
 curl -X POST https://mailtrap.io/api/inbound/folders \
   -H "Authorization: Bearer your-api-token" \
   -H "Content-Type: application/json" \
   -d '{"name": "your-folder-name"}'
 ```
+{% endtab %}
+
+{% tab title="EU" %}
+{% code expandable="true" %}
+```bash
+curl -X POST https://eu.mailtrap.io/api/inbound/folders \
+  -H "Authorization: Bearer your-api-token" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "your-folder-name"}'
+```
+{% endcode %}
+{% endtab %}
+{% endtabs %}
 
 Create an inbox inside it, using the folder id from the previous response:
 
-```json
+{% tabs %}
+{% tab title="Global" %}
+```bash
 curl -X POST https://mailtrap.io/api/inbound/folders/your-folder-id/inboxes \
   -H "Authorization: Bearer your-api-token" \
   -H "Content-Type: application/json" \
   -d '{"name": "your-inbox-name"}'
 ```
+{% endtab %}
+
+{% tab title="EU" %}
+{% code expandable="true" %}
+```bash
+curl -X POST https://eu.mailtrap.io/api/inbound/folders/your-folder-id/inboxes \
+  -H "Authorization: Bearer your-api-token" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "your-inbox-name"}'
+```
+{% endcode %}
+{% endtab %}
+{% endtabs %}
+
+{% hint style="info" %}
+Mailtrap has two regions: Global and EU. If your account is in the EU, use the hosts listed in EU Data Residency.
+{% endhint %}
 
 Replace `your-api-token`, `your-folder-name`, `your-folder-id` and `your-inbox-name` with your own values. The second response contains the inbox id and the hosted address, which looks like **your-inbox-a1b2c3d4@inbound-mailtrap.io**.
 
