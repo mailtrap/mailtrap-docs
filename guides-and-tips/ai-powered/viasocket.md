@@ -26,7 +26,7 @@ The Mailtrap integration in viaSocket is in beta and its action list changes. Ch
 * A [viaSocket workspace](https://viasocket.com/) on any plan. Everything here runs on the free tier.
 * A destination application for the received data, such as a CRM. Our example uses Pipedrive.
 
-You do not need a domain or DNS access to receive email. This guide uses a hosted **@inbound-mailtrap.io** address that Mailtrap provisions for you. Receiving on your own domain works through an MX record, but it is not required.
+You do not need a domain or DNS access to receive email. This guide uses a hosted **@inbound-mailtrap.io** address that Mailtrap provisions for you. Receiving on your own domain works through an MX record, but it is not required. Note that if you were in Europe, your hosted address would be **@inbound-mailtrap.eu**.
 
 ### What you are building
 
@@ -176,7 +176,7 @@ curl -X POST https://eu.mailtrap.io/api/inbound/folders/your-folder-id/inboxes \
 Mailtrap has two regions: Global and EU. If your account is in the EU, use the hosts listed in EU Data Residency.
 {% endhint %}
 
-Replace `your-api-token`, `your-folder-name`, `your-folder-id` and `your-inbox-name` with your own values. The second response contains the inbox id and the hosted address, which looks like **your-inbox-a1b2c3d4@inbound-mailtrap.io**.
+Replace `your-api-token`, `your-folder-name`, `your-folder-id` and `your-inbox-name` with your own values. The second response contains the inbox id and the hosted address, which looks like **your-inbox-a1b2c3d4@inbound-mailtrap.io** (Global) or **your-inbox-a1b2c3d4@inbound-mailtrap.eu** (EU).
 
 Keep the address handy. You will send to it once the receiving flow is published.
 
@@ -196,6 +196,9 @@ The viaSocket trigger receives that notification, verifies its signature, fetche
 \
 What arrives in the flow looks like this:
 
+{% tabs %}
+{% tab title="Global" %}
+{% code expandable="true" %}
 ```json
 {
   "body": {
@@ -224,6 +227,42 @@ What arrives in the flow looks like this:
   }
 }
 ```
+{% endcode %}
+{% endtab %}
+
+{% tab title="EU" %}
+{% code expandable="true" %}
+```json
+{
+  "body": {
+    "id": "your-message-id",
+    "inbox_id": 2007,
+    "from": "Customer Name <customer@example.com>",
+    "to": ["your-inbox@inbound-mailtrap.eu"],
+    "cc": [],
+    "bcc": [],
+    "reply_to": null,
+    "subject": "Re: your subject line",
+    "headers": { "mime-version": "1.0", "return-path": "" },
+    "size": 5393,
+    "html_size": 285,
+    "text_size": 224,
+    "received_at": "2026-09-16T15:53:36.088Z",
+    "rfc_message_id": "<your-rfc-message-id>",
+    "in_reply_to": null,
+    "references": [],
+    "thread_id": "your-thread-id",
+    "attachments": [],
+    "raw_message_url": "https://...",
+    "raw_message_expires_at": "2026-09-16T16:53:49.445Z",
+    "html_body": "<html>...</html>",
+    "text_body": "The message text."
+  }
+}
+```
+{% endcode %}
+{% endtab %}
+{% endtabs %}
 
 Two things to read off this payload before you build anything on top of it.
 
