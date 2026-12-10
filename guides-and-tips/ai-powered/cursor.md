@@ -35,16 +35,35 @@ Go to [API Tokens](https://mailtrap.io/settings/api-tokens) → create a new tok
 
 Before you start sending emails with Mailtrap, you first need to verify your domain. The process takes \~15 minutes, and you can do it manually, by following our [step-by-step guide](https://docs.mailtrap.io/email-api-smtp/setup/sending-domain) or programmatically, by prompting the Cursor AI assistant.
 
-* Add your domain to Mailtrap
+* Add your domain to Mailtrap (the response will include all DNS records you need to add)
 
+{% tabs %}
+{% tab title="Global" %}
+{% code expandable="true" %}
 ```bash
 curl -X POST "https://mailtrap.io/api/accounts/{account_id}/sending_domains" \
   -H "Authorization: Bearer $MAILTRAP_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"sending_domain": {"domain_name": "yourdomain.com"}}'
 ```
+{% endcode %}
+{% endtab %}
 
-The response will include all DNS records you need to add.
+{% tab title="EU" %}
+{% code expandable="true" %}
+```bash
+curl -X POST "https://eu.mailtrap.io/api/accounts/{account_id}/sending_domains" \
+  -H "Authorization: Bearer $MAILTRAP_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"sending_domain": {"domain_name": "yourdomain.com"}}'
+```
+{% endcode %}
+{% endtab %}
+{% endtabs %}
+
+{% hint style="info" %}
+Mailtrap has two regions: Global and EU. If your account is in the EU, use the hosts listed in EU Data Residency.
+{% endhint %}
 
 * Add DNS records at your registrar
 
@@ -52,6 +71,7 @@ Most domain registrars have APIs your AI assistant can use to add these records 
 
 {% tabs %}
 {% tab title="Cloudflare" %}
+{% code expandable="true" %}
 ```bash
 # Add DKIM CNAME record
 curl -X POST "https://api.cloudflare.com/client/v4/zones/{zone_id}/dns_records" \
@@ -87,9 +107,11 @@ curl -X POST "https://api.cloudflare.com/client/v4/zones/{zone_id}/dns_records" 
     "ttl": 3600
   }'
 ```
+{% endcode %}
 {% endtab %}
 
 {% tab title="AWS Route 53" %}
+{% code expandable="true" %}
 ```bash
 aws route53 change-resource-record-sets \
   --hosted-zone-id $HOSTED_ZONE_ID \
@@ -134,6 +156,7 @@ aws route53 change-resource-record-sets \
     ]
   }'
 ```
+{% endcode %}
 {% endtab %}
 
 {% tab title="GoDaddy" %}
@@ -183,10 +206,23 @@ DNS propagation usually takes minutes but can take up to 48 hours. If `dig` retu
 
 Poll the domain until `dns_verified` is `true`:
 
+{% tabs %}
+{% tab title="Global" %}
 ```bash
 curl "https://mailtrap.io/api/accounts/{account_id}/sending_domains/{domain_id}" \
   -H "Authorization: Bearer $MAILTRAP_API_KEY"
 ```
+{% endtab %}
+
+{% tab title="EU" %}
+{% code expandable="true" %}
+```bash
+curl "https://eu.mailtrap.io/api/accounts/{account_id}/sending_domains/{domain_id}" \
+  -H "Authorization: Bearer $MAILTRAP_API_KEY"
+```
+{% endcode %}
+{% endtab %}
+{% endtabs %}
 
 Each record in the `dns_records` array has a `status` field: `pass`, `fail`, or `unchecked`. When all records show `pass`, your domain is verified.
 
