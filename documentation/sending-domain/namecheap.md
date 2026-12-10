@@ -84,10 +84,6 @@ If you add all the required DNS records correctly, the Status of DNS records wil
 {% endstep %}
 {% endstepper %}
 
-{% hint style="info" %}
-If you have additional questions, consult the official [Namecheap documentation](https://www.namecheap.com/support/knowledgebase/article.aspx/434/2237/how-do-i-set-up-host-records-for-a-domain/) or contact us at [support@mailtrap.io](mailto:support@mailtrap.io).
-{% endhint %}
-
 ### Troubleshooting
 
 #### Can’t find Host Records in Advanced DNS?

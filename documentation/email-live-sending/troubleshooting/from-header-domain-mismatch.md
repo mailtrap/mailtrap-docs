@@ -160,7 +160,7 @@ If you've verified your domain and updated your configuration but still see this
 * Check your email sending code for hardcoded `From:` addresses
 * Look for middleware or plugins that might be modifying the `From:` header
 * Review your framework's documentation for email configuration
-* Contact support at [support@mailtrap.io](mailto:support@mailtrap.io)
+* [Contact our support team.](./#contact-support)
 
 ### Related rrticles
 

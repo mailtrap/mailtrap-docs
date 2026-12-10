@@ -73,7 +73,7 @@ To make sure our SMTP server is up and running, go to the [Status page](http://s
 {% endstepper %}
 
 {% hint style="info" %}
-If the issue persists after trying all these steps, please contact us at [support@mailtrap.io](mailto:support@mailtrap.io).
+If the issue persists after trying all these steps, please [contact us](troubleshooting.md#need-more-help).
 {% endhint %}
 
 ### Authentication error (530)
@@ -135,13 +135,7 @@ For example, see [how to enable debugging in PHPMailer](https://mailtrap.io/blog
 {% endstep %}
 
 {% step %}
-**Contact support**
-
-If you still can't figure out why your emails aren't getting delivered to your sandbox:
-
-1. Save an undelivered message in **.eml** format
-2. Remove any sensitive information
-3. Send it to us at [support@mailtrap.io](mailto:support@mailtrap.io)
+[**Contact support**](troubleshooting.md#need-more-help)
 {% endstep %}
 {% endstepper %}
 
@@ -273,4 +267,17 @@ We don't store information about the server or IP address that sent messages. As
 
 #### Need more help?
 
-If you can't find the solution to your problem here, feel free to ask a question over at [Mailtrap Community](https://community.mailtrap.io/) (Global accounts only) or contact our support at [support@mailtrap.io](mailto:support@mailtrap.io). We're happy to help!
+If you can't find the solution to your problem here, feel free to ask a question over at [Mailtrap Community](https://community.mailtrap.io/) (Global accounts only) or contact our support team.
+
+The fastest way to contact us is from your Mailtrap account: click **Get in Touch** → **Get Help** → **Start conversation**. Your request goes straight to the right team.
+
+You can also email us. Use the address that matches **where your Mailtrap account was created**, not where you're located:
+
+| If you log in at… | Email                  |
+| ----------------- | ---------------------- |
+| mailtrap.io       | support@mailtrap.io    |
+| eu.mailtrap.io    | support@eu.mailtrap.io |
+
+{% hint style="info" %}
+Not sure which one you have? Check the address in your browser after you log in. Being based in Europe doesn't mean your account is in the EU region: only accounts created at eu.mailtrap.io are.
+{% endhint %}

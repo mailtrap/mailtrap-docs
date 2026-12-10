@@ -128,7 +128,3 @@ Remember that each domain has different API tokens (or SMTP passwords). You can 
 <a href="../../api-tokens.md" class="button primary" data-icon="magnifying-glass">Learn more about API Tokens</a>
 
 <div align="left" data-with-frame="true"><figure><img src="../../.gitbook/assets/SCR-20260915-syjq.png" alt="" width="563"><figcaption></figcaption></figure></div>
-
-{% hint style="info" %}
-If you need any help with SMTP integration, please contact our support team at [support@mailtrap.io](mailto:support@mailtrap.io).
-{% endhint %}

@@ -33,8 +33,6 @@ Learn more:
 * [SMTP Integration](email-live-sending/setup/smtp-integration.md)
 * [Sending Domain Setup](sending-domain/)
 
-If you have any questions, contact us at [support@mailtrap.io](mailto:support@mailtrap.io).
-
 **Important**: Make sure the address of the account owner is actively monitored. If we detect suspicious sending activity or need to clarify any important account details, we may contact you at this email address to ask additional questions, which helps avoid unnecessary account restrictions.
 
 </details>
@@ -227,7 +225,7 @@ For more details, refer to our:
 
 <summary>Do you have a bug bounty program?</summary>
 
-We do not. In case you have found a vulnerability on our website that you are eager to report to us, you are welcome to do so at [support@mailtrap.io](mailto:support@mailtrap.io). All issue reporters will be mentioned on our [changelog page](https://mailtrap.io/changelog/).
+We do not. In case you have found a vulnerability on our website that you are eager to report to us, you are welcome to do so by [contacting our support team](https://app.gitbook.com/o/v74qRpPPxS0pEfrGYqGj/sites/site_eWuT2/s/S3xyr7ba7aGO19rc8dSK/~/edit/~/changes/657/email-live-sending/troubleshooting#contact-support). All issue reporters will be mentioned on our [changelog page](https://mailtrap.io/changelog/).
 
 </details>
 

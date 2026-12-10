@@ -79,7 +79,3 @@ If you add all the required DNS records correctly, the Status of DNS records wil
 <div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/SCR-20260915-owzi.png" alt="" width="563"><figcaption></figcaption></figure></div>
 {% endstep %}
 {% endstepper %}
-
-{% hint style="info" %}
-If you have additional questions, consult the official [GoDaddy documentation](https://uk.godaddy.com/help/manage-dns-records-680) or contact us at [support@mailtrap.io](mailto:support@mailtrap.io).
-{% endhint %}

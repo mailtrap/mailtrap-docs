@@ -90,7 +90,7 @@ If you've verified all the above and still getting 401 errors:
 
 * Double-check that your FROM address domain matches your verified domain
 * Ensure there are no extra spaces or special characters in your credentials
-* Contact support at [support@mailtrap.io](mailto:support@mailtrap.io) with:
+* If you still need help, contact our support team from your Mailtrap account: click **Help Center** → **Get Help** → **Start conversation**. Please include:
   * Your domain name
   * The exact error message
   * A code sample showing how you're attempting to send

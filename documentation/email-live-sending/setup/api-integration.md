@@ -109,7 +109,3 @@ Mailtrap Email Live Sending API supports:
 * [email templates](https://docs.mailtrap.io/email-api-smtp/email-templates)
 * [custom variables](../advanced/custom-variables.md)
 * [email categories](../analytics/categories.md)
-
-{% hint style="info" %}
-If you need any help with API integration, please, contact our support team at [support@mailtrap.io](mailto:support@mailtrap.io).
-{% endhint %}

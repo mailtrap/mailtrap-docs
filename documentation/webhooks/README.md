@@ -10,7 +10,7 @@ description: >-
 Webhooks allow you to receive all information about your deliverability and activities within your account (Audit Log) almost in real-time.
 
 {% hint style="info" %}
-IPv6 ranges are AWS-provided, not Mailtrap-owned, and they're available on request. Feel free to contact us at _support@mailtrap.io._
+IPv6 ranges are AWS-provided, not Mailtrap-owned, and they're available on request. [Contact our support team](../email-live-sending/troubleshooting/#contact-support).
 {% endhint %}
 
 ### Event types
@@ -118,7 +118,7 @@ To edit, pause, or delete an active webhook, go back to the Webhooks tab and sel
 {% endstep %}
 {% endstepper %}
 
-**If you choose Campaigns**, you will receive events of the emails your [campaigns](../email-marketing/campaigns/README.md) send, with their `campaign_id`. Their **Unsubscribe** events also reach the Bulk Stream webhooks of Email Live Sending. Events of [automation](../email-marketing/automations.md) emails go to Bulk Stream webhooks, not to Campaigns ones.
+**If you choose Campaigns**, you will receive events of the emails your [campaigns](../email-marketing/campaigns/) send, with their `campaign_id`. Their **Unsubscribe** events also reach the Bulk Stream webhooks of Email Live Sending. Events of [automation](../email-marketing/automations.md) emails go to Bulk Stream webhooks, not to Campaigns ones.
 
 {% hint style="warning" %}
 Mailtrap webhooks are delivered only on ports 443 (for HTTPS) or 80 (for HTTP). Please be sure to use these ports only.
@@ -174,7 +174,7 @@ Mailtrap sends a `POST` request to your webhook URL with events as a JSON object
 <mark style="color:$info;">Campaign ID (for events of campaign emails)</mark>
 
 **subscription\_topic\_id** <mark style="color:$info;">integer</mark> <mark style="color:$primary;">optional</mark>\
-<mark style="color:$info;">[Subscription topic](../general/suppressions-list/subscription-topics-unsubscribe-groups.md) ID of the email (for campaign and automation emails that have a topic). On</mark> `unsubscribe` <mark style="color:$info;">events, only when the recipient unsubscribed on the Manage subscriptions page. It doesn't show which topics the recipient left or rejoined:</mark> `unsubscribe` <mark style="color:$info;">always covers all emails of the sending domain, and topic changes come in the</mark> `subscription_topics` <mark style="color:$info;">of</mark> `subscription preferences update` <mark style="color:$info;">events</mark>
+[<mark style="color:$info;">Subscription topic</mark>](../general/suppressions-list/subscription-topics-unsubscribe-groups.md) <mark style="color:$info;">ID of the email (for campaign and automation emails that have a topic). On</mark> `unsubscribe` <mark style="color:$info;">events, only when the recipient unsubscribed on the Manage subscriptions page. It doesn't show which topics the recipient left or rejoined:</mark> `unsubscribe` <mark style="color:$info;">always covers all emails of the sending domain, and topic changes come in the</mark> `subscription_topics` <mark style="color:$info;">of</mark> `subscription preferences update` <mark style="color:$info;">events</mark>
 
 **timestamp** <mark style="color:$info;">integer</mark> <mark style="color:$warning;">required</mark>\
 <mark style="color:$info;">Unix epoch timestamp</mark>
@@ -261,8 +261,8 @@ Mailtrap sends a `POST` request to your webhook URL with events as a JSON object
 
 **Responses**
 
-| <mark style="color:$success;">`200`</mark> | Return 200 to acknowledge successful receipt             |
-| ------------------------------------------ | -------------------------------------------------------- |
+| <mark style="color:$success;">`200`</mark> | Return 200 to acknowledge successful receipt                     |
+| ------------------------------------------ | ---------------------------------------------------------------- |
 | <mark style="color:$danger;">`500`</mark>  | Any other status triggers retry (every 5 min, up to 35 attempts) |
 
 **Payload**
@@ -575,7 +575,7 @@ Each line is a separate JSON object. Parse line by line.
 <mark style="color:$info;">Campaign ID (for events of campaign emails)</mark>
 
 **subscription\_topic\_id** <mark style="color:$info;">integer</mark> <mark style="color:$primary;">optional</mark>\
-<mark style="color:$info;">[Subscription topic](../general/suppressions-list/subscription-topics-unsubscribe-groups.md) ID of the email (for campaign and automation emails that have a topic). On</mark> `unsubscribe` <mark style="color:$info;">events, only when the recipient unsubscribed on the Manage subscriptions page. It doesn't show which topics the recipient left or rejoined:</mark> `unsubscribe` <mark style="color:$info;">always covers all emails of the sending domain, and topic changes come in the</mark> `subscription_topics` <mark style="color:$info;">of</mark> `subscription preferences update` <mark style="color:$info;">events</mark>
+[<mark style="color:$info;">Subscription topic</mark>](../general/suppressions-list/subscription-topics-unsubscribe-groups.md) <mark style="color:$info;">ID of the email (for campaign and automation emails that have a topic). On</mark> `unsubscribe` <mark style="color:$info;">events, only when the recipient unsubscribed on the Manage subscriptions page. It doesn't show which topics the recipient left or rejoined:</mark> `unsubscribe` <mark style="color:$info;">always covers all emails of the sending domain, and topic changes come in the</mark> `subscription_topics` <mark style="color:$info;">of</mark> `subscription preferences update` <mark style="color:$info;">events</mark>
 
 **timestamp** <mark style="color:$info;">integer</mark> <mark style="color:$warning;">required</mark>\
 <mark style="color:$info;">Unix epoch timestamp</mark>
@@ -662,8 +662,8 @@ Each line is a separate JSON object. Parse line by line.
 
 **Responses**
 
-| <mark style="color:$success;">`200`</mark> | Return 200 to acknowledge successful receipt             |
-| ------------------------------------------ | -------------------------------------------------------- |
+| <mark style="color:$success;">`200`</mark> | Return 200 to acknowledge successful receipt                     |
+| ------------------------------------------ | ---------------------------------------------------------------- |
 | <mark style="color:$danger;">`500`</mark>  | Any other status triggers retry (every 5 min, up to 35 attempts) |
 
 **Payload**

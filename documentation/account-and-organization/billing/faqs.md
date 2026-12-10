@@ -60,7 +60,7 @@ On your next regular billing date (August 10), you will be billed for:
 
 * The full price of the Business 100K plan;
 * The overage amount for 22K emails.
-  * You were paying a prorated amount for 88K emails during the upgrade, so the ov[Ready to merge](https://app.gitbook.com/o/v74qRpPPxS0pEfrGYqGj/sites/site_eWuT2/s/S3xyr7ba7aGO19rc8dSK/~/edit/~/changes/637/account-and-organization/billing/faqs/~/merge-status)erage will be 110K (actual sent emails) - 88K (paid during the upgrade) = 22K)
+  * You were paying a prorated amount for 88K emails during the upgrade, so the ov[Ready to merge](faqs.md)erage will be 110K (actual sent emails) - 88K (paid during the upgrade) = 22K)
 
 ### How can I pay?
 
@@ -150,7 +150,7 @@ We can't. You should add your billing details to the [Billing Settings](https://
 
 We don't provide purchase orders for Mailtrap subscriptions.
 
-However, if your billing flow requires it, feel free to send your purchase order to our customer support at [support@mailtrap.io](mailto:support@mailtrap.io).
+However, if your billing flow requires it, feel free to send your purchase order to our customer support.
 
 ### Can I move my billing subscription to another account?
 
@@ -175,7 +175,14 @@ You can get in touch with the Mailtrap Support team using one of the following w
 
 <div align="left" data-with-frame="true"><img src="../../.gitbook/assets/SCR-20261003-txgi.png" alt="" width="563"></div>
 
-* **Email us at** 📧 support@mailtrap.io
+*   You can also email us. Use the address that matches **where your Mailtrap account was created**, not where you're located:
+
+    | If you log in at… | Email                  |
+    | ----------------- | ---------------------- |
+    | mailtrap.io       | support@mailtrap.io    |
+    | eu.mailtrap.io    | support@eu.mailtrap.io |
+
+    <div data-gb-custom-block data-tag="hint" data-style="info" class="hint hint-info"><p>Not sure which one you have? Check the address in your browser after you log in. Being based in Europe doesn't mean your account is in the EU region: only accounts created at eu.mailtrap.io are.</p></div>
 
 ### How can I cancel my subscription?
 
