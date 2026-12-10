@@ -7,6 +7,10 @@ coverY: 0
 
 Add the official Mailtrap add-on to your Heroku app to test emails in Email Sandbox.
 
+{% hint style="info" %}
+This integration is available for Global-region accounts only.
+{% endhint %}
+
 <a href="https://devcenter.heroku.com/articles/mailtrap" class="button primary">Mailtrap add-on on Heroku Dev Center</a>
 
 ### Overview
@@ -34,7 +38,7 @@ The add-on adds a `MAILTRAP_API_TOKEN` config var to your app.
 
 1. Open the Mailtrap dashboard with `heroku addons:open mailtrap`, or select **Mailtrap** under **Add-ons** in the Heroku Dashboard.
 2. Go to **Sandboxes**, open your sandbox, and copy the SMTP credentials from the **Integration** tab. You can also pick your language or framework under **Code Samples** and copy the ready-made configuration.
-3. Add the credentials to your app's email settings. The host is `sandbox.smtp.mailtrap.io` (Global) or `sandbox.smtp.eu.mailtrap.io` (EU), and the recommended port is `2525`.
+3. Add the credentials to your app's email settings. The host is `sandbox.smtp.mailtrap.io`, and the recommended port is `2525`.
 
 For Rails and Django examples, see the [Heroku Dev Center article](https://devcenter.heroku.com/articles/mailtrap).
 
