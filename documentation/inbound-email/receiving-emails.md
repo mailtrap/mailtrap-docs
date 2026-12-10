@@ -21,26 +21,41 @@ layout:
     visible: true
 ---
 
-# Receiving Emails
+# Receiving emails
 
 In this article, you'll learn how to create an inbound inbox and start receiving emails.
 
 {% hint style="info" %}
-You need account-level token to `create` an inbound inbox.&#x20;
+Mailtrap has two regions: Global and EU. If your account is in the EU, use the hosts listed in EU Data Residency.
 {% endhint %}
 
 #### Step 1. Create a folder via the API
 
 First, you need to create a folder for categorizing and storing your inboxes. To **create a folder**, use the following command:
 
-```
+{% tabs %}
+{% tab title="Global" %}
+```bash
 curl -X POST https://mailtrap.io/api/inbound/folders \
   -H 'Authorization: Bearer YOUR_API_KEY' \
   -H 'Content-Type: application/json' \
   -d '{ "name": "Support" }'
 ```
+{% endtab %}
 
-**Note**: Make sure to replace `YOUR_API_KEY` with your actual [Mailtrap API token](https://docs.mailtrap.io/api-tokens).
+{% tab title="EU" %}
+{% code expandable="true" %}
+```bash
+curl -X POST https://eu.mailtrap.io/api/inbound/folders \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{ "name": "Support" }'
+```
+{% endcode %}
+{% endtab %}
+{% endtabs %}
+
+**Note**: Make sure to replace `YOUR_API_KEY` with your actual [Mailtrap API token](https://docs.mailtrap.io/api-tokens). You also need account-level token to `create` an inbound inbox.
 
 The command should give you the following output: `{"id":10,"name":"Support"}%`
 
@@ -48,12 +63,27 @@ The command should give you the following output: `{"id":10,"name":"Support"}%`
 
 Insert your folder ID, enter the desired inbox name, and create an inbox with the following command:
 
-```
+{% tabs %}
+{% tab title="Global" %}
+```bash
 curl -X POST https://mailtrap.io/api/inbound/folders/{folder_id}/inboxes \
   -H 'Authorization: Bearer YOUR_API_KEY' \
   -H 'Content-Type: application/json' \
   -d '{ "name": "Support tickets" }'
 ```
+{% endtab %}
+
+{% tab title="EU" %}
+{% code expandable="true" %}
+```bash
+curl -X POST https://eu.mailtrap.io/api/inbound/folders/{folder_id}/inboxes \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{ "name": "Support tickets" }'
+```
+{% endcode %}
+{% endtab %}
+{% endtabs %}
 
 The terminal should send you a following message: `{"id":15,"name":"Support tickets","address":"support-tickets-62fedace@inbound-mailtrap.io","domain_id":894}`
 
@@ -69,14 +99,27 @@ Mailtrap returns a fully parsed email object, including envelope fields (sender,
 
 To **list messages** from your inbound inbox, use the following command:
 
-```
+{% tabs %}
+{% tab title="Global" %}
+```bash
 curl -X GET 'https://mailtrap.io/api/inbound/inboxes/{inbox_id}/messages' \
   -H 'Authorization: Bearer YOUR_API_KEY'
 ```
+{% endtab %}
+
+{% tab title="EU" %}
+{% code expandable="true" %}
+```bash
+curl -X GET 'https://eu.mailtrap.io/api/inbound/inboxes/{inbox_id}/messages' \
+  -H 'Authorization: Bearer YOUR_API_KEY'
+```
+{% endcode %}
+{% endtab %}
+{% endtabs %}
 
 **Note**: Make sure to replace `{inbox_id}` with your actual inbox ID (i.e., 15).
 
-You should get the following output:&#x20;
+You should get the following output:
 
 ```json
 {"data":[{"id":"1866872391602282496","inbox_id":15,"from":"Ivan Djuric <demo.eth@gmail.com>","to":["support-tickets-62fedace@inbound-mailtrap.io"],"cc":[],"bcc":[],"reply_to":null,"subject":"Hello from the other side","headers":{"mime-version":"1.0 (Mac OS X Mail 16.0 (3864.600.51.1.1))","return-path":"demo.eth@gmail.com"},"size":3665,"html_size":null,"text_size":24,"received_at":"2026-06-02T08:17:31.878Z","rfc_message_id":"2C613DD4-6E5E-429C-B430-60325BA31E25@gmail.com","in_reply_to":null,"references":[],"thread_id":"1866872391602282497","attachments":[],"forwards":[]}],"total_count":1,"last_id":null}
@@ -84,17 +127,43 @@ You should get the following output:&#x20;
 
 You can use the message ID, the `id` field, to **get a message**:
 
-```
+{% tabs %}
+{% tab title="Global" %}
+```bash
 curl -X GET https://mailtrap.io/api/inbound/inboxes/{inbox_id}/messages/{id} \
   -H 'Authorization: Bearer YOUR_API_KEY'
 ```
+{% endtab %}
+
+{% tab title="EU" %}
+{% code expandable="true" %}
+```bash
+curl -X GET https://eu.mailtrap.io/api/inbound/inboxes/{inbox_id}/messages/{id} \
+  -H 'Authorization: Bearer YOUR_API_KEY'
+```
+{% endcode %}
+{% endtab %}
+{% endtabs %}
 
 Or, **delete a message** if you wish:
 
-```
+{% tabs %}
+{% tab title="Global" %}
+```bash
 curl -X DELETE https://mailtrap.io/api/inbound/inboxes/{inbox_id}/messages/{id} \
   -H 'Authorization: Bearer YOUR_API_KEY'
 ```
+{% endtab %}
+
+{% tab title="EU" %}
+{% code expandable="true" %}
+```bash
+curl -X DELETE https://eu.mailtrap.io/api/inbound/inboxes/{inbox_id}/messages/{id} \
+  -H 'Authorization: Bearer YOUR_API_KEY'
+```
+{% endcode %}
+{% endtab %}
+{% endtabs %}
 
 ### Creating a custom domain (catch-all) inbox
 
@@ -125,12 +194,27 @@ Once you have all of the above, you are now ready to create an inbox:
 
 Insert your folder ID, enter the desired inbox name, and create an inbox with the following command:
 
-```
+{% tabs %}
+{% tab title="Global" %}
+```bash
 curl -X POST https://mailtrap.io/api/inbound/folders/{folder_id}/inboxes \
   -H 'Authorization: Bearer YOUR_API_KEY' \
   -H 'Content-Type: application/json' \
   -d '{ "name": "Support tickets", "domain_id": domain_id }'
 ```
+{% endtab %}
+
+{% tab title="EU" %}
+{% code expandable="true" %}
+```bash
+curl -X POST https://eu.mailtrap.io/api/inbound/folders/{folder_id}/inboxes \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{ "name": "Support tickets", "domain_id": domain_id }'
+```
+{% endcode %}
+{% endtab %}
+{% endtabs %}
 
 The terminal should send you something like this message: `{"id": 2, "name": "Support tickets", "address": "*@your-domain.com", "domain_id": 894 }`
 
