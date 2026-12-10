@@ -4,8 +4,10 @@ Mailtrap uses Handlebars as its template engine. If your current provider also u
 
 This guide walks you through the full migration process: exporting templates from your current provider, converting syntax where needed, creating templates in Mailtrap, and updating your send calls.
 
+**Hint**: The number of email templates depends on your plan and is counted across your organization. If you are migrating a larger template library, prioritize your highest-traffic templates first.
+
 {% hint style="info" %}
-The number of email templates depends on your plan and is counted across your organization. If you are migrating a larger template library, prioritize your highest-traffic templates first.
+Mailtrap has two regions: Global and EU. If your account is in the EU, use the hosts listed in EU Data Residency.
 {% endhint %}
 
 ### Prerequisites
@@ -102,7 +104,7 @@ The only differences are on the API side:
 | Template versioning | `t:version` parameter                    | Not supported                      |
 
 {% hint style="info" %}
-Mailgun’s batch sending uses `%recipient.varname%` placeholders, which is a separate system from Handlebars templates. Mailtrap does not support this syntax. For batch sends, use the bulk endpoint (`bulk.api.mailtrap.io/api/send`) with individual `template_variables` per message.
+Mailgun’s batch sending uses `%recipient.varname%` placeholders, which is a separate system from Handlebars templates. Mailtrap does not support this syntax. For batch sends, use the bulk endpoint (**Global**: `bulk.api.mailtrap.io/api/send` or **EU**: `bulk.api.eu.mailtrap.io/api/send` with individual `template_variables` per message.
 {% endhint %}
 
 </details>
@@ -288,6 +290,9 @@ To create a template programmatically, send a POST request to the Templates API.
 
 **Create a template**:
 
+{% tabs %}
+{% tab title="Global" %}
+{% code expandable="true" %}
 ```bash
 curl --request POST \
   --url https://mailtrap.io/api/accounts/{account_id}/email_templates \
@@ -303,6 +308,29 @@ curl --request POST \
   }
 }'
 ```
+{% endcode %}
+{% endtab %}
+
+{% tab title="EU" %}
+{% code expandable="true" %}
+```bash
+curl --request POST \
+  --url https://eu.mailtrap.io/api/accounts/{account_id}/email_templates \
+  --header 'Api-Token: YOUR_API_TOKEN' \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "email_template": {
+    "name": "Welcome Email",
+    "subject": "Welcome to {{company_name}}!",
+    "category": "onboarding",
+    "body_html": "<h1>Welcome {{user_name}}!</h1><p>Thanks for signing up.</p>",
+    "body_text": "Welcome {{user_name}}! Thanks for signing up."
+  }
+}'
+```
+{% endcode %}
+{% endtab %}
+{% endtabs %}
 
 Replace `{account_id}` with your Mailtrap account ID (found in the URL when you log in: `https://mailtrap.io/accounts/{account_id}/...`), and `YOUR_API_TOKEN` with your API token.
 
@@ -324,14 +352,30 @@ The response includes the template `uuid`, which you will use in your send calls
 
 **List all templates**:
 
+{% tabs %}
+{% tab title="Global" %}
 ```bash
 curl --request GET \
   --url https://mailtrap.io/api/accounts/{account_id}/email_templates \
   --header 'Api-Token: YOUR_API_TOKEN'
 ```
+{% endtab %}
+
+{% tab title="EU" %}
+{% code expandable="true" %}
+```bash
+curl --request GET \
+  --url https://eu.mailtrap.io/api/accounts/{account_id}/email_templates/{email_template_id} \
+  --header 'Api-Token: YOUR_API_TOKEN'
+```
+{% endcode %}
+{% endtab %}
+{% endtabs %}
 
 **Update a template**:
 
+{% tabs %}
+{% tab title="First Tab" %}
 ```bash
 curl --request PATCH \
   --url https://mailtrap.io/api/accounts/{account_id}/email_templates/{email_template_id} \
@@ -343,16 +387,48 @@ curl --request PATCH \
   }
 }'
 ```
+{% endtab %}
+
+{% tab title="Second Tab" %}
+{% code expandable="true" %}
+```bash
+curl --request PATCH \
+  --url https://eu.mailtrap.io/api/accounts/{account_id}/email_templates/{email_template_id} \
+  --header 'Api-Token: YOUR_API_TOKEN' \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "email_template": {
+    "body_html": "<h1>Welcome {{user_name}}!</h1><p>Updated content here.</p>"
+  }
+}'
+```
+{% endcode %}
+{% endtab %}
+{% endtabs %}
 
 Only include the fields you want to change. All fields are optional on update.
 
 **Delete a template**:
 
+{% tabs %}
+{% tab title="Global" %}
 ```bash
 curl --request DELETE \
   --url https://mailtrap.io/api/accounts/{account_id}/email_templates/{email_template_id} \
   --header 'Api-Token: YOUR_API_TOKEN'
 ```
+{% endtab %}
+
+{% tab title="EU" %}
+{% code expandable="true" %}
+```bash
+curl --request DELETE \
+  --url https://eu.mailtrap.io/api/accounts/{account_id}/email_templates/{email_template_id} \
+  --header 'Api-Token: YOUR_API_TOKEN'
+```
+{% endcode %}
+{% endtab %}
+{% endtabs %}
 
 {% hint style="warning" %}
 **Warning**: Template deletion is permanent and cannot be undone. Any send calls referencing the deleted template’s UUID will fail.
@@ -364,6 +440,9 @@ After creating your templates in Mailtrap, update the API calls in your applicat
 
 **Send an email with a template**:
 
+{% tabs %}
+{% tab title="Global" %}
+{% code expandable="true" %}
 ```bash
 curl --request POST \
   --url https://send.api.mailtrap.io/api/send \
@@ -387,6 +466,37 @@ curl --request POST \
   }
 }'
 ```
+{% endcode %}
+{% endtab %}
+
+{% tab title="EU" %}
+{% code expandable="true" %}
+```bash
+curl --request POST \
+  --url https://send.api.eu.mailtrap.io/api/send \
+  --header 'Authorization: Bearer YOUR_MAILTRAP_API_KEY' \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "from": {
+    "email": "sender@yourdomain.com",
+    "name": "Your App"
+  },
+  "to": [
+    {
+      "email": "recipient@example.com",
+      "name": "Jane Doe"
+    }
+  ],
+  "template_uuid": "b81aabcd-1a1e-41cf-91b6-eca0254b3d96",
+  "template_variables": {
+    "user_name": "Jane Doe",
+    "order_number": "12345"
+  }
+}'
+```
+{% endcode %}
+{% endtab %}
+{% endtabs %}
 
 When you use `template_uuid`, the subject, HTML body, and text body come from the template.
 
