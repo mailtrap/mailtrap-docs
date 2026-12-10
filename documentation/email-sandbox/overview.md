@@ -262,6 +262,8 @@ $response = $mailtrap->sandbox()
 
 Each sandbox automatically gets unique email addresses:
 
+{% tabs %}
+{% tab title="Global" %}
 ```
 # Example addresses for your sandbox:
 sandbox-12345@inbox.mailtrap.io
@@ -272,6 +274,21 @@ test-project-67890@inbox.mailtrap.io
 2. Process received email via API/SDK or review in your Sandbox
 3. Test reply handling and parsing
 ```
+{% endtab %}
+
+{% tab title="EU" %}
+```
+# Example addresses for your sandbox:
+sandbox-12345@inbox.eu.mailtrap.io
+test-project-67890@inbox.eu.mailtrap.io
+
+# Test inbound email processing:
+1. Send email to your sandbox address
+2. Process received email via API/SDK or review in your Sandbox
+3. Test reply handling and parsing
+```
+{% endtab %}
+{% endtabs %}
 
 ### Framework Examples
 
