@@ -121,9 +121,21 @@ curl -X GET 'https://eu.mailtrap.io/api/inbound/inboxes/{inbox_id}/messages' \
 
 You should get the following output:
 
+{% tabs %}
+{% tab title="First Tab" %}
 ```json
 {"data":[{"id":"1866872391602282496","inbox_id":15,"from":"Ivan Djuric <demo.eth@gmail.com>","to":["support-tickets-62fedace@inbound-mailtrap.io"],"cc":[],"bcc":[],"reply_to":null,"subject":"Hello from the other side","headers":{"mime-version":"1.0 (Mac OS X Mail 16.0 (3864.600.51.1.1))","return-path":"demo.eth@gmail.com"},"size":3665,"html_size":null,"text_size":24,"received_at":"2026-06-02T08:17:31.878Z","rfc_message_id":"2C613DD4-6E5E-429C-B430-60325BA31E25@gmail.com","in_reply_to":null,"references":[],"thread_id":"1866872391602282497","attachments":[],"forwards":[]}],"total_count":1,"last_id":null}
 ```
+{% endtab %}
+
+{% tab title="Second Tab" %}
+{% code expandable="true" %}
+```json
+{"data":[{"id":"1866872391602282496","inbox_id":15,"from":"Ivan Djuric <demo.eth@gmail.com>","to":["support-tickets-62fedace@inbound-mailtrap.eu"],"cc":[],"bcc":[],"reply_to":null,"subject":"Hello from the other side","headers":{"mime-version":"1.0 (Mac OS X Mail 16.0 (3864.600.51.1.1))","return-path":"demo.eth@gmail.com"},"size":3665,"html_size":null,"text_size":24,"received_at":"2026-06-02T08:17:31.878Z","rfc_message_id":"2C613DD4-6E5E-429C-B430-60325BA31E25@gmail.com","in_reply_to":null,"references":[],"thread_id":"1866872391602282497","attachments":[],"forwards":[]}],"total_count":1,"last_id":null}
+```
+{% endcode %}
+{% endtab %}
+{% endtabs %}
 
 You can use the message ID, the `id` field, to **get a message**:
 
@@ -167,7 +179,7 @@ curl -X DELETE https://eu.mailtrap.io/api/inbound/inboxes/{inbox_id}/messages/{i
 
 ### Creating a custom domain (catch-all) inbox
 
-By default, Mailtrap-generated inboxes use an address under the `@inbound-mailtrap.io` domain. If you prefer to use your own sending domain for your inbox address, you can create a catch-all inbox under that domain.
+By default, Mailtrap-generated inboxes use an address under the `@inbound-mailtrap.io` global domain or `@inbound-mailtrap.eu`  EU domain. If you prefer to use your own sending domain for your inbox address, you can create a catch-all inbox under that domain.
 
 {% stepper %}
 {% step %}

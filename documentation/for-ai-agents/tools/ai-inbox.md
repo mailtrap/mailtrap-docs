@@ -53,6 +53,9 @@ Mailtrap has two regions: Global and EU. If your account is in the EU, use the h
 
 #### Example parsed message
 
+{% tabs %}
+{% tab title="Global" %}
+{% code expandable="true" %}
 ```json
 {
   "id": "1866872391602282496",
@@ -91,6 +94,52 @@ Mailtrap has two regions: Global and EU. If your account is in the EU, use the h
   "text_body": "Hey team, we were charged twice..."
 }
 ```
+{% endcode %}
+{% endtab %}
+
+{% tab title="EU" %}
+{% code expandable="true" %}
+```json
+{
+  "id": "1866872391602282496",
+  "inbox_id": 15,
+  "from": "Sarah Chen <sarah@acme.co>",
+  "to": ["support-bot-62fedace@inbound-mailtrap.eu"],
+  "cc": [],
+  "bcc": [],
+  "reply_to": null,
+  "subject": "Need help with our last invoice",
+  "headers": { "mime-version": "1.0" },
+  "size": 190000,
+  "html_size": 512,
+  "text_size": 120,
+  "received_at": "2026-05-27T10:42:11Z",
+  "rfc_message_id": "CAF2xY8kq3@mail.acme.co",
+  "in_reply_to": null,
+  "references": [],
+  "thread_id": "1866872391602282497",
+  "attachments": [
+    {
+      "attachment_id": "a1b2c3d4",
+      "size": 188416,
+      "filename": "invoice-4821.png",
+      "content_type": "image/png",
+      "content_disposition": "attachment",
+      "content_id": null,
+      "download_url": "https://...",
+      "download_url_expires_at": "2026-05-27T11:42:11Z"
+    }
+  ],
+  "forwards": [],
+  "raw_message_url": "https://...",
+  "raw_message_expires_at": "2026-05-27T11:42:11Z",
+  "html_body": "<p>Hey team,</p>...",
+  "text_body": "Hey team, we were charged twice..."
+}
+```
+{% endcode %}
+{% endtab %}
+{% endtabs %}
 
 #### Endpoints
 
