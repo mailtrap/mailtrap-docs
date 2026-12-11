@@ -32,7 +32,7 @@ If a payment fails, for example because your card expired or had insufficient fu
 
 If your account has an unpaid balance, you can pay it at any time from **Billing Overview**. You don't need to renew your subscription or buy a new plan to do it.
 
-<figure><img src="../../.gitbook/assets/2-outstanding-balance-and-next-payment copy (1).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/2-outstanding-balance-and-next-payment copy.png" alt=""><figcaption></figcaption></figure>
 
 If an overage payment fails, you can't use any more overage until you pay the outstanding balance. You can still send emails within your plan's monthly limit.
 
