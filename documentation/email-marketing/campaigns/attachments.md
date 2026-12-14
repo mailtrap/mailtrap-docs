@@ -73,4 +73,4 @@ You can add or remove files only while the campaign is a draft. To change the fi
 * A campaign with files can take longer to start, because Mailtrap reviews it before sending.
 * The campaign page shows the number of files and their size in the **Attachments** section. On a draft, click **Edit** there to change the files. After the campaign is scheduled or sent, click the number of files to see and download them.
 * When you duplicate a campaign, the copy gets the same files. Deleting one campaign does not remove the files from the other.
-* Attachments are available for campaigns only. [Email templates](../email-templates.md), [automations](../automations.md) and the campaigns API do not support them. To send attachments through an API, use the [Email Live Sending API](../../email-live-sending/setup/api-integration.md).
+* In Email Marketing, attachments are available for campaigns only. [Email templates](../email-templates.md), [automations](../automations.md) and the campaigns API do not support them. To send attachments through an API, use the [Email Live Sending API](../../email-live-sending/setup/api-integration.md).
