@@ -22,11 +22,12 @@ To send a document, a spreadsheet or a presentation, save it as a PDF first.
 
 Mailtrap checks the content of each file, not only its name:
 
-* If the content is an allowed type but the extension is wrong, Mailtrap corrects the extension.
+* If the file name ends in an allowed extension that does not match the content, Mailtrap corrects the extension. For example, a PNG file named `photo.jpg` becomes `photo.png`.
+* If the file has a different extension or no extension, Mailtrap rejects it. A text file must have the `.txt` extension.
 * If the content is not an allowed type, Mailtrap rejects the file, even when its name ends in an allowed extension.
-* If a PDF has scripts, embedded files or password protection, Mailtrap rejects it. To send it, print it to a new PDF.
+* If a PDF has scripts, embedded files, form actions or password protection, Mailtrap rejects it. To send it, print it to a new PDF.
 
-Mailtrap also removes quotes and control characters from file names.
+Mailtrap removes double quotes and control characters from file names. It replaces characters such as `: ; ? * % $ | < >` with a dash. For example, `Q4 plan: 50% off.pdf` becomes `Q4 plan- 50- off.pdf`.
 
 ## Add files to a campaign
 
@@ -73,4 +74,4 @@ You can add or remove files only while the campaign is a draft. To change the fi
 * A campaign with files can take longer to start, because Mailtrap reviews it before sending.
 * The campaign page shows the number of files and their size in the **Attachments** section. On a draft, click **Edit** there to change the files. After the campaign is scheduled or sent, click the number of files to see and download them.
 * When you duplicate a campaign, the copy gets the same files. Deleting one campaign does not remove the files from the other.
-* In Email Marketing, attachments are available for campaigns only. [Email templates](../email-templates.md), [automations](../automations.md) and the campaigns API do not support them. To send attachments through an API, use the [Email Live Sending API](../../email-live-sending/setup/api-integration.md).
+* In Email Marketing, attachments are available for campaigns only. [Email templates](../email-templates.md) and [automations](../automations.md) do not support them. You cannot add or remove files through the campaigns API. If you start or schedule a campaign through the API, it sends the files that you added in the app. To attach files through an API, use the [Email Live Sending API](../../email-live-sending/setup/api-integration.md).
