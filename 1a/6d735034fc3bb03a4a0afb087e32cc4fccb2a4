@@ -1,0 +1,39 @@
+documentation/email-marketing/campaigns/attachments.md
+  s_99b2ed1f8427ee::t_2a4fdc5f68fd63 2-3
+  s_03316471f1fb05::t_c7dcf396857f46 116
+  s_99b2ed1f8427ee::t_5c35ff5063b75d 124-126,130-133
+  s_99b2ed1f8427ee::t_83faccf17eaafd 123
+  s_99b2ed1f8427ee::t_e7db2a00a1f2a6 66-112,115
+  s_99b2ed1f8427ee::t_73aeb7a55e22f2 16
+  s_99b2ed1f8427ee::t_e767d4adf5ee2e 8
+documentation/email-marketing/automations.md
+  s_99b2ed1f8427ee::t_365f1b61e26087 90
+documentation/SUMMARY.md
+  s_99b2ed1f8427ee::t_365f1b61e26087 118
+documentation/email-marketing/campaigns/README.md
+  s_99b2ed1f8427ee::t_365f1b61e26087 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1a6d735034fc3bb03a4a0afb087e32cc4fccb2a4",
+  "prompts": {},
+  "sessions": {
+    "s_03316471f1fb05": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "abbac77f-71ac-436c-b525-a2fa26d7a62b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "IzikAJ <izikaj@gmail.com>"
+    },
+    "s_99b2ed1f8427ee": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8701d868-e00e-4bd6-89ce-babcdad46061",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "IzikAJ <izikaj@gmail.com>"
+    }
+  }
+}
