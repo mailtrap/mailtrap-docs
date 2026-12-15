@@ -1,7 +1,3 @@
----
-hidden: true
----
-
 # Data Regions
 
 Mailtrap supports two data regions: Global and EU.
