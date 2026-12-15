@@ -1,11 +1,11 @@
 ---
-title: Campaign attachments
-description: Attach files to an email marketing campaign and learn the limits that apply
+title: Email attachments
+description: Attach files to campaigns and automation emails, and learn the limits that apply
 ---
 
 # Overview
 
-Attach files, such as a catalog, a price list or an event invitation, to a campaign. Every recipient gets the same files as real email attachments. Mailtrap does not replace merge tags inside the files.
+Attach files, such as a catalog, a price list or an event invitation, to a campaign or to an automation email. Every recipient gets the same files as real email attachments. Mailtrap does not replace merge tags inside the files.
 
 {% hint style="info" %}
 Attachments make each email larger. Large emails are slower to deliver and can land in spam more often. For large files, put a link to the file in the email instead.
@@ -13,7 +13,7 @@ Attachments make each email larger. Large emails are slower to deliver and can l
 
 ## Limits
 
-* Up to 5 files per campaign
+* Up to 5 files per email. A campaign has one email. Each **Send email** step of an automation has its own email.
 * Up to 1 MB per file
 * No empty files
 * Allowed file types: PDF, PNG, JPG, GIF, TXT, ICS
@@ -63,7 +63,56 @@ Click **Done**.
 
 You can add or remove files only while the campaign is a draft. To change the files of a scheduled campaign, click **Cancel Scheduling** first. For more information, see [Campaign scheduling](../campaign-management/scheduling.md). After the campaign starts sending, its files cannot change.
 
+## Add files to an automation email
+
+Each **Send email** step has its own files.
+
+{% stepper %}
+{% step %}
+#### Open the Send email step
+
+Open a draft automation and click a **Send email** step. The step must have an email: enter the subject or choose a template first.
+{% endstep %}
+
+{% step %}
+#### Open the Attachments window
+
+In the step sidebar, below **Design**, click **Attach Files**. When the email has files, the **Attachments** row shows their number and size, for example **2 files, 842 kB**. To change the files, click the number of files or **Edit**.
+
+You can also click **Attach Files** in the header of the email editor. When the email has files, the button shows their number, for example **Attach Files (2)**.
+{% endstep %}
+
+{% step %}
+#### Add the files
+
+Click **Browse files**, or drag files to the window. The limits are the same as for campaigns.
+
+To remove a file, click the **×** next to it.
+{% endstep %}
+
+{% step %}
+#### Close the window
+
+Click **Done**.
+{% endstep %}
+{% endstepper %}
+
+### When you can change the files
+
+* **Draft:** add and remove files.
+* **Active or paused:** the automation is read-only. Click **Edit** in the banner to move it back to draft, then change the files.
+* **Disabled or rejected:** when you change the files, the automation moves back to draft.
+* **Under review:** you cannot change the files.
+
+When the automation moves back to draft, it stops sending until you activate it again.
+
+### Review on activation
+
+When you activate an automation that has files, Mailtrap reviews it before it starts sending. Until the review ends, the automation shows **Under review**. This happens on each activation, also after you move the automation back to draft or disable it.
+
 ## Test the files
+
+In a campaign, **Send Test** is on the **Design** step. In an automation, it is in the **Design** block of the step sidebar and in the header of the email editor.
 
 * **Send Test** → **Email address** sends the test email with the files.
 * **Send Test** → **Device Previews** sends the test email to Email Sandbox without the files. For more information, see [Device Previews](../../email-sandbox/testing/device-previews.md). To check the files, send a test email to your own address.
@@ -71,7 +120,14 @@ You can add or remove files only while the campaign is a draft. To change the fi
 ## What to know
 
 * Links inside the files are not tracked.
+* In Email Marketing, attachments are available for campaigns and [automation](../automations.md) emails. Saved [email templates](../email-templates.md) do not keep files. You cannot add or remove files through the campaigns API. If you start or schedule a campaign through the API, it sends the files that you added in the app. To attach files through an API, use the [Email Live Sending API](../../email-live-sending/setup/api-integration.md).
+
+### Campaigns
+
 * A campaign with files can take longer to start, because Mailtrap reviews it before sending.
 * The campaign page shows the number of files and their size in the **Attachments** section. On a draft, click **Edit** there to change the files. After the campaign is scheduled or sent, click the number of files to see and download them.
 * When you duplicate a campaign, the copy gets the same files. Deleting one campaign does not remove the files from the other.
-* In Email Marketing, attachments are available for campaigns only. [Email templates](../email-templates.md) and [automations](../automations.md) do not support them. You cannot add or remove files through the campaigns API. If you start or schedule a campaign through the API, it sends the files that you added in the app. To attach files through an API, use the [Email Live Sending API](../../email-live-sending/setup/api-integration.md).
+
+### Automations
+
+* When you duplicate an automation, the copy gets the same files. Deleting one automation does not remove the files from the other.
