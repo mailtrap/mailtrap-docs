@@ -42,6 +42,7 @@
   * [Integration with Live Sending](email-templates/integration.md)
   * [Debugging with Sandbox](email-templates/debugging.md)
   * [Migrate templates](email-templates/migrate-templates.md)
+* [EU Data Residency](general/eu-data-residency.md)
 * [FAQ](faq.md)
 
 ## <i class="fa-paper-plane">:paper-plane:</i> Email Live Sending
