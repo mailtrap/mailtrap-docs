@@ -124,6 +124,13 @@ A branch you create with `neon branches create` doesn't expire unless you pass `
 ```bash
 neon branches delete --project-id "$NEON_PROJECT_ID" "preview/pr-${PR_NUMBER}"
 ```
+
+A run of the script that started before the pull request closed can create the branch again after this deletion. To prevent that, give the job that runs the script and the job that deletes the branch the same concurrency group. GitHub Actions then starts the deletion only after a running setup job finishes:
+
+```yaml
+concurrency:
+  group: neon-preview-${{ github.event.pull_request.number }}
+```
 {% endstep %}
 {% endstepper %}
 
@@ -150,18 +157,19 @@ async function auth(path, body) {
   return response.json();
 }
 
-// The IDs of the emails to TEST_EMAIL in the sandbox, newest first.
-async function messageIds() {
+// The emails to TEST_EMAIL in the sandbox, newest first.
+async function messages() {
   const url = `${sandbox}/messages?search=${encodeURIComponent(TEST_EMAIL)}`;
-  const messages = await (await fetch(url, { headers: mailtrapHeaders })).json();
-  return messages.filter((m) => m.to_email === TEST_EMAIL).map((m) => m.id);
+  const results = await (await fetch(url, { headers: mailtrapHeaders })).json();
+  return results.filter((m) => m.to_email === TEST_EMAIL);
 }
 
+// Waits for a new sign-in code email, which has the subject "Your Sign-In Code - <app name>".
 async function waitForCode(seen) {
   for (let attempt = 0; attempt < 20; attempt++) {
-    const id = (await messageIds()).find((id) => !seen.includes(id));
-    if (id) {
-      const text = await (await fetch(`${sandbox}/messages/${id}/body.txt`, { headers: mailtrapHeaders })).text();
+    for (const message of await messages()) {
+      if (seen.includes(message.id) || !message.subject.includes("Sign-In Code")) continue;
+      const text = await (await fetch(`${sandbox}/messages/${message.id}/body.txt`, { headers: mailtrapHeaders })).text();
       const code = text.match(/\b\d{6}\b/)?.[0];
       if (code) return code;
     }
@@ -170,7 +178,7 @@ async function waitForCode(seen) {
   throw new Error(`No code for ${TEST_EMAIL} arrived in the sandbox`);
 }
 
-const seen = await messageIds();
+const seen = (await messages()).map((message) => message.id);
 await auth("/email-otp/send-verification-otp", { email: TEST_EMAIL, type: "sign-in" });
 const code = await waitForCode(seen);
 const session = await auth("/sign-in/email-otp", { email: TEST_EMAIL, otp: code });
@@ -205,7 +213,7 @@ neon neon-auth domain add https://your-preview-url.example.com \
 ```
 
 {% hint style="info" %}
-The test reads the first six-digit number in the email, which is the code in Neon's default emails. The sandbox can hold emails from other branches and earlier runs, so the test notes the emails to `TEST_EMAIL` that are already there and waits for a new one. Two tests that run at the same time with the same address can read each other's code.
+The test reads the first six-digit number in the email, which is the code in Neon's default emails. The sandbox can hold emails from other branches and earlier runs, so the test notes the emails to `TEST_EMAIL` that are already there and waits for a new sign-in code email. It skips other new emails to that address. Two tests that run at the same time with the same address can read each other's code.
 
 The sandbox rejects emails over your plan's [limit per 10 seconds](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/email-sandbox/features-and-limits), and Managed Better Auth still reports the code as sent. The test then stops with `No code for ... arrived in the sandbox`. Also respect the [API rate limits](https://app.gitbook.com/s/bUK33X2o81D3048ultKu/rate-limits) if many tests share a sandbox.
 {% endhint %}

@@ -182,6 +182,9 @@ type NeonAuthEvent = {
   };
 };
 
+// Thrown when the signing keys can't be fetched.
+class KeysUnavailableError extends Error {}
+
 // Verifies the Ed25519 signature that Managed Better Auth adds to each webhook.
 // Neon Functions receive the headers with the Neon-Better-Auth- prefix.
 async function verify(rawBody: string, headers: Headers): Promise<NeonAuthEvent> {
@@ -191,7 +194,9 @@ async function verify(rawBody: string, headers: Headers): Promise<NeonAuthEvent>
   if (!signature || !kid || !timestamp) throw new Error("Missing signature headers");
   if (Date.now() - Number(timestamp) > 5 * 60 * 1000) throw new Error("Webhook is too old");
 
-  const { keys } = await (await fetch(process.env.NEON_AUTH_JWKS_URL!)).json();
+  const jwks = await fetch(process.env.NEON_AUTH_JWKS_URL!).catch(() => undefined);
+  if (!jwks?.ok) throw new KeysUnavailableError("Couldn't fetch the signing keys");
+  const { keys } = await jwks.json();
   const jwk = keys.find((key: { kid: string }) => key.kid === kid);
   if (!jwk) throw new Error(`Unknown signing key ${kid}`);
 
@@ -216,6 +221,8 @@ export default {
       event = await verify(await request.text(), request.headers);
     } catch (error) {
       console.error(error);
+      // A 5xx status makes Managed Better Auth retry the delivery.
+      if (error instanceof KeysUnavailableError) return new Response("Signing keys unavailable", { status: 503 });
       return new Response("Unauthorized", { status: 401 });
     }
 
@@ -261,7 +268,7 @@ export default {
 ```
 {% endcode %}
 
-Neon Function URLs are public, so the handler rejects any request without a valid Managed Better Auth signature. It reads the signing keys from `NEON_AUTH_JWKS_URL`, which Neon sets on the function because `neon.ts` declares `auth: true`.
+Neon Function URLs are public, so the handler rejects any request without a valid Managed Better Auth signature. It reads the signing keys from `NEON_AUTH_JWKS_URL`, which Neon sets on the function because `neon.ts` declares `auth: true`. If it can't fetch the keys, it returns `503` instead of `401`, so that Managed Better Auth retries the delivery.
 
 The handler calls the [Email API](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/email-live-sending/setup/api-integration) with `fetch` instead of the Mailtrap Node.js SDK, because the SDK sends to the global region only. For an account in the EU region, set `MAILTRAP_SEND_HOST` to `send.api.eu.mailtrap.io` in the next step.
 
