@@ -104,11 +104,11 @@ Click **Done**.
 * **Disabled or rejected:** when you change the files, the automation moves back to draft.
 * **Under review:** you cannot change the files.
 
-When the automation moves back to draft, it stops sending until you activate it again.
+When the automation moves back to draft, it stops sending until you activate it again. Contacts whose next step is due while the automation is stopped leave the flow.
 
 ### Review on activation
 
-When you activate an automation that has files, Mailtrap reviews it before it starts sending. Until the review ends, the automation shows **Under review**. This happens on each activation, also after you move the automation back to draft or disable it.
+When you activate an automation that has files, Mailtrap reviews it before it starts sending. Until the review ends, the automation shows **Under review**. This happens each time you activate the automation from draft or after you disable it. When you resume a paused automation, Mailtrap does not review it again.
 
 ## Test the files
 
