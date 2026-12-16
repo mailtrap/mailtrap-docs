@@ -2,7 +2,7 @@
 
 Mailtrap offers European data residency. To register an account in Mailtrap's European infrastructure, click here. ⬇️
 
-<a href="https://eu.mailtrap.io/register/signup" class="button primary">Sign up for a Mailtrap EU account</a>
+<a href="https://mailtrap.io/register/signup" class="button primary">Sign up for a Mailtrap EU account</a>
 
 To learn more about how we handle data in the EU region, see:
 

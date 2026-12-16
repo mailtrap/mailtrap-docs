@@ -24,4 +24,4 @@ If you get "Invalid email address or password" when logging in to your EU accoun
 
 ### Learn more
 
-For more information about data storage and processing, refer to our [EU Data Residency article](https://docs.mailtrap.io/account-and-organization/data-regions).
+For more information about data storage and processing, refer to our [EU Data Residency article](../general/eu-data-residency.md).
