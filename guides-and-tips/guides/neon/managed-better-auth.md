@@ -50,7 +50,13 @@ For an account in the EU region, the host is `live.smtp.eu.mailtrap.io`.
 
 {% tabs %}
 {% tab title="Neon CLI" %}
-From your project's folder, run:
+From your project's folder, read your API token into `MAILTRAP_API_TOKEN`. `read -s` doesn't show the token as you paste it, and the token doesn't end up in your shell history:
+
+```bash
+read -rs MAILTRAP_API_TOKEN && export MAILTRAP_API_TOKEN
+```
+
+Then run:
 
 ```bash
 neon neon-auth config email-provider update --type standard \
@@ -58,6 +64,8 @@ neon neon-auth config email-provider update --type standard \
   --username api --password "$MAILTRAP_API_TOKEN" \
   --sender-email auth@yourdomain.com --sender-name "Your App"
 ```
+
+For an account in the EU region, use `--host live.smtp.eu.mailtrap.io`.
 {% endtab %}
 
 {% tab title="Neon Console" %}
@@ -108,10 +116,10 @@ The email verification method in your Managed Better Auth settings decides wheth
 {% step %}
 ### Add the function
 
-In your project's folder, install the Mailtrap Node.js SDK and the Neon config package:
+In your project's folder, install the Neon config package:
 
 ```bash
-npm install mailtrap @neon/config
+npm install @neon/config
 ```
 
 Declare the function and its environment variables in `neon.ts`:
@@ -130,6 +138,7 @@ export default defineConfig({
         MAILTRAP_API_KEY: { value: process.env.MAILTRAP_API_KEY, required: true },
         MAILTRAP_SENDER_EMAIL: { value: process.env.MAILTRAP_SENDER_EMAIL, required: true },
         MAILTRAP_SENDER_NAME: { value: process.env.MAILTRAP_SENDER_NAME, required: true },
+        MAILTRAP_SEND_HOST: { value: process.env.MAILTRAP_SEND_HOST, required: false },
         MAILTRAP_TEMPLATE_SIGN_IN_CODE: { value: process.env.MAILTRAP_TEMPLATE_SIGN_IN_CODE, required: false },
         MAILTRAP_TEMPLATE_VERIFICATION_CODE: { value: process.env.MAILTRAP_TEMPLATE_VERIFICATION_CODE, required: false },
         MAILTRAP_TEMPLATE_PASSWORD_RESET_CODE: { value: process.env.MAILTRAP_TEMPLATE_PASSWORD_RESET_CODE, required: false },
@@ -148,7 +157,6 @@ Then add the handler. It checks the signature of each webhook, picks the templat
 {% code title="functions/authwebhook/index.ts" lineNumbers="true" %}
 ```typescript
 import crypto from "node:crypto";
-import { MailtrapClient } from "mailtrap";
 
 // One Mailtrap template per email type. Each environment variable holds a template UUID.
 const TEMPLATES: Record<string, string> = {
@@ -160,6 +168,9 @@ const TEMPLATES: Record<string, string> = {
   "send.magic_link:forget-password": "MAILTRAP_TEMPLATE_PASSWORD_RESET_LINK",
 };
 
+// The Email API host: send.api.mailtrap.io, or send.api.eu.mailtrap.io for an account in the EU region.
+const SEND_URL = `https://${process.env.MAILTRAP_SEND_HOST ?? "send.api.mailtrap.io"}/api/send`;
+
 type NeonAuthEvent = {
   event_type: string;
   user: { email: string };
@@ -170,8 +181,6 @@ type NeonAuthEvent = {
     link_type?: string;
   };
 };
-
-const mailtrap = new MailtrapClient({ token: process.env.MAILTRAP_API_KEY! });
 
 // Verifies the Ed25519 signature that Managed Better Auth adds to each webhook.
 // Neon Functions receive the headers with the Neon-Better-Auth- prefix.
@@ -211,6 +220,12 @@ export default {
     }
 
     const { event_type, event_data, user } = event;
+    // SMS codes from the Phone Number plugin also arrive as send.otp events.
+    if (event_data.otp_type === "phone-number") {
+      console.error("SMS codes aren't sent through Mailtrap");
+      return new Response("SMS codes aren't sent through Mailtrap", { status: 422 });
+    }
+
     const type = event_type === "send.otp" ? event_data.otp_type : event_data.link_type;
     const templateUuid = process.env[TEMPLATES[`${event_type}:${type}`] ?? ""];
     if (!templateUuid) {
@@ -219,17 +234,25 @@ export default {
     }
 
     try {
-      await mailtrap.send({
-        from: { name: process.env.MAILTRAP_SENDER_NAME!, email: process.env.MAILTRAP_SENDER_EMAIL! },
-        to: [{ email: user.email }],
-        template_uuid: templateUuid,
-        template_variables: {
-          otp_code: event_data.otp_code ?? "",
-          link_url: event_data.link_url ?? "",
+      const response = await fetch(SEND_URL, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${process.env.MAILTRAP_API_KEY}`,
+          "Content-Type": "application/json",
         },
+        body: JSON.stringify({
+          from: { name: process.env.MAILTRAP_SENDER_NAME, email: process.env.MAILTRAP_SENDER_EMAIL },
+          to: [{ email: user.email }],
+          template_uuid: templateUuid,
+          template_variables: {
+            otp_code: event_data.otp_code ?? "",
+            link_url: event_data.link_url ?? "",
+          },
+        }),
       });
+      if (!response.ok) throw new Error(`${response.status} ${await response.text()}`);
     } catch (error) {
-      console.error(error);
+      console.error("Mailtrap send failed:", error);
       return new Response("Mailtrap send failed", { status: 500 });
     }
     return new Response(null, { status: 200 });
@@ -239,6 +262,10 @@ export default {
 {% endcode %}
 
 Neon Function URLs are public, so the handler rejects any request without a valid Managed Better Auth signature. It reads the signing keys from `NEON_AUTH_JWKS_URL`, which Neon sets on the function because `neon.ts` declares `auth: true`.
+
+The handler calls the [Email API](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/email-live-sending/setup/api-integration) with `fetch` instead of the Mailtrap Node.js SDK, because the SDK sends to the global region only. For an account in the EU region, set `MAILTRAP_SEND_HOST` to `send.api.eu.mailtrap.io` in the next step.
+
+If you use the [Phone Number plugin](https://neon.com/docs/auth/guides/plugins/phone-number), its SMS codes also arrive as `send.otp` events, with `otp_type` set to `phone-number`. The handler returns `422` for them, because Mailtrap doesn't send SMS. Each branch has one webhook URL, so send those codes from this function through your SMS provider.
 {% endstep %}
 
 {% step %}
@@ -251,6 +278,7 @@ Save your Mailtrap values in `.env.production`, and keep the file out of your re
 MAILTRAP_API_KEY=YOUR_MAILTRAP_API_TOKEN
 MAILTRAP_SENDER_EMAIL=auth@yourdomain.com
 MAILTRAP_SENDER_NAME=Your App
+MAILTRAP_SEND_HOST=send.api.mailtrap.io
 MAILTRAP_TEMPLATE_SIGN_IN_CODE=YOUR_TEMPLATE_UUID
 MAILTRAP_TEMPLATE_VERIFICATION_CODE=YOUR_TEMPLATE_UUID
 MAILTRAP_TEMPLATE_PASSWORD_RESET_CODE=YOUR_TEMPLATE_UUID
@@ -272,6 +300,14 @@ The output lists the function URL, for example `https://br-cool-darkness-123456-
 {% step %}
 ### Subscribe the function to the email events
 
+A branch has one webhook URL, and the update below replaces its URL and its list of events. Check what the branch sends today:
+
+```bash
+neon neon-auth config webhook get
+```
+
+If the branch already sends events, such as `user.created`, to another endpoint, handle those events in this function too before you subscribe it.
+
 {% tabs %}
 {% tab title="Neon CLI" %}
 ```bash
@@ -292,8 +328,10 @@ Sign in to your app with an email code. The email arrives from your sending doma
 
 {% hint style="warning" %}
 While the function is subscribed to these events, Managed Better Auth sends no email of its own for them. If the function fails, or has no template for an email type, the user gets no email. A magic link sign-in or a request for a verification link then returns a `WEBHOOK_DELIVERY_FAILED` error, but a request for a code or a password reset link still reports success. The function logs the reason with `console.error`.
+
+Managed Better Auth retries a delivery up to two more times within 15 seconds when the function returns a `5xx` status or doesn't answer in time. If Mailtrap already accepted the email, the user can get it twice.
 {% endhint %}
 
 ### Learn more
 
-For an overview of the ways to use Mailtrap with Neon, see [Neon](README.md). For more about the Managed Better Auth events and their payloads, see [Customize emails](https://neon.com/docs/auth/guides/customize-emails) and [Webhooks](https://neon.com/docs/auth/guides/webhooks) in the Neon docs. For the Mailtrap side, see the [Email Live Sending API integration guide](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/email-live-sending/setup/api-integration) and the [Mailtrap Node.js SDK](https://github.com/mailtrap/mailtrap-nodejs).
+For an overview of the ways to use Mailtrap with Neon, see [Neon](README.md). For more about the Managed Better Auth events and their payloads, see [Customize emails](https://neon.com/docs/auth/guides/customize-emails) and [Webhooks](https://neon.com/docs/auth/guides/webhooks) in the Neon docs. For the Mailtrap side, see the [Email Live Sending API integration guide](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/email-live-sending/setup/api-integration).

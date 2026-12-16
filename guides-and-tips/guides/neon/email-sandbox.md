@@ -32,18 +32,20 @@ Before we start, you'll need:
 
 Go to **Sandboxes**, open your sandbox, and under the **Integration** tab, select **SMTP**. See [Sandbox SMTP integration](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/email-sandbox/setup/sandbox-smtp-integration) for details.
 
-| Field    | Value                       |
-| -------- | --------------------------- |
-| Host     | `sandbox.smtp.mailtrap.io`  |
-| Port     | `587`                       |
-| Username | The sandbox's username      |
-| Password | The sandbox's password      |
+| Field    | Value                                                                    |
+| -------- | ------------------------------------------------------------------------ |
+| Host     | `sandbox.smtp.mailtrap.io`, or `sandbox.smtp.eu.mailtrap.io` for an EU account |
+| Port     | `587`                                                                    |
+| Username | The sandbox's username                                                   |
+| Password | The sandbox's password                                                   |
 
 You also need the sandbox ID for the test. List your sandboxes with their IDs:
 
 ```bash
 curl -s -H "Authorization: Bearer YOUR_MAILTRAP_API_TOKEN" https://mailtrap.io/api/sandboxes
 ```
+
+For an account in the EU region, use `https://eu.mailtrap.io` in place of `https://mailtrap.io`.
 {% endstep %}
 
 {% step %}
@@ -54,12 +56,25 @@ Add these values as secrets of your CI, for example GitHub Actions secrets:
 * `NEON_API_KEY` and `NEON_PROJECT_ID`
 * `MAILTRAP_SANDBOX_USERNAME` and `MAILTRAP_SANDBOX_PASSWORD`
 * `MAILTRAP_API_TOKEN` and `MAILTRAP_SANDBOX_ID`, for the test
+
+The script in the next step also reads the pull request number from `PR_NUMBER`, which GitHub Actions doesn't set for you. Pass it to the job with the secrets:
+
+```yaml
+env:
+  PR_NUMBER: ${{ github.event.pull_request.number }}
+  NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+  NEON_PROJECT_ID: ${{ secrets.NEON_PROJECT_ID }}
+  MAILTRAP_SANDBOX_USERNAME: ${{ secrets.MAILTRAP_SANDBOX_USERNAME }}
+  MAILTRAP_SANDBOX_PASSWORD: ${{ secrets.MAILTRAP_SANDBOX_PASSWORD }}
+  MAILTRAP_API_TOKEN: ${{ secrets.MAILTRAP_API_TOKEN }}
+  MAILTRAP_SANDBOX_ID: ${{ secrets.MAILTRAP_SANDBOX_ID }}
+```
 {% endstep %}
 
 {% step %}
 ### Switch each preview branch to Email Sandbox
 
-Run this script in your CI when a pull request opens, before you deploy the preview of your app. It creates a branch named `preview/pr-<number>` from production, points its email provider at your sandbox, and turns off the webhooks it copied from production:
+Run this script in your CI for each pull request, before you deploy the preview of your app. It creates a branch named `preview/pr-<number>` from production, points its email provider at your sandbox, and turns off the webhooks it copied from production. If an earlier run already created the branch, the script reuses it, so a rerun also finishes a setup that failed halfway:
 
 {% code title="preview-branch.sh" lineNumbers="true" %}
 ```bash
@@ -68,8 +83,11 @@ set -euo pipefail
 
 BRANCH="preview/pr-${PR_NUMBER}"
 
-# Create the branch from production. It starts with production's email settings.
-neon branches create --project-id "$NEON_PROJECT_ID" --name "$BRANCH" --parent main -o json > /dev/null
+# Create the branch from production, unless an earlier run created it.
+# A new branch starts with production's email settings.
+if ! neon branches get "$BRANCH" --project-id "$NEON_PROJECT_ID" -o json > /dev/null 2>&1; then
+  neon branches create --project-id "$NEON_PROJECT_ID" --name "$BRANCH" --parent main -o json > /dev/null
+fi
 
 # Send the branch's auth emails to Email Sandbox instead.
 neon neon-auth config email-provider update \
@@ -85,7 +103,7 @@ neon neon-auth config webhook update \
 ```
 {% endcode %}
 
-Replace `main` with the name of your production branch, and `auth@yourdomain.com` and `Your App` with your sender address and name.
+Replace `main` with the name of your production branch, and `auth@yourdomain.com` and `Your App` with your sender address and name. For an account in the EU region, use `sandbox.smtp.eu.mailtrap.io` as the host.
 
 The last command turns off all webhooks on the preview branch. If the preview branch needs webhooks for other events, such as `user.created`, keep them on and leave out `send.otp` and `send.magic_link`:
 
@@ -97,18 +115,29 @@ neon neon-auth config webhook update \
 
 Managed Better Auth then sends the codes and links of that branch through the sandbox SMTP server.
 {% endstep %}
+
+{% step %}
+### Delete the branch when the pull request closes
+
+A branch you create with `neon branches create` doesn't expire unless you pass `--expires-at`, and your [Neon plan](https://neon.com/docs/introduction/plans) limits the number of branches in a project. When a pull request closes, delete its branch in CI:
+
+```bash
+neon branches delete --project-id "$NEON_PROJECT_ID" "preview/pr-${PR_NUMBER}"
+```
+{% endstep %}
 {% endstepper %}
 
 ### Test sign-in end to end
 
-This test requests a sign-in code on a preview branch, reads the code from your sandbox with the Sandbox API, and signs in with it. If no user on the branch has the test address, Managed Better Auth creates one, so the same test covers sign-up.
+This test requests a sign-in code on a preview branch, reads the code from your sandbox with the Sandbox API, and signs in with it. If no user on the branch has the test address, Managed Better Auth creates one, so the same test covers sign-up. That needs sign-up turned on for the branch. With sign-up off, Managed Better Auth reports the code as sent but sends no email for an unknown address, so use the address of a user that exists on the branch.
 
 {% code title="sign-in-e2e.mjs" lineNumbers="true" %}
 ```javascript
 // Signs up on a Neon preview branch with an email code, reads the code from
 // Mailtrap Email Sandbox, and finishes sign-in.
 const { NEON_AUTH_BASE_URL, APP_ORIGIN, MAILTRAP_API_TOKEN, MAILTRAP_SANDBOX_ID, TEST_EMAIL } = process.env;
-const sandbox = `https://mailtrap.io/api/sandboxes/${MAILTRAP_SANDBOX_ID}`;
+const api = process.env.MAILTRAP_API_URL ?? "https://mailtrap.io";
+const sandbox = `${api}/api/sandboxes/${MAILTRAP_SANDBOX_ID}`;
 const mailtrapHeaders = { Authorization: `Bearer ${MAILTRAP_API_TOKEN}` };
 
 async function auth(path, body) {
@@ -121,15 +150,18 @@ async function auth(path, body) {
   return response.json();
 }
 
-async function waitForCode(since) {
+// The IDs of the emails to TEST_EMAIL in the sandbox, newest first.
+async function messageIds() {
+  const url = `${sandbox}/messages?search=${encodeURIComponent(TEST_EMAIL)}`;
+  const messages = await (await fetch(url, { headers: mailtrapHeaders })).json();
+  return messages.filter((m) => m.to_email === TEST_EMAIL).map((m) => m.id);
+}
+
+async function waitForCode(seen) {
   for (let attempt = 0; attempt < 20; attempt++) {
-    const url = `${sandbox}/messages?search=${encodeURIComponent(TEST_EMAIL)}`;
-    const messages = await (await fetch(url, { headers: mailtrapHeaders })).json();
-    const message = messages.find(
-      (m) => m.to_email === TEST_EMAIL && new Date(m.created_at) >= since,
-    );
-    if (message) {
-      const text = await (await fetch(`${sandbox}/messages/${message.id}/body.txt`, { headers: mailtrapHeaders })).text();
+    const id = (await messageIds()).find((id) => !seen.includes(id));
+    if (id) {
+      const text = await (await fetch(`${sandbox}/messages/${id}/body.txt`, { headers: mailtrapHeaders })).text();
       const code = text.match(/\b\d{6}\b/)?.[0];
       if (code) return code;
     }
@@ -138,9 +170,9 @@ async function waitForCode(since) {
   throw new Error(`No code for ${TEST_EMAIL} arrived in the sandbox`);
 }
 
-const since = new Date(Date.now() - 1000);
+const seen = await messageIds();
 await auth("/email-otp/send-verification-otp", { email: TEST_EMAIL, type: "sign-in" });
-const code = await waitForCode(since);
+const code = await waitForCode(seen);
 const session = await auth("/sign-in/email-otp", { email: TEST_EMAIL, otp: code });
 console.log(`Signed in as ${session.user.email}`);
 ```
@@ -163,6 +195,7 @@ The test prints `Signed in as test+pr-123@yourdomain.com`. The code email appear
 | `NEON_AUTH_BASE_URL` | The Managed Better Auth URL of the preview branch                      |
 | `APP_ORIGIN`         | A trusted domain of the branch, such as your production URL            |
 | `TEST_EMAIL`         | An address that only this pull request uses. The email stays in the sandbox. |
+| `MAILTRAP_API_URL`   | Optional. `https://eu.mailtrap.io` for an account in the EU region     |
 
 Managed Better Auth rejects requests from origins that aren't [trusted domains](https://neon.com/docs/auth/guides/configure-domains) of the branch. A new branch copies the trusted domains of its parent, so your production URL works. To use the URL of your app's preview instead, add it to the branch first:
 
@@ -172,7 +205,7 @@ neon neon-auth domain add https://your-preview-url.example.com \
 ```
 
 {% hint style="info" %}
-The test reads the first six-digit number in the email, which is the code in Neon's default emails. The sandbox can hold emails from other branches and earlier runs, so the test only takes an email sent to `TEST_EMAIL` after it requested the code. Two tests that run at the same time with the same address can read each other's code.
+The test reads the first six-digit number in the email, which is the code in Neon's default emails. The sandbox can hold emails from other branches and earlier runs, so the test notes the emails to `TEST_EMAIL` that are already there and waits for a new one. Two tests that run at the same time with the same address can read each other's code.
 
 The sandbox rejects emails over your plan's [limit per 10 seconds](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/email-sandbox/features-and-limits), and Managed Better Auth still reports the code as sent. The test then stops with `No code for ... arrived in the sandbox`. Also respect the [API rate limits](https://app.gitbook.com/s/bUK33X2o81D3048ultKu/rate-limits) if many tests share a sandbox.
 {% endhint %}
