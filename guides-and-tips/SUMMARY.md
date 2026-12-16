@@ -46,6 +46,7 @@
   * [Retool REST API](guides/retool/rest-api.md)
   * [Retool OpenAPI](guides/retool/openapi.md)
 * [Salesforce](guides/salesforce.md)
+* [Senlo](guides/senlo.md)
 * [Sinatra](guides/sinatra.md)
 * [Stripo](guides/stripo.md)
 * [Supabase](guides/supabase/README.md)
