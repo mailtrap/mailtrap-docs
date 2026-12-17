@@ -87,7 +87,7 @@ Each contact can only enter the same automation once every 24 hours.
 {% tab title="Actions" %}
 Here are the operations you can perform on your contacts in the automation builder:
 
-* **Send email** — Deliver personalized messages to your contacts.
+* **Send email** — Deliver personalized messages to your contacts. You can attach files to the email. For more information, see [Email attachments](campaigns/attachments.md).
 * **Update Contact Field** — Modify contact properties (e.g., email, last name, state, etc.).
 * **Unsubscribe Contact** — Unsubscribe a contact from receiving your marketing emails.
 * **Add to List(s)** — Assign a contact to one or more lists.
