@@ -1,0 +1,28 @@
+guides-and-tips/SUMMARY.md
+  s_34c032deea6a7b::t_be465f3f8817cc 62
+guides-and-tips/guides/vercel/ai-sdk.md
+  s_34c032deea6a7b::t_4ef43c644b82a5 1,3-80,83-124,126-133,135-153,155-159,168-173,175
+  s_34c032deea6a7b::t_ccf8cd63b14ad3 160-167
+  s_34c032deea6a7b::t_dffcf58e6d8e74 134
+  s_34c032deea6a7b::t_d4295e67583c68 2
+  s_34c032deea6a7b::t_c453c2a4b86eb0 125
+  s_34c032deea6a7b::t_e50760f441556e 81-82
+  s_34c032deea6a7b::t_5d7472c0360320 154
+  s_34c032deea6a7b::t_1a95dd18b308b7 174
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e90640a287bedc947f0e9ab066d2135f08cd024f",
+  "prompts": {},
+  "sessions": {
+    "s_34c032deea6a7b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d4a1180c-fb10-41fe-a94a-be3ca8e533fd",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": null
+    }
+  }
+}
