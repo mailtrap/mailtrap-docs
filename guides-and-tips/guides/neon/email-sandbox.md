@@ -160,8 +160,9 @@ async function auth(path, body) {
 // The emails to TEST_EMAIL in the sandbox, newest first.
 async function messages() {
   const url = `${sandbox}/messages?search=${encodeURIComponent(TEST_EMAIL)}`;
-  const results = await (await fetch(url, { headers: mailtrapHeaders })).json();
-  return results.filter((m) => m.to_email === TEST_EMAIL);
+  const response = await fetch(url, { headers: mailtrapHeaders });
+  if (!response.ok) throw new Error(`Sandbox API: ${response.status} ${await response.text()}`);
+  return (await response.json()).filter((m) => m.to_email === TEST_EMAIL);
 }
 
 // Waits for a new sign-in code email, which has the subject "Your Sign-In Code - <app name>".
@@ -186,7 +187,7 @@ console.log(`Signed in as ${session.user.email}`);
 ```
 {% endcode %}
 
-Run it with Node.js 18 or later, after the script from the previous section. The first command uses `jq`, which GitHub-hosted runners include:
+Run it with Node.js 20.19 or later, which the Neon CLI needs, after the script from the previous section. The first command uses `jq`, which GitHub-hosted runners include:
 
 ```bash
 export NEON_AUTH_BASE_URL=$(neon neon-auth status --project-id "$NEON_PROJECT_ID" \
