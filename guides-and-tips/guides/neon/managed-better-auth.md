@@ -313,7 +313,7 @@ A branch has one webhook URL, and the update below replaces its URL and its list
 neon neon-auth config webhook get
 ```
 
-If the branch already sends events, such as `user.created`, to another endpoint, handle those events in this function too before you subscribe it, and keep them in the list of events, for example `--enabled-events send.otp send.magic_link user.created`.
+If the branch already sends events, such as `user.created`, to another endpoint, handle those events in this function too, and deploy it again with `neon deploy --env .env.production` before you subscribe it. Keep those events in the list of events, for example `--enabled-events send.otp send.magic_link user.created`.
 
 {% tabs %}
 {% tab title="Neon CLI" %}

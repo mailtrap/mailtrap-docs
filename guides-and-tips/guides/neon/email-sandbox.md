@@ -20,7 +20,7 @@ A new branch starts with its parent's Managed Better Auth settings, including th
 Before we start, you'll need:
 
 * A production branch that sends Managed Better Auth emails through Mailtrap. See [Send Managed Better Auth emails with Mailtrap](managed-better-auth.md).
-* A sandbox for your preview branches. Every Mailtrap account starts with one, named **My Sandbox**. Preview branches can share a sandbox, because the test below uses a test address for each pull request and finds its email by that address. Your [Email Sandbox plan](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/account-and-organization/billing/plans#email-sandbox) sets how many sandboxes you can create and how many emails each one accepts every 10 seconds.
+* A sandbox for your preview branches. Every Mailtrap account starts with one, named **My Sandbox**. Preview branches can share a sandbox, because the test below uses a new test address on every run and finds its email by that address. Your [Email Sandbox plan](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/account-and-organization/billing/plans#email-sandbox) sets how many sandboxes you can create and how many emails each one accepts every 10 seconds.
 * An [API token](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/general/api-tokens) with access to that sandbox, for the test.
 * A [Neon API key](https://neon.com/docs/manage/api-keys) for your CI, and the [Neon CLI](https://neon.com/docs/cli/install) installed there with `npm i -g neon@latest`. The CLI reads the key from the `NEON_API_KEY` environment variable.
 
@@ -78,7 +78,7 @@ env:
 {% step %}
 ### Switch each preview branch to Email Sandbox
 
-Run this script in your CI for each pull request, before you deploy the preview of your app. It creates a branch named `preview/pr-<number>` from production, points its email provider at your sandbox, and turns off the webhooks it copied from production. If an earlier run already created the branch, the script reuses it, so a rerun also finishes a setup that failed halfway:
+Run this script in your CI for each pull request, before you deploy the preview of your app. It creates a branch named `preview/pr-<number>` from production, points its email provider at your sandbox, and turns off the webhooks it copied from production. If an earlier run already created the branch, the script reuses it, so a rerun also finishes a setup that failed halfway. The script uses `jq`, which GitHub-hosted runners include:
 
 {% code title="preview-branch.sh" lineNumbers="true" %}
 ```bash
@@ -87,18 +87,24 @@ set -euo pipefail
 
 BRANCH="preview/pr-${PR_NUMBER}"
 
-# If the pull request closed before this run started, delete the branch instead.
+# Check whether an earlier run created the branch. An API error stops the script here.
+BRANCHES=$(neon branches list --project-id "$NEON_PROJECT_ID" -o json)
+EXISTS=$(jq --arg name "$BRANCH" 'any(.[]; .name == $name)' <<< "$BRANCHES")
+
+# If the pull request closed before this run started, delete the branch instead,
+# and fail, so that the steps after this script, such as the deployment, don't run.
 PR_STATE=$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json state -q .state)
 if [ "$PR_STATE" != "OPEN" ]; then
-  if neon branches get "$BRANCH" --project-id "$NEON_PROJECT_ID" -o json > /dev/null 2>&1; then
+  if [ "$EXISTS" = true ]; then
     neon branches delete --project-id "$NEON_PROJECT_ID" "$BRANCH"
   fi
-  exit 0
+  echo "Pull request #${PR_NUMBER} is closed, so its branch is deleted instead of set up." >&2
+  exit 1
 fi
 
 # Create the branch from production, unless an earlier run created it.
 # A new branch starts with production's email settings.
-if ! neon branches get "$BRANCH" --project-id "$NEON_PROJECT_ID" -o json > /dev/null 2>&1; then
+if [ "$EXISTS" != true ]; then
   neon branches create --project-id "$NEON_PROJECT_ID" --name "$BRANCH" --parent main -o json > /dev/null
 fi
 
@@ -145,13 +151,13 @@ concurrency:
   group: neon-preview-${{ github.event.pull_request.number }}
 ```
 
-A concurrency group holds one waiting job, and a newer job cancels it. If a setup job that GitHub Actions queued late cancels the waiting deletion, the script finds the pull request closed and deletes the branch itself.
+A concurrency group holds one waiting job, and a newer job cancels it. If a setup job that GitHub Actions queued late cancels the waiting deletion, the script finds the pull request closed and deletes the branch itself. It then exits with an error, so that the deployment and the test after it don't run for the closed pull request.
 {% endstep %}
 {% endstepper %}
 
 ### Test sign-in end to end
 
-This test requests a sign-in code on a preview branch, reads the code from your sandbox with the Sandbox API, and signs in with it. If no user on the branch has the test address, Managed Better Auth creates one, so the same test covers sign-up. That needs sign-up turned on for the branch. With sign-up off, Managed Better Auth reports the code as sent but sends no email for an unknown address, so use the address of a user that exists on the branch.
+This test requests a sign-in code on a preview branch, reads the code from your sandbox with the Sandbox API, and signs in with it. The test address is new on every run, so Managed Better Auth creates a user for it, and the same test covers sign-up. That needs sign-up turned on for the branch. With sign-up off, Managed Better Auth reports the code as sent but sends no email for an unknown address, so set `TEST_EMAIL` to the address of a user that exists on the branch.
 
 {% code title="sign-in-e2e.mjs" lineNumbers="true" %}
 ```javascript
@@ -213,17 +219,17 @@ Run it with Node.js 20.19 or later, which the Neon CLI needs, after the script f
 export NEON_AUTH_BASE_URL=$(neon neon-auth status --project-id "$NEON_PROJECT_ID" \
   --branch "preview/pr-${PR_NUMBER}" -o json | jq -r .base_url)
 export APP_ORIGIN=https://app.yourdomain.com
-export TEST_EMAIL=test+pr-${PR_NUMBER}@yourdomain.com
+export TEST_EMAIL=test+pr-${PR_NUMBER}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}@yourdomain.com
 node sign-in-e2e.mjs
 ```
 
-The test prints `Signed in as test+pr-123@yourdomain.com`. The code email appears in your sandbox, and nothing appears in Email Logs under **Live Sending**.
+The test prints `Signed in as test+pr-123-4567890123-1@yourdomain.com`. The code email appears in your sandbox, and nothing appears in Email Logs under **Live Sending**.
 
 | Variable             | Value                                                                  |
 | -------------------- | ---------------------------------------------------------------------- |
 | `NEON_AUTH_BASE_URL` | The Managed Better Auth URL of the preview branch                      |
 | `APP_ORIGIN`         | A trusted domain of the branch, such as your production URL            |
-| `TEST_EMAIL`         | An address that only this pull request uses. The email stays in the sandbox. |
+| `TEST_EMAIL`         | An address that only this test run uses, from the pull request number and the run's ID and attempt. The email stays in the sandbox. |
 | `MAILTRAP_API_URL`   | Optional. `https://eu.mailtrap.io` for an account in the EU region     |
 
 Managed Better Auth rejects requests from origins that aren't [trusted domains](https://neon.com/docs/auth/guides/configure-domains) of the branch. A new branch copies the trusted domains of its parent, so your production URL works. To use the URL of your app's preview instead, add it to the branch first:
@@ -234,7 +240,7 @@ neon neon-auth domain add https://your-preview-url.example.com \
 ```
 
 {% hint style="info" %}
-The test reads the first six-digit number in the email, which is the code in Neon's default emails. The sandbox can hold emails from other branches and earlier runs, so the test notes the emails to `TEST_EMAIL` that are already there and waits for a new sign-in code email. It skips other new emails to that address. Two tests that run at the same time with the same address can read each other's code.
+The test reads the first six-digit number in the email, which is the code in Neon's default emails. The sandbox can hold emails from other branches and earlier runs. The run ID in `TEST_EMAIL` keeps them apart, and the test also notes the emails to `TEST_EMAIL` that are already there and waits for a new sign-in code email. If you reuse an address, such as the address of an existing user, a late email from an earlier run, or from a test that runs at the same time, can give the test the wrong code.
 
 The sandbox rejects emails over your plan's [limit per 10 seconds](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/email-sandbox/features-and-limits), and Managed Better Auth still reports the code as sent. The test then stops with `No code for ... arrived in the sandbox`. Also respect the [API rate limits](https://app.gitbook.com/s/bUK33X2o81D3048ultKu/rate-limits) if many tests share a sandbox.
 {% endhint %}
