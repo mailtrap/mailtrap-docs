@@ -59,6 +59,7 @@
 * [Vercel](guides/vercel/README.md)
   * [Mailtrap Vercel Integration](guides/vercel/integration.md)
   * [Vercel Connect](guides/vercel/connect.md)
+  * [Vercel AI SDK](guides/vercel/ai-sdk.md)
 * [Wget](guides/wget.md)
 * [Zapier](guides/zapier.md)
 
