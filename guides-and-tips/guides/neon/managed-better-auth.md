@@ -313,7 +313,7 @@ A branch has one webhook URL, and the update below replaces its URL and its list
 neon neon-auth config webhook get
 ```
 
-If the branch already sends events, such as `user.created`, to another endpoint, handle those events in this function too before you subscribe it.
+If the branch already sends events, such as `user.created`, to another endpoint, handle those events in this function too before you subscribe it, and keep them in the list of events, for example `--enabled-events send.otp send.magic_link user.created`.
 
 {% tabs %}
 {% tab title="Neon CLI" %}
@@ -325,7 +325,7 @@ neon neon-auth config webhook update --enabled true \
 {% endtab %}
 
 {% tab title="Neon Console" %}
-In the [Neon Console](https://console.neon.tech), open your project and go to **Settings** → **Better Auth** → **Webhooks**. Turn on **Enable Webhooks**, set **Webhook URL** to your function URL, select **Send OTP** and **Send Magic Link** under **Enabled Events**, and save.
+In the [Neon Console](https://console.neon.tech), open your project and go to **Settings** → **Better Auth** → **Webhooks**. Turn on **Enable Webhooks**, set **Webhook URL** to your function URL, select **Send OTP** and **Send Magic Link** under **Enabled Events**, keep any events the branch already sends selected, and save.
 {% endtab %}
 {% endtabs %}
 

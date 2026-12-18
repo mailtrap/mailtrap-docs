@@ -57,11 +57,15 @@ Add these values as secrets of your CI, for example GitHub Actions secrets:
 * `MAILTRAP_SANDBOX_USERNAME` and `MAILTRAP_SANDBOX_PASSWORD`
 * `MAILTRAP_API_TOKEN` and `MAILTRAP_SANDBOX_ID`, for the test
 
-The script in the next step also reads the pull request number from `PR_NUMBER`, which GitHub Actions doesn't set for you. Pass it to the job with the secrets:
+The script in the next step also reads the pull request number from `PR_NUMBER`, which GitHub Actions doesn't set for you, and checks that the pull request is still open with the GitHub CLI, which GitHub-hosted runners include. Pass the number and the job's GitHub token with the secrets, and let the token read pull requests:
 
 ```yaml
+permissions:
+  contents: read
+  pull-requests: read
 env:
   PR_NUMBER: ${{ github.event.pull_request.number }}
+  GH_TOKEN: ${{ github.token }}
   NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
   NEON_PROJECT_ID: ${{ secrets.NEON_PROJECT_ID }}
   MAILTRAP_SANDBOX_USERNAME: ${{ secrets.MAILTRAP_SANDBOX_USERNAME }}
@@ -82,6 +86,15 @@ Run this script in your CI for each pull request, before you deploy the preview 
 set -euo pipefail
 
 BRANCH="preview/pr-${PR_NUMBER}"
+
+# If the pull request closed before this run started, delete the branch instead.
+PR_STATE=$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json state -q .state)
+if [ "$PR_STATE" != "OPEN" ]; then
+  if neon branches get "$BRANCH" --project-id "$NEON_PROJECT_ID" -o json > /dev/null 2>&1; then
+    neon branches delete --project-id "$NEON_PROJECT_ID" "$BRANCH"
+  fi
+  exit 0
+fi
 
 # Create the branch from production, unless an earlier run created it.
 # A new branch starts with production's email settings.
@@ -131,6 +144,8 @@ A run of the script that started before the pull request closed can create the b
 concurrency:
   group: neon-preview-${{ github.event.pull_request.number }}
 ```
+
+A concurrency group holds one waiting job, and a newer job cancels it. If a setup job that GitHub Actions queued late cancels the waiting deletion, the script finds the pull request closed and deletes the branch itself.
 {% endstep %}
 {% endstepper %}
 
@@ -157,11 +172,16 @@ async function auth(path, body) {
   return response.json();
 }
 
+// Calls the Sandbox API, and stops the test on an error such as a wrong token or a 429.
+async function sandboxApi(path) {
+  const response = await fetch(`${sandbox}${path}`, { headers: mailtrapHeaders });
+  if (!response.ok) throw new Error(`Sandbox API: ${response.status} ${await response.text()}`);
+  return response;
+}
+
 // The emails to TEST_EMAIL in the sandbox, newest first.
 async function messages() {
-  const url = `${sandbox}/messages?search=${encodeURIComponent(TEST_EMAIL)}`;
-  const response = await fetch(url, { headers: mailtrapHeaders });
-  if (!response.ok) throw new Error(`Sandbox API: ${response.status} ${await response.text()}`);
+  const response = await sandboxApi(`/messages?search=${encodeURIComponent(TEST_EMAIL)}`);
   return (await response.json()).filter((m) => m.to_email === TEST_EMAIL);
 }
 
@@ -170,7 +190,7 @@ async function waitForCode(seen) {
   for (let attempt = 0; attempt < 20; attempt++) {
     for (const message of await messages()) {
       if (seen.includes(message.id) || !message.subject.includes("Sign-In Code")) continue;
-      const text = await (await fetch(`${sandbox}/messages/${message.id}/body.txt`, { headers: mailtrapHeaders })).text();
+      const text = await (await sandboxApi(`/messages/${message.id}/body.txt`)).text();
       const code = text.match(/\b\d{6}\b/)?.[0];
       if (code) return code;
     }
