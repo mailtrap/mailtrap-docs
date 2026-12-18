@@ -1,0 +1,22 @@
+guides-and-tips/SUMMARY.md
+  s_34c032deea6a7b::t_be465f3f8817cc 62
+guides-and-tips/guides/vercel/ai-sdk.md
+  s_34c032deea6a7b::t_4ef43c644b82a5 1-155,164-171
+  s_34c032deea6a7b::t_ccf8cd63b14ad3 156-163
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1f2f31fef9c14813b4ca582fdc7291915e2c3f3c",
+  "prompts": {},
+  "sessions": {
+    "s_34c032deea6a7b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d4a1180c-fb10-41fe-a94a-be3ca8e533fd",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Marcin Klocek <marcin.klocek@railsware.com>"
+    }
+  }
+}
