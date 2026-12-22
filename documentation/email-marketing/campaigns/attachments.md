@@ -71,7 +71,7 @@ Each **Send email** step has its own files.
 {% step %}
 #### Open the Send email step
 
-Open a draft automation and click a **Send email** step. The step must have an email: enter the subject or choose a template first.
+Open a draft automation and click a **Send email** step. Set the sender and save the subject first.
 {% endstep %}
 
 {% step %}
@@ -100,7 +100,7 @@ Click **Done**.
 ### When you can change the files
 
 * **Draft:** add and remove files.
-* **Active or paused:** the automation is read-only. Click **Edit** in the banner to move it back to draft, then change the files.
+* **Active or paused:** the automation is read-only. Click **Disable & Edit** in the banner to move it back to draft, then change the files.
 * **Disabled or rejected:** when you change the files, the automation moves back to draft.
 * **Under review:** you cannot change the files.
 
@@ -112,7 +112,7 @@ When you activate an automation that has files, Mailtrap reviews it before it st
 
 ## Test the files
 
-In a campaign, **Send Test** is on the **Design** step. In an automation, it is in the **Design** block of the step sidebar and in the header of the email editor.
+In a draft campaign, **Send Test** is on the **Design** step and at the top of the campaign page. In an automation, it is in the **Design** block of the step sidebar and in the header of the email editor.
 
 * **Send Test** → **Email address** sends the test email with the files.
 * **Send Test** → **Device Previews** sends the test email to Email Sandbox without the files. For more information, see [Device Previews](../../email-sandbox/testing/device-previews.md). To check the files, send a test email to your own address.

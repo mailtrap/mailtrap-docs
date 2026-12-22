@@ -235,7 +235,8 @@ You can pause or disable your automation at any time.
 
 * No new contacts can enter automation
 * Contacts currently in automation continue the flow
-* Use when making minor adjustments
+* Use when you want to stop new contacts for a short time
+* To edit the automation, move it back to draft
 {% endtab %}
 
 {% tab title="Disable Automation" %}
