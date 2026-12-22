@@ -1,5 +1,4 @@
 ---
-description: Let people email your AI agent through Mailtrap Inbound.
 keywords:
   - OpenClaw email channel
   - email an AI agent
@@ -7,6 +6,7 @@ keywords:
   - Mailtrap Inbound
   - OpenClaw plugin
   - ClawHub
+description: Let people email your AI agent through Mailtrap Inbound.
 tagTitle: 'OpenClaw Email Channel: Email Your AI Agent'
 ---
 
@@ -101,7 +101,7 @@ Then note two things:
 * **The inbox's address**: on the hosted domain, Mailtrap generates it for you.
 * **The inbox ID**: the last number in the inbox's URL, `mailtrap.io/inbound/folders/<folder ID>/inboxes/<inbox ID>`.
 
-\[screenshot]
+<div align="left" data-with-frame="true"><figure><img src="../../.gitbook/assets/Screenshot 2026-12-22 at 20.30.35.png" alt=""><figcaption></figcaption></figure></div>
 {% endstep %}
 
 {% step %}
@@ -112,7 +112,7 @@ Go to **Settings** → **API Tokens** → **Add Token** and give the token only 
 * **Hosted inbox**: **Admin** on the folder that holds the inbox, under **Inbound**. With less than Admin, the channel can read mail but can't reply.
 * **Inbox on your own domain**: the same, plus **Admin** on that sending domain.
 
-\[screenshot]
+<div align="left" data-with-frame="true"><figure><img src="../../.gitbook/assets/C2-step2-channel-token.png" alt="" width="375"><figcaption></figcaption></figure></div>
 {% endstep %}
 {% endstepper %}
 
@@ -168,7 +168,7 @@ From an address in `allowFrom`, send a short question to your Inbound address, f
 What's 2+2? Reply in one line.
 ```
 
-\[screenshot]
+<figure><img src="../../.gitbook/assets/C3-step4-gmail-reply.png" alt=""><figcaption></figcaption></figure>
 
 With polling, the reply arrives within a minute, plus the time the agent takes to answer.
 

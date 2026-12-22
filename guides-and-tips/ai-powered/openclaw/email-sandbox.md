@@ -2,8 +2,26 @@
 description: >-
   Install the Mailtrap plugin for OpenClaw from ClawHub and test your agent's
   email safely in Email Sandbox.
-cover: ../../.gitbook/assets/openclaw-cover.png
-coverY: 0
+layout:
+  width: default
+  title:
+    visible: true
+  description:
+    visible: true
+  tableOfContents:
+    visible: true
+  outline:
+    visible: true
+  pagination:
+    visible: true
+  metadata:
+    visible: true
+  tags:
+    visible: true
+  actions:
+    visible: true
+  anchors:
+    visible: true
 ---
 
 # Test OpenClaw emails with Email Sandbox

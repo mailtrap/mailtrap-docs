@@ -2,6 +2,8 @@
 description: >-
   Connect OpenClaw to Mailtrap to test your agent's emails in Email Sandbox, and
   give the agent its own email address with the email channel.
+cover: ../../.gitbook/assets/openclaw-cover (1).png
+coverY: 0
 ---
 
 # OpenClaw
