@@ -27,17 +27,35 @@ In summary, an agent inbox:
 4. On webhook receipt, call the Messages API to fetch the fully parsed email.
 5. Reply in-thread with a single API call when your agent is ready to respond.
 
+{% tabs %}
+{% tab title="Global" %}
 ```bash
 curl -X GET https://mailtrap.io/api/inbound/folders \
   -H 'Authorization: Bearer YOUR_API_KEY'
 ```
+{% endtab %}
+
+{% tab title="EU" %}
+{% code expandable="true" %}
+```bash
+curl -X GET https://eu.mailtrap.io/api/inbound/folders \
+  -H 'Authorization: Bearer YOUR_API_KEY'
+```
+{% endcode %}
+{% endtab %}
+{% endtabs %}
 
 {% hint style="info" %}
-Start on a hosted address to prototype immediately. When you're ready for production, connect your own domain through the same API and webhook flow.
+Mailtrap has two regions: Global and EU. If your account is in the EU, use the hosts listed in EU Data Residency.
 {% endhint %}
+
+**Pro tip**: Start on a hosted address to prototype immediately. When you're ready for production, connect your own domain through the same API and webhook flow.
 
 #### Example parsed message
 
+{% tabs %}
+{% tab title="Global" %}
+{% code expandable="true" %}
 ```json
 {
   "id": "1866872391602282496",
@@ -76,15 +94,61 @@ Start on a hosted address to prototype immediately. When you're ready for produc
   "text_body": "Hey team, we were charged twice..."
 }
 ```
+{% endcode %}
+{% endtab %}
+
+{% tab title="EU" %}
+{% code expandable="true" %}
+```json
+{
+  "id": "1866872391602282496",
+  "inbox_id": 15,
+  "from": "Sarah Chen <sarah@acme.co>",
+  "to": ["support-bot-62fedace@inbound-mailtrap.eu"],
+  "cc": [],
+  "bcc": [],
+  "reply_to": null,
+  "subject": "Need help with our last invoice",
+  "headers": { "mime-version": "1.0" },
+  "size": 190000,
+  "html_size": 512,
+  "text_size": 120,
+  "received_at": "2026-05-27T10:42:11Z",
+  "rfc_message_id": "CAF2xY8kq3@mail.acme.co",
+  "in_reply_to": null,
+  "references": [],
+  "thread_id": "1866872391602282497",
+  "attachments": [
+    {
+      "attachment_id": "a1b2c3d4",
+      "size": 188416,
+      "filename": "invoice-4821.png",
+      "content_type": "image/png",
+      "content_disposition": "attachment",
+      "content_id": null,
+      "download_url": "https://...",
+      "download_url_expires_at": "2026-05-27T11:42:11Z"
+    }
+  ],
+  "forwards": [],
+  "raw_message_url": "https://...",
+  "raw_message_expires_at": "2026-05-27T11:42:11Z",
+  "html_body": "<p>Hey team,</p>...",
+  "text_body": "Hey team, we were charged twice..."
+}
+```
+{% endcode %}
+{% endtab %}
+{% endtabs %}
 
 #### Endpoints
 
-| `GET /api/inbound/folders`                                  | Group inboxes by agent, project, or workflow |
-| ----------------------------------------------------------- | -------------------------------------------- |
-| `POST /api/inbound/folders/{folder_id}/inboxes`             | Create a hosted or custom-domain inbox       |
-| `GET /api/inbound/inboxes/{inbox_id}/messages`              | List and fetch parsed messages               |
-| `POST /api/webhooks`                                        | Register an `inbound_receiving` webhook      |
-| `POST /api/inbound/inboxes/{inbox_id}/messages/{id}/reply`  | Reply in-thread                              |
+| `GET /api/inbound/folders`                                 | Group inboxes by agent, project, or workflow |
+| ---------------------------------------------------------- | -------------------------------------------- |
+| `POST /api/inbound/folders/{folder_id}/inboxes`            | Create a hosted or custom-domain inbox       |
+| `GET /api/inbound/inboxes/{inbox_id}/messages`             | List and fetch parsed messages               |
+| `POST /api/webhooks`                                       | Register an `inbound_receiving` webhook      |
+| `POST /api/inbound/inboxes/{inbox_id}/messages/{id}/reply` | Reply in-thread                              |
 
 ### Use cases
 

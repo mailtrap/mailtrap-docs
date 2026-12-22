@@ -11,7 +11,7 @@ Mailtrap Email Templates support the Handlebars templating language. It combines
 
 You can use Handlebars syntax to personalize your email templates and insert specific information for each of your recipients.
 
-For instance, you may have a client business name stored under the JSON property "business_name". Then, using the `{{business_name}}` Handlebars expression somewhere in the template, you can insert the property value to an email template.
+For instance, you may have a client business name stored under the JSON property "business\_name". Then, using the `{{business_name}}` Handlebars expression somewhere in the template, you can insert the property value to an email template.
 
 The main benefit of using this syntax is that you don't have to update your code base. The dynamic templating happens fast and outside the code base.
 
@@ -435,7 +435,12 @@ Select your email template and click the **Integration** tab.
 {% step %}
 Copy the code under the **Integration** tab (cURL, or any other based on your preference).
 
-To test the template, you only need to change the Sending API endpoint ([send.api.mailtrap.io](http://send.api.mailtrap.io/)) to Sandbox API ([sandbox.api.mailtrap.io](http://sandbox.api.mailtrap.io/)) and add the `inbox_id` to the end of the endpoint URL.
+To test the template, you only need to change the Sending API endpoint:
+
+* **Global**: `send.api.mailtrap.io` to Sandbox API `sandbox.api.mailtrap.io`&#x20;
+* **EU**: `send.api.eu.mailtrap.io` to Sandbox API `sandbox.api.eu.mailtrap.io`
+
+Then simply add the `inbox_id` to the end of the endpoint URL.
 
 <div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/SCR-20260919-tcrd.png" alt="" width="563"><figcaption></figcaption></figure></div>
 {% endstep %}

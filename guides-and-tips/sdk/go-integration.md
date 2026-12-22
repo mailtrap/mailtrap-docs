@@ -95,6 +95,8 @@ SMTP integration is compatible with any Go framework or library that sends email
 
 The standard library's `net/smtp` package is all you need — no third-party dependencies:
 
+{% tabs %}
+{% tab title="Global" %}
 {% code title="main.go" %}
 ```go
 package main
@@ -123,6 +125,39 @@ func main() {
 }
 ```
 {% endcode %}
+{% endtab %}
+
+{% tab title="EU" %}
+{% code title="main.go" %}
+```go
+package main
+
+import (
+	"log"
+	"net/smtp"
+)
+
+func main() {
+	// Copy host, port, username, and password from the Integrations tab.
+	host := "live.smtp.eu.mailtrap.io"
+	auth := smtp.PlainAuth("", "api", "your-api-token", host)
+
+	msg := []byte("From: hello@example.com\r\n" +
+		"To: recipient@example.com\r\n" +
+		"Subject: Hello from Mailtrap!\r\n" +
+		"\r\n" +
+		"Welcome to Mailtrap Email Sending!\r\n")
+
+	err := smtp.SendMail(host+":587", auth, "hello@example.com",
+		[]string{"recipient@example.com"}, msg)
+	if err != nil {
+		log.Fatal(err)
+	}
+}
+```
+{% endcode %}
+{% endtab %}
+{% endtabs %}
 
 Read more in the [SMTP integration guide](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/email-live-sending/setup/smtp-integration).
 

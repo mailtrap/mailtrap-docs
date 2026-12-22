@@ -10,6 +10,10 @@ coverY: 0
 
 You can use Mailtrap Email Live Sending as an SMTP relay (Smarthost) in cPanel.
 
+{% hint style="info" %}
+Mailtrap has two regions: Global and EU. If your account is in the EU, use the hosts listed in EU Data Residency.
+{% endhint %}
+
 ## Prerequisites
 
 1. In your Mailtrap account, go to **Sending Domains** and click on the verified domain. Then, navigate to the **Live Sending Settings** tab.
@@ -36,22 +40,40 @@ client_send = : username : password
 
 The second block is part of Exim's router section. It configures a route to send all outgoing emails through the Mailtrap SMTP server.
 
+{% tabs %}
+{% tab title="Global" %}
 {% code title="/etc/exim.conf - Router" %}
 ```
 send_via_mailtrap:
 driver = manualroute
 domains = ! +local_domains
 transport = mailtrap_smtp
-route_list = "* live.smtp.mailtrap.io::587 byname"
+route_list = "* live.smtp.mailtrap.io:587 byname"
 host_find_failed = defer
 no_more
 ```
 {% endcode %}
+{% endtab %}
+
+{% tab title="EU" %}
+```
+send_via_mailtrap:
+driver = manualroute
+domains = ! +local_domains
+transport = mailtrap_smtp
+route_list = "* live.smtp.eu.mailtrap.io:587 byname"
+host_find_failed = defer
+no_more
+```
+{% endtab %}
+{% endtabs %}
 
 ### Step 3: Transport configuration
 
 The third block is part of Exim's transport section. It defines Mailtrap transport that will handle email delivery.
 
+{% tabs %}
+{% tab title="Global" %}
 {% code title="/etc/exim.conf - Transport" %}
 ```
 mailtrap_smtp:
@@ -61,6 +83,20 @@ hosts_require_auth = $host_address
 hosts_require_tls = $host_address
 ```
 {% endcode %}
+{% endtab %}
+
+{% tab title="EU" %}
+{% code title="/etc/exim.conf - Transport" %}
+```
+mailtrap_smtp:
+driver = smtp
+hosts = live.smtp.eu.mailtrap.io
+hosts_require_auth = $host_address
+hosts_require_tls = $host_address
+```
+{% endcode %}
+{% endtab %}
+{% endtabs %}
 
 ## Apply changes
 

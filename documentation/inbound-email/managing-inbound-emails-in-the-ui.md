@@ -8,7 +8,7 @@ While all Inbound Email features are available via the [Inbound API](https://doc
 
 Each inbox has its own address, which can be:
 
-* **Mailtrap-hosted** – A generated address under `@inbound-mailtrap.io`. No DNS setup is needed.
+* **Mailtrap-hosted** – A generated address under `@inbound-mailtrap.io` (Global) or `@inbound-mailtrap.eu` No DNS setup is needed.
 * **Custom domain** – Receives email sent to any address under your domain (`*@your-domain.com`), once the domain’s MX record points to Mailtrap.
 
 When an email arrives, Mailtrap accepts it on your behalf, parses it into structured JSON, and groups it with related messages into a thread. From there, you can:
@@ -30,12 +30,12 @@ When an email arrives, Mailtrap accepts it on your behalf, parses it into struct
 * **Mailtrap-hosted (inbound-mailtrap.io)**: Generates an instant address (for example, `test-demo-5-526ee427@inbound-mailtrap.io`) with no DNS setup required.
 
 {% hint style="info" %}
-Mailtrap-hosted inboxes (`@inbound-mailtrap.io`) have a lifetime limit of 20 replies per inbox, and this limit does not reset. To send unlimited replies or use custom aliases like `support@` or `invoices@`, use a custom domain.
+Mailtrap-hosted inboxes (`@inbound-mailtrap.io` or `@inbound-mailtrap.eu`) have a lifetime limit of 20 replies per inbox, and this limit does not reset. To send unlimited replies or use custom aliases like `support@` or `invoices@`, use a custom domain.
 {% endhint %}
 
 * **Custom domain (catch-all)**: Select one of your verified sending domains or subdomains to receive emails sent to any address under that domain (`*@your-domain.com`).
 
-The first inbox you create will be automatically placed inside a new folder. Folders help you categorize and group inbound inboxes by project, team, or workflow (similar to [Sandbox projects](https://mailtrap.io/sandboxes/projects)).&#x20;
+The first inbox you create will be automatically placed inside a new folder. Folders help you categorize and group inbound inboxes by project, team, or workflow (similar to [Sandbox projects](https://mailtrap.io/sandboxes/projects)).
 
 <div align="left" data-with-frame="true"><img src="../.gitbook/assets/Pasted image 2026-11-25 07.08.38.png" alt="" height="103" width="624"></div>
 
@@ -58,7 +58,7 @@ When you receive an email in your inbound inbox, you can:
 <div align="left" data-with-frame="true"><img src="../.gitbook/assets/Pasted image 2026-11-25 07.08.46.png" alt="" height="203" width="624"></div>
 
 * **Replies and forwards** belonging to the same conversation are automatically grouped into a single thread with a message counter.
-* **Real-time delivery badges** (such as **Delivered** or **Bounced**) are also displayed.&#x20;
+* **Real-time delivery badges** (such as **Delivered** or **Bounced**) are also displayed.
 
 <div align="left" data-with-frame="true"><img src="../.gitbook/assets/Pasted image 2026-11-25 07.08.49.png" alt="" height="203" width="624"></div>
 
@@ -110,7 +110,7 @@ Once you receive a message in your Inbound Inbox, you should see the following o
 
 <div align="left" data-with-frame="true"><img src="../.gitbook/assets/Pasted image 2026-11-25 07.09.14.png" alt=""></div>
 
-Once you create an Auto-Forwarding rule, you can see it under the **Forward Rules** tab.&#x20;
+Once you create an Auto-Forwarding rule, you can see it under the **Forward Rules** tab.
 
 <div align="left" data-with-frame="true"><img src="../.gitbook/assets/Pasted image 2026-11-25 07.09.16.png" alt="" height="191" width="624"></div>
 
@@ -120,7 +120,7 @@ And when an incoming email triggers a rule, Mailtrap displays a **1 rule trigger
 
 ### Enabling inbound receiving on a custom domain
 
-If you select a custom domain that hasn't been configured for inbound traffic yet, you'll see a prompt stating that the inbox isn't receiving emails yet.&#x20;
+If you select a custom domain that hasn't been configured for inbound traffic yet, you'll see a prompt stating that the inbox isn't receiving emails yet.
 
 <div data-with-frame="true"><img src="../.gitbook/assets/Pasted image 2026-11-25 07.09.22.png" alt=""></div>
 

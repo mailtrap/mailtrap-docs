@@ -7,6 +7,10 @@ description: Send transactional and bulk emails from your app using the Mailtrap
 
 Send transactional and bulk emails from your app using the Mailtrap Email API. This guide walks you through complete setup — from choosing your SDK to sending your first email.
 
+{% hint style="info" %}
+Mailtrap has two regions: Global and EU. If your account is in the EU, use the hosts listed in EU Data Residency.
+{% endhint %}
+
 <details>
 
 <summary>AI-assisted setup checklist — give your AI assistant this page and your tech stack</summary>
@@ -86,15 +90,31 @@ Your AI assistant can handle the entire domain setup flow. Here's the complete w
 
 **1. Add your domain to Mailtrap**
 
+{% tabs %}
+{% tab title="Global" %}
 ```bash
 curl -X POST "https://mailtrap.io/api/accounts/{account_id}/sending_domains" \
   -H "Authorization: Bearer $MAILTRAP_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"sending_domain": {"domain_name": "yourdomain.com"}}'
 ```
+{% endtab %}
+
+{% tab title="EU" %}
+{% code expandable="true" %}
+```bash
+curl -X POST "https://eu.mailtrap.io/api/accounts/{account_id}/sending_domains" \
+  -H "Authorization: Bearer $MAILTRAP_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"sending_domain": {"domain_name": "yourdomain.com"}}'
+```
+{% endcode %}
+{% endtab %}
+{% endtabs %}
 
 The response includes all DNS records you need to add:
 
+{% code expandable="true" %}
 ```json
 {
   "id": 12345,
@@ -133,6 +153,7 @@ The response includes all DNS records you need to add:
   ]
 }
 ```
+{% endcode %}
 
 **2. Add DNS records at your registrar**
 
@@ -140,6 +161,7 @@ Most domain registrars have APIs your AI assistant can use to add these records 
 
 {% tabs %}
 {% tab title="Cloudflare" %}
+{% code expandable="true" %}
 ```bash
 # Add DKIM CNAME record
 curl -X POST "https://api.cloudflare.com/client/v4/zones/{zone_id}/dns_records" \
@@ -175,9 +197,11 @@ curl -X POST "https://api.cloudflare.com/client/v4/zones/{zone_id}/dns_records" 
     "ttl": 3600
   }'
 ```
+{% endcode %}
 {% endtab %}
 
 {% tab title="AWS Route 53" %}
+{% code expandable="true" %}
 ```bash
 aws route53 change-resource-record-sets \
   --hosted-zone-id $HOSTED_ZONE_ID \
@@ -222,9 +246,11 @@ aws route53 change-resource-record-sets \
     ]
   }'
 ```
+{% endcode %}
 {% endtab %}
 
 {% tab title="GoDaddy" %}
+{% code expandable="true" %}
 ```bash
 # Add DKIM CNAME record
 curl -X PATCH "https://api.godaddy.com/v1/domains/yourdomain.com/records" \
@@ -239,6 +265,7 @@ curl -X PATCH "https://api.godaddy.com/v1/domains/yourdomain.com/records" \
     }
   ]'
 ```
+{% endcode %}
 {% endtab %}
 {% endtabs %}
 
@@ -405,6 +432,7 @@ func main() {
 {% endtab %}
 
 {% tab title="cURL" %}
+{% code title="Global" expandable="true" %}
 ```bash
 curl -X POST "https://send.api.mailtrap.io/api/send" \
   -H "Authorization: Bearer $MAILTRAP_API_KEY" \
@@ -417,6 +445,22 @@ curl -X POST "https://send.api.mailtrap.io/api/send" \
     "html": "<h1>Welcome!</h1><p>Thanks for signing up.</p>"
   }'
 ```
+{% endcode %}
+
+{% code title="EU" expandable="true" %}
+```bash
+curl -X POST "https://send.api.eu.mailtrap.io/api/send" \
+  -H "Authorization: Bearer $MAILTRAP_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "from": {"email": "hello@yourdomain.com", "name": "Your App"},
+    "to": [{"email": "user@example.com"}],
+    "subject": "Welcome!",
+    "text": "Thanks for signing up.",
+    "html": "<h1>Welcome!</h1><p>Thanks for signing up.</p>"
+  }'
+```
+{% endcode %}
 {% endtab %}
 {% endtabs %}
 
@@ -434,6 +478,8 @@ Use Mailtrap-hosted templates with dynamic variables. Your team can access and e
 
 You can create templates in the Mailtrap UI under [Email Live Sending → Templates](https://mailtrap.io/email-templates), or via the API:
 
+{% tabs %}
+{% tab title="Global" %}
 ```bash
 curl -X POST "https://mailtrap.io/api/accounts/{account_id}/email_templates" \
   -H "Authorization: Bearer $MAILTRAP_API_KEY" \
@@ -448,6 +494,27 @@ curl -X POST "https://mailtrap.io/api/accounts/{account_id}/email_templates" \
     }
   }'
 ```
+{% endtab %}
+
+{% tab title="EU" %}
+{% code expandable="true" %}
+```bash
+curl -X POST "https://eu.mailtrap.io/api/accounts/{account_id}/email_templates" \
+  -H "Authorization: Bearer $MAILTRAP_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email_template": {
+      "name": "Welcome Email",
+      "subject": "Welcome, {{name}}!",
+      "category": "Onboarding",
+      "body_html": "<h1>Welcome, {{name}}!</h1><p>Click <a href=\"{{action_url}}\">here</a> to get started.</p>",
+      "body_text": "Welcome, {{name}}! Visit {{action_url}} to get started."
+    }
+  }'
+```
+{% endcode %}
+{% endtab %}
+{% endtabs %}
 
 Templates use [Handlebars syntax](https://handlebarsjs.com/) for variables — `{{variable_name}}`.
 
@@ -456,7 +523,11 @@ Templates use [Handlebars syntax](https://handlebarsjs.com/) for variables — `
 To send with a template, you need its UUID:
 
 * **In the UI:** Go to [Email Live Sending → Templates](https://mailtrap.io/email-templates) and click a template — the UUID is shown in the template details.
-* **Via AI / API:** List all templates and their UUIDs with `GET https://mailtrap.io/api/accounts/{account_id}/email_templates`. Your AI assistant can create a template and immediately use the returned UUID to send.
+* **Via AI / API:** List all templates and their UUIDs with
+  * **Global**: `GET https://mailtrap.io/api/accounts/{account_id}/email_templates`&#x20;
+  * **EU**: `GET https://eu.mailtrap.io/api/accounts/{account_id}/email_templates`&#x20;
+
+Your AI assistant can create a template and immediately use the returned UUID to send.
 
 {% tabs %}
 {% tab title="Node.js" %}
@@ -474,6 +545,7 @@ await client.send({
 {% endtab %}
 
 {% tab title="cURL" %}
+{% code title="Global" %}
 ```bash
 curl -X POST "https://send.api.mailtrap.io/api/send" \
   -H "Authorization: Bearer $MAILTRAP_API_KEY" \
@@ -488,6 +560,24 @@ curl -X POST "https://send.api.mailtrap.io/api/send" \
     }
   }'
 ```
+{% endcode %}
+
+{% code title="EU" expandable="true" %}
+```bash
+curl -X POST "https://send.api.eu.mailtrap.io/api/send" \
+  -H "Authorization: Bearer $MAILTRAP_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "from": {"email": "hello@yourdomain.com", "name": "Your App"},
+    "to": [{"email": "user@example.com"}],
+    "template_uuid": "your-template-uuid",
+    "template_variables": {
+      "name": "Jane",
+      "action_url": "https://yourdomain.com/activate"
+    }
+  }'
+```
+{% endcode %}
 {% endtab %}
 {% endtabs %}
 

@@ -68,7 +68,7 @@ The **Email info** tab provides the basic details of a message, including the ti
 
 **Event History** offers a list of all the events that have happened to this email since it was sent and until this moment. If a recipient unsubscribed from a Subscription Topic through this email, you'll see an **Unsubscribed from topic** event. The recipient won't get emails assigned to that topic, but they aren't added to your suppression list.
 
-<div align="left" data-with-frame="true"><figure><img src="../../.gitbook/assets/sending-history-event-history (2).png" alt=""><figcaption></figcaption></figure></div>
+<div align="left" data-with-frame="true"><figure><img src="../../.gitbook/assets/sending-history-event-history.png" alt=""><figcaption></figcaption></figure></div>
 
 You may know the HTML Source, Text, Raw, and Spam Analysis tabs well from Email Sandbox. Here, you can see the code of your message or check its spam score.
 

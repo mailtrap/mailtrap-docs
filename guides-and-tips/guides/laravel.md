@@ -7,7 +7,11 @@ coverY: 0
 
 Integrate Mailtrap with Laravel apps and projects to send and test emails using the Mailtrap SDK, SMTP, or RESTful API.
 
-<a href="https://github.com/mailtrap/mailtrap-php/tree/main/src/Bridge/Laravel" class="button primary">Mailtrap Laravel bridge on GitHub</a><br>
+{% hint style="info" %}
+Mailtrap has two regions: Global and EU. If your account is in the EU, use the hosts listed in EU Data Residency.
+{% endhint %}
+
+<a href="https://github.com/mailtrap/mailtrap-php/tree/main/src/Bridge/Laravel" class="button primary">Mailtrap Laravel bridge on GitHub</a>
 
 ### Overview
 
@@ -74,6 +78,8 @@ Laravel registers the Mailtrap service provider automatically through package di
 
 * Set `mailtrap-sdk` as your default mailer and add your API token in the `.env` file. The sender address must use your verified sending domain:
 
+{% tabs %}
+{% tab title="Global" %}
 ```shellscript
 MAIL_MAILER="mailtrap-sdk"
 
@@ -83,6 +89,8 @@ MAILTRAP_API_KEY="YOUR_API_TOKEN"
 MAIL_FROM_ADDRESS="hello@yourdomain.com"
 MAIL_FROM_NAME="${APP_NAME}"
 ```
+{% endtab %}
+{% endtabs %}
 
 To send through the [Bulk Stream](https://docs.mailtrap.io/email-live-sending/setup/bulk-stream), set `MAILTRAP_HOST="bulk.api.mailtrap.io"` instead.
 
@@ -273,6 +281,8 @@ You can also send with Laravel's built-in `smtp` mailer. To get your credentials
 
 Add the credentials to your `.env` file:
 
+{% tabs %}
+{% tab title="Global" %}
 ```shellscript
 MAIL_MAILER=smtp
 MAIL_HOST=live.smtp.mailtrap.io
@@ -283,8 +293,23 @@ MAIL_PASSWORD=YOUR_API_TOKEN
 MAIL_FROM_ADDRESS="hello@yourdomain.com"
 MAIL_FROM_NAME="${APP_NAME}"
 ```
+{% endtab %}
 
-For the Bulk Stream, use `MAIL_HOST=bulk.smtp.mailtrap.io` with the Bulk Stream credentials. Mailtrap SMTP supports ports 587 (recommended), 2525, 25, and 465. Run `php artisan config:clear` after you change the `.env` file.
+{% tab title="EU" %}
+```java
+MAIL_MAILER=smtp
+MAIL_HOST=live.smtp.eu.mailtrap.io
+MAIL_PORT=587
+MAIL_USERNAME=api
+MAIL_PASSWORD=YOUR_API_TOKEN
+
+MAIL_FROM_ADDRESS="hello@yourdomain.com"
+MAIL_FROM_NAME="${APP_NAME}"
+```
+{% endtab %}
+{% endtabs %}
+
+For the Bulk Stream, use `MAIL_HOST=bulk.smtp.mailtrap.io` (Global) or `live.smtp.eu.mailtrap.io` (EU) with the Bulk Stream credentials. Mailtrap SMTP supports ports 587 (recommended), 2525, 25, and 465. Run `php artisan config:clear` after you change the `.env` file.
 
 To add a category to emails sent over SMTP, set the `X-MT-Category` header in the Mailable's `headers()` method:
 
@@ -361,6 +386,8 @@ The older `MAILTRAP_INBOX_ID` variable still works but is deprecated. If your `c
 
 To use the `smtp` mailer, go to **Sandboxes**, open your sandbox, and copy the credentials from the **Integration** tab. You can also select Laravel under **Code Samples** and copy the ready-made configuration.
 
+{% tabs %}
+{% tab title="Global" %}
 ```shellscript
 MAIL_MAILER=smtp
 MAIL_HOST=sandbox.smtp.mailtrap.io
@@ -368,6 +395,18 @@ MAIL_PORT=2525
 MAIL_USERNAME=YOUR_SANDBOX_USERNAME
 MAIL_PASSWORD=YOUR_SANDBOX_PASSWORD
 ```
+{% endtab %}
+
+{% tab title="EU" %}
+```java
+MAIL_MAILER=smtp
+MAIL_HOST=sandbox.smtp.eu.mailtrap.io
+MAIL_PORT=2525
+MAIL_USERNAME=YOUR_SANDBOX_USERNAME
+MAIL_PASSWORD=YOUR_SANDBOX_PASSWORD
+```
+{% endtab %}
+{% endtabs %}
 
 Each sandbox has its own username and password. Read more in the[ Sandbox SMTP integration guide](https://docs.mailtrap.io/email-sandbox/setup/sandbox-smtp-integration).
 

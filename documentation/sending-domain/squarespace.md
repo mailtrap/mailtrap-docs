@@ -99,4 +99,4 @@ DNS changes can take **15 minutes to a few hours** to propagate across the inter
 {% endstep %}
 {% endstepper %}
 
-If you have additional questions, consult the official [Squarespace DNS documentation](https://support.squarespace.com/hc/en-us/articles/360001280748) or contact Mailtrap support at [support@mailtrap.io](mailto:support@mailtrap.io).
+If you have additional questions, please consult the official [Squarespace DNS documentation](https://support.squarespace.com/hc/en-us/articles/360001280748).

@@ -10,7 +10,7 @@ Some of the most common use cases include:
 * **Compliance** – Send a copy of every inbound email to an archive or compliance mailbox.
 
 {% hint style="info" %}
-Auto-forwarding rules are currently available via API only.
+Mailtrap has two regions: Global and EU. If your account is in the EU, use the hosts listed in EU Data Residency.
 {% endhint %}
 
 #### Prerequisites
@@ -18,11 +18,11 @@ Auto-forwarding rules are currently available via API only.
 Before you start, make sure you have:
 
 * An [inbound inbox](https://docs.mailtrap.io/inbound-email/receiving-emails).
-* An [API token](https://docs.mailtrap.io/api-tokens) with access to that inbox.&#x20;
+* An [API token](https://docs.mailtrap.io/api-tokens) with access to that inbox.
 
 ### How it works
 
-Inbound Auto-Forwarding rules let you route inbound email to the right people, while your app or AI agent keeps working with the full conversation thread via API and webhooks.&#x20;
+Inbound Auto-Forwarding rules let you route inbound email to the right people, while your app or AI agent keeps working with the full conversation thread via API and webhooks.
 
 Each rule consists of:
 
@@ -48,6 +48,9 @@ The body and headers of the email are kept as they are. The original sender is s
 
 For example, the following rule forwards emails from **@vendor.com** with "invoice" in the subject to the finance team:
 
+{% tabs %}
+{% tab title="Global" %}
+{% code expandable="true" %}
 ```bash
 curl -X POST https://mailtrap.io/api/inbound/inboxes/{inbox_id}/forward_rules \
   -H 'Authorization: Bearer YOUR_API_KEY' \
@@ -63,6 +66,29 @@ curl -X POST https://mailtrap.io/api/inbound/inboxes/{inbox_id}/forward_rules \
     ]
   }'
 ```
+{% endcode %}
+{% endtab %}
+
+{% tab title="EU" %}
+{% code title="" expandable="true" %}
+```bash
+curl -X POST https://eu.mailtrap.io/api/inbound/inboxes/{inbox_id}/forward_rules \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "name": "Invoices to finance dpt",
+    "conditions": [
+      { "match_type": "sender", "operator": "ends_with", "value": "@vendor.com" },
+      { "match_type": "header", "header_key": "Subject", "operator": "contains", "value": "invoice" }
+    ],
+    "destinations": [
+      { "email": "finance@yourcompany.com" }
+    ]
+  }'
+```
+{% endcode %}
+{% endtab %}
+{% endtabs %}
 
 {% hint style="info" %}
 Make sure to replace `YOUR_API_KEY` with your actual Mailtrap API token and `{inbox_id}` with your inbox ID.
@@ -100,26 +126,67 @@ Each destination gets one delivery attempt. Failed forwards aren't retried.
 
 * To **list** the rules:
 
+{% tabs %}
+{% tab title="Global" %}
 ```bash
 curl -X GET https://mailtrap.io/api/inbound/inboxes/{inbox_id}/forward_rules \
   -H 'Authorization: Bearer YOUR_API_KEY'
 ```
+{% endtab %}
+
+{% tab title="EU" %}
+{% code expandable="true" %}
+```bash
+curl -X GET https://eu.mailtrap.io/api/inbound/inboxes/{inbox_id}/forward_rules \
+  -H 'Authorization: Bearer YOUR_API_KEY'
+```
+{% endcode %}
+{% endtab %}
+{% endtabs %}
 
 * To **update** a rule:
 
+{% tabs %}
+{% tab title="Global" %}
 ```bash
 curl -X PATCH https://mailtrap.io/api/inbound/inboxes/{inbox_id}/forward_rules/{id} \
   -H 'Authorization: Bearer YOUR_API_KEY' \
   -H 'Content-Type: application/json' \
   -d '{ "name": "Vendor invoices to finance" }'
 ```
+{% endtab %}
+
+{% tab title="EU" %}
+{% code expandable="true" %}
+```bash
+curl -X PATCH https://eu.mailtrap.io/api/inbound/inboxes/{inbox_id}/forward_rules/{id} \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{ "name": "Vendor invoices to finance" }'
+```
+{% endcode %}
+{% endtab %}
+{% endtabs %}
 
 * To **delete** a rule:
 
+{% tabs %}
+{% tab title="Global" %}
 ```bash
 curl -X DELETE https://mailtrap.io/api/inbound/inboxes/{inbox_id}/forward_rules/{id} \
   -H 'Authorization: Bearer YOUR_API_KEY'
 ```
+{% endtab %}
+
+{% tab title="EU" %}
+{% code expandable="true" %}
+```bash
+curl -X DELETE https://eu.mailtrap.io/api/inbound/inboxes/{inbox_id}/forward_rules/{id} \
+  -H 'Authorization: Bearer YOUR_API_KEY'
+```
+{% endcode %}
+{% endtab %}
+{% endtabs %}
 
 For full request and response details, see the[ Inbound API documentation](https://docs.mailtrap.io/developers/inbound/).
 

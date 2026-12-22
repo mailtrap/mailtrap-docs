@@ -2,7 +2,7 @@
 
 * [Overview](README.md)
 
-## SDK
+## <i class="fa-box-open">:box-open:</i> SDK
 
 * [.NET](sdk/dotnet-integration.md)
 * [Elixir](sdk/elixir-integration.md)
@@ -15,7 +15,7 @@
 * [Ruby](sdk/ruby-integration.md)
 * [Scala](sdk/scala-integration.md)
 
-## Guides
+## <i class="fa-gears">:gears:</i> Guides
 
 * [Anymail](guides/anymail.md)
 * [Apache Airflow](guides/apache-airflow.md)
@@ -36,6 +36,9 @@
 * [Laravel](guides/laravel.md)
 * [Make.com](guides/make.md)
 * [N8N](guides/n8n.md)
+* [Neon](guides/neon/README.md)
+  * [Send Managed Better Auth emails with Mailtrap](guides/neon/managed-better-auth.md)
+  * [Test Managed Better Auth emails on Neon branches with Email Sandbox](guides/neon/email-sandbox.md)
 * [Nodemailer](guides/nodemailer.md)
 * [Nuxt](guides/nuxt.md)
 * [Phoenix](guides/phoenix.md)
@@ -46,6 +49,7 @@
   * [Retool REST API](guides/retool/rest-api.md)
   * [Retool OpenAPI](guides/retool/openapi.md)
 * [Salesforce](guides/salesforce.md)
+* [Senlo](guides/senlo.md)
 * [Sinatra](guides/sinatra.md)
 * [Stripo](guides/stripo.md)
 * [Supabase](guides/supabase/README.md)
@@ -61,7 +65,7 @@
 * [Wget](guides/wget.md)
 * [Zapier](guides/zapier.md)
 
-## AI-Powered
+## <i class="fa-brain-circuit">:brain-circuit:</i> AI-Powered
 
 * [Antigravity](ai-powered/antigravity.md)
 * [Anything](ai-powered/anything.md)

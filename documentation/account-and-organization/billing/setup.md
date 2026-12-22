@@ -30,4 +30,4 @@ _Please note that payment can be managed in the Mailtrap account only with the p
 
 ### Can I move my billing subscription to another account?
 
-For security reasons, we can't migrate payment credentials and subscription billing plans between accounts. Alternatively, you can change your account email address in the [User Settings](https://mailtrap.io/profile-settings) of your Profile page, or send us a request at [support@mailtrap.io](mailto:support@mailtrap.io).
+For security reasons, we can't migrate payment credentials and subscription billing plans between accounts. Alternatively, you can change your account email address in the [User Settings](https://mailtrap.io/profile-settings) of your Profile page, or send us a request from your Mailtrap account: click **Get in Touch** → **Get Help** → **Start conversation**..
