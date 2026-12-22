@@ -2,11 +2,11 @@
 description: >-
   Install the Mailtrap plugin for OpenClaw from ClawHub and test your agent's
   email safely in Email Sandbox.
-cover: ../.gitbook/assets/openclaw-cover.png
+cover: ../../.gitbook/assets/openclaw-cover.png
 coverY: 0
 ---
 
-# OpenClaw
+# Test OpenClaw emails with Email Sandbox
 
 When talking about [OpenClaw](https://openclaw.ai/) and security, people often mention API access, file permissions, network restrictions, and similar. However, email seems to be often overlooked in this discussion.
 
@@ -66,25 +66,25 @@ Log in to your Mailtrap account
 {% step %}
 Go to **Settings** → **API Tokens**, and create a new key. To keep the agent in the Sandbox, give the token **Admin** access to your Sandbox only.
 
-<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/G4-credentials-sandbox-only-token.png" alt="" width="375"><figcaption></figcaption></figure></div>
+<div align="left" data-with-frame="true"><figure><img src="../../.gitbook/assets/G4-credentials-sandbox-only-token.png" alt="" width="375"><figcaption></figcaption></figure></div>
 {% endstep %}
 
 {% step %}
 Navigate to **Sandboxes** and select your inbox (or create a new one)
 
-<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-22 at 19.45.26 (1).png" alt=""><figcaption></figcaption></figure></div>
+<div align="left" data-with-frame="true"><figure><img src="../../.gitbook/assets/Screenshot 2026-12-22 at 19.45.26 (1).png" alt=""><figcaption></figcaption></figure></div>
 {% endstep %}
 
 {% step %}
 Note your **Sandbox ID** from the URL bar
 
-<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-22 at 19.49.28.png" alt=""><figcaption></figcaption></figure></div>
+<div align="left" data-with-frame="true"><figure><img src="../../.gitbook/assets/Screenshot 2026-12-22 at 19.49.28.png" alt=""><figcaption></figcaption></figure></div>
 {% endstep %}
 
 {% step %}
 Go to **Settings** → **Account Settings** → **Account Details** and note your **Account ID**
 
-<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-22 at 19.46.42.png" alt=""><figcaption></figcaption></figure></div>
+<div align="left" data-with-frame="true"><figure><img src="../../.gitbook/assets/Screenshot 2026-12-22 at 19.46.42.png" alt=""><figcaption></figcaption></figure></div>
 {% endstep %}
 {% endstepper %}
 
@@ -142,7 +142,7 @@ Send a test email to my Mailtrap Sandbox and show me the newest message there.
 
 For example, here's an email AI tried to send for us in our Sandbox:
 
-<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/G1-step3-sandbox-email.png" alt=""><figcaption></figcaption></figure></div>
+<div align="left" data-with-frame="true"><figure><img src="../../.gitbook/assets/G1-step3-sandbox-email.png" alt=""><figcaption></figcaption></figure></div>
 
 The email never left Sandbox and no real recipient received it.
 
@@ -160,7 +160,7 @@ Check your Sandboxes:
 List my Mailtrap Sandboxes and show how many messages each one has.
 ```
 
-<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/G3-step3-list-sandboxes.png" alt=""><figcaption></figcaption></figure></div>
+<div align="left" data-with-frame="true"><figure><img src="../../.gitbook/assets/G3-step3-list-sandboxes.png" alt=""><figcaption></figcaption></figure></div>
 
 ### What else can the Mailtrap plugin do?
 
