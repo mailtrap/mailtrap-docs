@@ -35,7 +35,7 @@ The maximum number of concurrent SMTP connections **per account** is 10.
 If you exceed this limit, you'll get the following error:
 
 ```
-535 5.7.8 Too many connections per account
+454 4.7.0 Too many connections per account
 ```
 
 The maximum number of concurrent SMTP connections **per IP** is 10.
