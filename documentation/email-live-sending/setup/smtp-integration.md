@@ -55,6 +55,8 @@ To send emails from Salesforce, simply add your Mailtrap credentials to your Ema
 
 If you have a programming project, you can also copy/paste one of the pre-made code samples for various programming languages and frameworks. For instance:
 
+* **Global**:
+
 {% tabs %}
 {% tab title="Nodemailer" %}
 For Nodemailer, all you need to do is copy/paste the pre-made transporter object from Mailtrap into your main configuration file (i.e., **index.js**).
@@ -84,6 +86,37 @@ MAIL_PASSWORD=<YOUR_API_TOKEN>
 {% endtab %}
 {% endtabs %}
 
+* **EU**:
+
+{% tabs %}
+{% tab title="Global" %}
+```javascript
+var transport = nodemailer.createTransport({
+  host: "live.smtp.eu.mailtrap.io",
+  port: 587,
+  auth: {
+    user: "api",
+    pass: "<YOUR_API_TOKEN>"
+  }
+});
+```
+{% endtab %}
+
+{% tab title="Laravel" %}
+```java
+MAIL_MAILER=smtp
+MAIL_HOST=live.smtp.eu.mailtrap.io
+MAIL_PORT=587
+MAIL_USERNAME=api
+MAIL_PASSWORD=<YOUR_API_TOKEN>
+```
+{% endtab %}
+{% endtabs %}
+
+{% hint style="info" %}
+Mailtrap has two regions: Global and EU. If your account is in the EU, use the hosts listed in EU Data Residency.
+{% endhint %}
+
 ### Verifying your configuration
 
 Once you add Mailtrap SMTP to your project, try sending an email from the tool of your choice or the project you're working on. If you did everything correctly, you should find the sent email in the inbox of the email address you indicated in the script. The email will also appear in the [Mailtrap Email Logs](https://docs.mailtrap.io/email-api-smtp/analytics/logs).
@@ -95,7 +128,3 @@ Remember that each domain has different API tokens (or SMTP passwords). You can 
 <a href="../../api-tokens.md" class="button primary" data-icon="magnifying-glass">Learn more about API Tokens</a>
 
 <div align="left" data-with-frame="true"><figure><img src="../../.gitbook/assets/SCR-20260915-syjq.png" alt="" width="563"><figcaption></figcaption></figure></div>
-
-{% hint style="info" %}
-If you need any help with SMTP integration, please contact our support team at [support@mailtrap.io](mailto:support@mailtrap.io).
-{% endhint %}

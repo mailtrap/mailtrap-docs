@@ -11,7 +11,7 @@ Email app load testing is one of the most popular cases of using Sandbox Enterpr
 
 Every sandbox has a unique email address that can be customized (the "email per sandbox" feature). It consists of two parts:
 
-* A **customizable alias, which you can edit manually**. You can use any combination of numbers and Latin symbols. For example, your company name or the name of the current sandbox with an identifying number. Sandboxes support dynamic aliased addresses. For example, mailtrap-load-test-12ab34+1@inbox.mailtrap.io and mailtrap-load-test-12ab34+2@inbox.mailtrap.io will both be accepted and delivered to the same sandbox.
+* A **customizable alias, which you can edit manually**. You can use any combination of numbers and Latin symbols. For example, your company name or the name of the current sandbox with an identifying number. Sandboxes support dynamic aliased addresses. For example, `mailtrap-load-test-12ab34+1@inbox.mailtrap.io` and `mailtrap-load-test-12ab34+2@inbox.mailtrap.io` will both be accepted and delivered to the same sandbox. Or, `mailtrap-load-test-12ab34+1@inbox.eu.mailtrap.io` and `mailtrap-load-test-12ab34+2@inbox.eu.mailtrap.io` if you're in the EU.
 * **Technical hash, which cannot be changed**. It consists of 6 symbols and acts as our internal sandbox identifier. Using this feature, you can use an infinite number of address combinations, and can imitate sending emails to a large number of users (with unique email addresses). The sandbox name changes are applied instantly, meaning that you don't have to pause your email testing and wait until a new alias becomes valid.
 
 <div align="left" data-with-frame="true"><img src="../../.gitbook/assets/SCR-20260929-rcqf.png" alt="Email address customization interface showing alias and hash components for load testing" width="563"></div>
@@ -30,11 +30,25 @@ Large-scale systems employ numerous servers to distribute loading. Specifying **
 
 Here is how it looks in practice:
 
-* email **server A** sends messages to the [servera-12ab32@inbox.mailtrap.io](mailto:servera-12ab32@mailtrap.io) sandbox
-* email **server B** sends messages to the [serverb-12ab44@inbox.mailtrap.io](mailto:servera-12ab32@mailtrap.io) sandbox
-* email **server C** sends messages to the [serverc-12ab55@inbox.mailtrap.io](mailto:servera-12ab32@mailtrap.io) sandbox
+{% tabs %}
+{% tab title="Global" %}
+* email **server A** sends messages to the `servera-12ab32@inbox.mailtrap.io` sandbox
+* email **server B** sends messages to the `serverb-12ab44@inbox.mailtrap.io` sandbox
+* email **server C** sends messages to the `serverc-12ab55@inbox.mailtrap.io` sandbox
 * …
-* email **server L** sends messages to the [serverl-12ab99@inbox.mailtrap.io](mailto:servera-12ab32@mailtrap.io) sandbox, etc.
+* email **server L** sends messages to the `serverl-12ab99@inbox.mailtrap.io` sandbox, etc.
+{% endtab %}
+
+{% tab title="EU" %}
+
+
+* email **server A** sends messages to the `servera-12ab32@inbox.eu.mailtrap.io` sandbox
+* email **server B** sends messages to the `serverb-12ab44@inbox.eu.mailtrap.io` sandbox
+* email **server C** sends messages to the `serverc-12ab55@inbox.eu.mailtrap.io` sandbox
+* …
+* email **server L** sends messages to the `serverl-12ab99@inbox.eu.mailtrap.io` sandbox, etc.
+{% endtab %}
+{% endtabs %}
 
 Afterward, you can enter a corresponding project in your account and see a list of these sandboxes with the number of messages in each sandbox.
 

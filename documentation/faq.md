@@ -33,8 +33,6 @@ Learn more:
 * [SMTP Integration](email-live-sending/setup/smtp-integration.md)
 * [Sending Domain Setup](sending-domain/)
 
-If you have any questions, contact us at [support@mailtrap.io](mailto:support@mailtrap.io).
-
 **Important**: Make sure the address of the account owner is actively monitored. If we detect suspicious sending activity or need to clarify any important account details, we may contact you at this email address to ask additional questions, which helps avoid unnecessary account restrictions.
 
 </details>
@@ -117,7 +115,7 @@ Yes, you can enforce encrypted connections. Mailtrap SMTP uses STARTTLS on ports
 
 <details>
 
-<summary>I would like to whitelist live.smtp.mailtrap.io on my firewall. What is Mailtrap's IP range?</summary>
+<summary>I would like to whitelist <code>live.smtp.mailtrap.io</code> (Global) or <code>live.smtp.eu.mailtrap.io</code> (EU) on my firewall. What is Mailtrap's IP range?</summary>
 
 Mailtrap sends from its own fixed IP ranges, published at [https://mailtrap.io/ip-ranges.json](https://mailtrap.io/ip-ranges.json). See [Static IPs for sending & webhooks](webhooks/static-ips-for-sending-and-webhooks.md).
 
@@ -129,6 +127,8 @@ Mailtrap sends from its own fixed IP ranges, published at [https://mailtrap.io/i
 
 Yes, Mailtrap works with Spring’s JavaMailSender through SMTP. Simply add `spring-boot-starter-mail` to your project, then copy the SMTP credentials from your sending domain’s Integration tab into the `spring.mail`.
 
+{% tabs %}
+{% tab title="Global" %}
 ```java
 spring.mail.host=live.smtp.mailtrap.io
 spring.mail.port=587
@@ -137,6 +137,19 @@ spring.mail.password=YOUR_SMTP_PASSWORD
 spring.mail.properties.mail.smtp.auth=true
 spring.mail.properties.mail.smtp.starttls.enable=true
 ```
+{% endtab %}
+
+{% tab title="EU" %}
+```java
+spring.mail.host=live.smtp.eu.mailtrap.io
+spring.mail.port=587
+spring.mail.username=api
+spring.mail.password=YOUR_SMTP_PASSWORD
+spring.mail.properties.mail.smtp.auth=true
+spring.mail.properties.mail.smtp.starttls.enable=true
+```
+{% endtab %}
+{% endtabs %}
 
 </details>
 
@@ -212,7 +225,7 @@ For more details, refer to our:
 
 <summary>Do you have a bug bounty program?</summary>
 
-We do not. In case you have found a vulnerability on our website that you are eager to report to us, you are welcome to do so at [support@mailtrap.io](mailto:support@mailtrap.io). All issue reporters will be mentioned on our [changelog page](https://mailtrap.io/changelog/).
+We do not. In case you have found a vulnerability on our website that you are eager to report to us, you are welcome to do so by [contacting our support team](https://app.gitbook.com/o/v74qRpPPxS0pEfrGYqGj/sites/site_eWuT2/s/S3xyr7ba7aGO19rc8dSK/~/edit/~/changes/657/email-live-sending/troubleshooting#contact-support). All issue reporters will be mentioned on our [changelog page](https://mailtrap.io/changelog/).
 
 </details>
 
@@ -603,5 +616,5 @@ No, monthly email quotas don't roll over. However:
 </details>
 
 {% hint style="info" %}
-Haven't found what you're looking for? Feel free to ask over at [Mailtrap Community](https://community.mailtrap.io/). We're happy to help!
+Haven't found what you're looking for? Feel free to ask over at [Mailtrap Community](https://community.mailtrap.io/)(Global accounts only). We're happy to help!
 {% endhint %}

@@ -9,6 +9,10 @@ description: >-
 
 Email Sandbox is a safe testing environment that captures all your test emails, preventing them from reaching real inboxes. Perfect for development, QA testing, and staging environments, it ensures your email functionality works flawlessly before going live.
 
+{% hint style="info" %}
+Mailtrap has two regions: Global and EU. If your account is in the EU, use the hosts listed in EU Data Residency.
+{% endhint %}
+
 <details>
 
 <summary>For use with AI assistants</summary>
@@ -29,7 +33,7 @@ Email Sandbox is for testing and debugging only — it is a fake SMTP server tha
 
 For live email sending to real recipients, refer to the Email Live Sending setup guide ([https://docs.mailtrap.io/getting-started/email-api-smtp.md](https://docs.mailtrap.io/getting-started/email-api-smtp.md)).
 
-SMTP credentials for Sandbox can be found in the Mailtrap UI or programatically. Go to Sandboxes ([https://mailtrap.io/sandboxes](https://mailtrap.io/sandboxes)), select your sandbox, then open the Integration tab. Each sandbox has its own unique SMTP username and password. The host is sandbox.smtp.mailtrap.io, port 25, 465, 587 or 2525. API endpoint that returns SMTP credentials: [https://docs.mailtrap.io/developers/email-sandbox/sandboxes-inboxes.md](https://docs.mailtrap.io/developers/email-sandbox/sandboxes-inboxes.md)
+SMTP credentials for Sandbox can be found in the Mailtrap UI or programatically. Go to Sandboxes ([https://mailtrap.io/sandboxes](https://mailtrap.io/sandboxes)), select your sandbox, then open the Integration tab. Each sandbox has its own unique SMTP username and password. The global host is `sandbox.smtp.mailtrap.io` and the EU host is `sandbox.smtp.eu.mailtrap.io` , port 25, 465, 587 or 2525. API endpoint that returns SMTP credentials: [https://docs.mailtrap.io/developers/email-sandbox/sandboxes-inboxes.md](https://docs.mailtrap.io/developers/email-sandbox/sandboxes-inboxes.md)
 
 When you're ready to move from Sandbox to live sending, the switch depends on your integration method:
 
@@ -37,7 +41,13 @@ When you're ready to move from Sandbox to live sending, the switch depends on yo
 
 — If using a Mailtrap SDK: all official SDKs use the same pattern — a sandbox boolean flag and a Sandbox ID in the client constructor. To switch to live sending, set sandbox to false and drop the Sandbox ID.
 
-— If using the API directly: change the endpoint from the Sandbox API (`https://sandbox.api.mailtrap.io/api/send/{inbox_id}`) to the Transactional (`https://send.api.mailtrap.io/api/send`) or Bulk (`https://bulk.api.mailtrap.io/api/send`) sending endpoint.
+— If using the API directly:&#x20;
+
+**For Global**: change the endpoint from the Sandbox API (`https://sandbox.api.mailtrap.io/api/send/{inbox_id}`) to the Transactional (`https://send.api.mailtrap.io/api/send`) or Bulk (`https://bulk.api.mailtrap.io/api/send`) sending endpoint.
+
+**For EU**: change the endpoint from the Sandbox API (`https://sandbox.api.eu.mailtrap.io/api/send/{inbox_id}`) to the Transactional (`https://send.api.eu.mailtrap.io/api/send`) or Bulk (`https://bulk.api.eu.mailtrap.io/api/send`) sending endpoint.
+
+
 
 </details>
 
@@ -122,12 +132,26 @@ Choose your integration method:
 
 **SMTP Configuration:**
 
+{% tabs %}
+{% tab title="Global" %}
+<pre><code><strong>Host: sandbox.smtp.mailtrap.io
+</strong>Port: 2525
+Username: YOUR_SANDBOX_USERNAME
+Password: YOUR_SANDBOX_PASSWORD
+</code></pre>
+{% endtab %}
+
+{% tab title="EU" %}
+{% code expandable="true" %}
 ```
-Host: sandbox.smtp.mailtrap.io
+Host: sandbox.smtp.eu.mailtrap.io
 Port: 2525
 Username: YOUR_SANDBOX_USERNAME
 Password: YOUR_SANDBOX_PASSWORD
 ```
+{% endcode %}
+{% endtab %}
+{% endtabs %}
 
 **Unique Email Addresses:** Each sandbox provides unique @mailtrap.io addresses for inbound testing.
 
@@ -174,6 +198,8 @@ Review the captured email in your sandbox inbox.
 
 Works with any application or framework:
 
+{% tabs %}
+{% tab title="Global" %}
 ```python
 # Python example
 import smtplib
@@ -182,6 +208,19 @@ server = smtplib.SMTP('sandbox.smtp.mailtrap.io', 2525)
 server.login('username', 'password')
 server.sendmail(from_addr, to_addr, message)
 ```
+{% endtab %}
+
+{% tab title="EU" %}
+```python
+# Python example
+import smtplib
+
+server = smtplib.SMTP('sandbox.smtp.eu.mailtrap.io', 2525)
+server.login('username', 'password')
+server.sendmail(from_addr, to_addr, message)
+```
+{% endtab %}
+{% endtabs %}
 
 ### API Integration with Official SDKs
 
@@ -237,6 +276,8 @@ $response = $mailtrap->sandbox()
 
 Each sandbox automatically gets unique email addresses:
 
+{% tabs %}
+{% tab title="Global" %}
 ```
 # Example addresses for your sandbox:
 sandbox-12345@inbox.mailtrap.io
@@ -247,6 +288,21 @@ test-project-67890@inbox.mailtrap.io
 2. Process received email via API/SDK or review in your Sandbox
 3. Test reply handling and parsing
 ```
+{% endtab %}
+
+{% tab title="EU" %}
+```
+# Example addresses for your sandbox:
+sandbox-12345@inbox.eu.mailtrap.io
+test-project-67890@inbox.eu.mailtrap.io
+
+# Test inbound email processing:
+1. Send email to your sandbox address
+2. Process received email via API/SDK or review in your Sandbox
+3. Test reply handling and parsing
+```
+{% endtab %}
+{% endtabs %}
 
 ### Framework Examples
 

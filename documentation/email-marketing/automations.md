@@ -112,20 +112,45 @@ Event in the trigger settings should be equal to the event you pass via API.
 
 Here is [description of the endpoint](https://docs.mailtrap.io/developers/promotional/contacts/contact-events).
 
+{% tabs %}
+{% tab title="Global" %}
 {% code title="API Event Example" %}
 ```bash
-curl -X POST https://api.mailtrap.io/contacts/{contact_id}/events \
+curl -X POST https://mailtrap.io/api/contacts/{contact_id}/events \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "event": "purchase_completed",
-    "data": {
+    "name": "purchase_completed",
+    "params": {
       "amount": 99.99,
       "product": "Premium Plan"
     }
   }'
 ```
 {% endcode %}
+{% endtab %}
+
+{% tab title="EU" %}
+{% code title="API Event Example" %}
+```bash
+curl -X POST https://eu.mailtrap.io/api/contacts/{contact_id}/events \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "purchase_completed",
+    "params": {
+      "amount": 99.99,
+      "product": "Premium Plan"
+    }
+  }'
+```
+{% endcode %}
+{% endtab %}
+{% endtabs %}
+
+{% hint style="info" %}
+Mailtrap has two regions: Global and EU. If your account is in the EU, use the hosts listed in EU Data Residency.
+{% endhint %}
 
 ## Creating your first automation
 

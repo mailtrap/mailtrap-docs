@@ -28,7 +28,7 @@ The sandbox name changes are applied instantly.
 Note that Mailtrap verifies sandbox aliases so that if you try to send a message to a custom sandbox address that doesn't exist, you will receive a `554 5.5.1 Error: no sandbox for this email.`message.
 {% endhint %}
 
-Additionally, Mailtrap sandboxes support dynamic aliased addresses. For example, [mailtrap-load-test-12ab34+1@inbox.mailtrap.io](mailto:mailtrap-load-test+1-12qb34@mailtrap.io) and [mailtrap-load-test-12ab34](mailto:mailtrap-load-test+2-12qb34@mailtrap.io)[+2](mailto:mailtrap-load-test+2-12qb34@mailtrap.io)[@inbox.mailtrap.io](mailto:mailtrap-load-test+2-12qb34@mailtrap.io) will be equally accepted and delivered to the same sandbox.
+Additionally, Mailtrap sandboxes support dynamic aliased addresses. For example, **mailtrap-load-test-12ab34+1@inbox.mailtrap.io** and **mailtrap-load-test-12ab34+2@inbox.mailtrap.io** will be equally accepted and delivered to the same sandbox. Or **mailtrap-load-test-12ab34+1@inbox.eu.mailtrap.io** and **mailtrap-load-test-12ab34+2@inbox.eu.mailtrap.io**, if your account is in the EU.
 
 As a result of testing, all your experiments will be perfectly sorted and delivered to the corresponding Mailtrap virtual sandboxes. You will be able to review all of the messages and verify their content. This is crucial when you use personalization (especially in a subject line) and dynamic elements or localization.
 

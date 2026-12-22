@@ -22,11 +22,15 @@ llms-full.txt — [https://docs.mailtrap.io/llms-full.txt](https://docs.mailtrap
 
 For setup with AI assistant follow these steps. Pause and confirm with the user before proceeding at steps marked with ⏸️.
 
-1. Add a sending domain via the Mailtrap API (POST [https://mailtrap.io/api/accounts/{account\_id}/sending\_domains](https://mailtrap.io/api/accounts/%7Baccount_id%7D/sending_domains)) with my domain name.
+1. Add a sending domain via the Mailtrap API with my domain name.&#x20;
+   1. **Global**: `POST https://mailtrap.io/api/accounts/{account_id}/sending_domains`
+   2. **EU**: `POST https://eu.mailtrap.io/api/accounts/{account_id}/sending_domains`
 2. Retrieve the DNS records from the API response — expect 4 CNAME records (domain verification, 2× DKIM, tracking) and 1 TXT record (DMARC).
 3. Add the DNS records at my domain registrar. If I give you API credentials for my registrar (Cloudflare, AWS Route 53, etc.), configure them programmatically.
 4. Check DNS propagation using dig CNAME \<record> or a DNS checker tool. DNS can take 15 minutes to 24 hours.
-5. Verify the domain via the API (GET [https://mailtrap.io/api/accounts/{account\_id}/sending\_domains/{sending\_domain\_id}](https://mailtrap.io/api/accounts/%7Baccount_id%7D/sending_domains/%7Bsending_domain_id%7D)) or tell me to click Verify DNS Records in Sending Domains ([https://mailtrap.io/domains](https://mailtrap.io/domains)).
+5. Verify the domain via the API&#x20;
+   1. **Global**: `GET https://mailtrap.io/api/accounts/{account_id}/sending_domains/{sending_domain_id}` or tell me to click Verify DNS Records in Sending Domains [https://mailtrap.io/domains](https://mailtrap.io/domains).
+   2. **EU**:  `GET https://eu. mailtrap.io/api/accounts/{account_id}/sending_domains/{sending_domain_id}` or tell me to click Verify DNS Records in Sending Domains [https://mailtrap.io/domains](https://mailtrap.io/domains).
 6. ⏸️ DNS takes time — test with Sandbox now? While waiting, send a test email to Mailtrap Sandbox so we validate the integration code.
 7. ⏸️ Domain verified — send a live email? Once verified, generate sending code using my domain and send a test email.
 
@@ -109,7 +113,7 @@ Some domains may be selected for additional checks. If so, we’ll ask you to fi
 
 We’ll email you if we need additional information from you. If all the checks are successful at this stage, your domain will be verified.
 
-In some cases, your domain may be selected for manual verification. This is the final check before your domain is verified. The length of the manual verification depends on how fast you reply to our emails. If successful, you'll see Verified status. If not, you'll see a Rejected badge next to your domain and a message under Compliance Check. In case of any questions about the reasons for rejection, please contact our support team at [support@mailtrap.io](mailto:support@mailtrap.io).
+In some cases, your domain may be selected for manual verification. This is the final check before your domain is verified. The length of the manual verification depends on how fast you reply to our emails. If successful, you'll see Verified status. If not, you'll see a Rejected badge next to your domain and a message under Compliance Check. In case of any questions about the reasons for rejection, please contact our support team from your Mailtrap account: click **Help Center** → **Get Help** → **Start conversation**.
 
 <div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/image (2) (1) (1).png" alt="" width="563"><figcaption></figcaption></figure></div>
 {% endstep %}

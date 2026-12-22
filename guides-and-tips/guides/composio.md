@@ -6,130 +6,184 @@ coverY: 0
 
 # Composio
 
-This article shows you how to connect your Mailtrap account to Composio and use its 49 pre-built Mailtrap actions inside AI agent workflows.
+Connect Mailtrap to [Composio](https://composio.dev) so your AI agents can read sandbox emails, manage templates and contacts, and check sending stats with 49 ready-made Mailtrap actions.
 
-The integration gives agents direct access to Mailtrap’s sandbox inspection, template management, contact operations, deliverability analytics, and domain configuration. It's available across every framework Composio supports: Python, TypeScript, LangChain, CrewAI, AutoGen, Google ADK, LlamaIndex, Vercel AI SDK, and Mastra.
+Composio works with Python and TypeScript, and with agent frameworks such as the OpenAI Agents SDK, LangChain, CrewAI, AutoGen, Google ADK, LlamaIndex, Vercel AI SDK, and Mastra. MCP clients like Claude Desktop and Cursor can connect too.
 
-By the end of this guide, your agents will be able to query sandbox results, manage email templates, and monitor sending stats through natural language without you ever opening the Mailtrap account.
+{% hint style="info" %}
+The Mailtrap toolkit has no send action. To send email, call the [Email API or SMTP](https://docs.mailtrap.io/email-api-smtp) from your code. To send test emails, use the [Sandbox API](https://docs.mailtrap.io/email-sandbox/overview) or a Mailtrap SDK in sandbox mode.
+{% endhint %}
 
-**Prerequisties:**
+### What your agent can do
 
-* Composio account - sign up at [composio.dev](https://composio.dev) (free tier includes 20,000 tool calls/month, no credit card required)
-* Composio API key from your Composio dashboard
-* Mailtrap account with an [API token](https://mailtrap.io/settings/api-tokens) (generate one with Send access enabled)
-* Verified sending domain in your Mailtrap account - required for production sending workflows; not needed for Sandbox-only use
-* An AI agent project using any framework Composio supports (we assume you have a working agent and need Mailtrap tools to extend it)
-* Node.js 18+ installed - required for the TypeScript SDK and MCP paths
+The toolkit covers these areas. See the full list of actions on the [Composio Mailtrap toolkit page](https://docs.composio.dev/toolkits/mailtrap).
 
-#### Step 1. Collect your credentials
-
-You need two sets of credentials before configuring the integration.
-
-<details>
-
-<summary><strong>From Mailtrap</strong></summary>
-
-* **API token** – Go to [API Tokens](https://mailtrap.io/api-tokens) and create a token with Send access.
-* **Account ID** – Found in [Account Management](https://mailtrap.io/account-management).
-* **Sandbox inbox ID** – In your Mailtrap account, open your Email Sandbox project, select a sandbox, and copy the inbox ID from the URL.
-
-<figure><img src="../.gitbook/assets/composio 1.png" alt=""><figcaption></figcaption></figure>
-
-</details>
-
-<details>
-
-<summary><strong>From Composio</strong></summary>
-
-1. Sign in to your [Composio dashboard](http://dashboard.composio.dev)
-2. Navigate to **API Keys** and copy your Composio API key (if you haven't already, create one by clicking the **Create API Key** button).
-
-<figure><img src="../.gitbook/assets/composio 2.png" alt=""><figcaption></figcaption></figure>
-
-</details>
-
-#### Step 2. Connect Mailtrap to Composio
-
-Composio manages authentication through its Connect Link system; a secure hosted page where users authorize each integration. For Bearer Token integrations like Mailtrap, this means providing your Mailtrap API token once; Composio stores it against your user\_id and makes all 49 Mailtrap actions available to agents running under that ID.
-
-<details>
-
-<summary>Via the Composio dashboard</summary>
-
-* Go to [app.composio.dev/integrations](https://app.composio.dev/integrations), search for Mailtrap, and click Connect
-
-<figure><img src="../.gitbook/assets/composio 3.png" alt=""><figcaption></figcaption></figure>
-
-* Enter 'bearer' for authentication and paste your Mailtrap API token.
-
-<figure><img src="../.gitbook/assets/composio 4.png" alt="" width="375"><figcaption></figcaption></figure>
-
-If the connection is successful, Composio will mark Mailtrap as active and you'll see your account in **Connected Apps**.
-
-<figure><img src="../.gitbook/assets/composio 5.png" alt=""><figcaption></figcaption></figure>
-
-</details>
-
-<details>
-
-<summary>Via the Composio CLI</summary>
-
-```
-npm install -g @composio/cli
-composio add mailtrap
-```
-
-When prompted, paste your Mailtrap API token. The CLI confirms the connection and lists the available Mailtrap actions.
-
-</details>
-
-#### Step 3. Install the Composio SDK
-
-**TypeScript / Node.js**:
-
-```
-npm install @composio/core
-```
-
-**Python**:
-
-```
-pip install composio
-```
-
-#### Connect via MCP (alternative path)
-
-If you’re using an MCP-compatible client - Claude Desktop, Cursor, or a custom MCP agent - Composio exposes all Mailtrap tools through a URL-based MCP endpoint. No additional packages are needed beyond @composio/core.
-
-```
-import { Composio } from '@composio/core';
-
-const composio = new Composio({ apiKey: process.env.COMPOSIO_API_KEY });
-const session = await composio.create('your-user-id');
-
-// Pass these to any MCP client
-console.log('MCP endpoint:', session.mcp.url);
-console.log('Headers:', session.mcp.headers);
-```
-
-Connect your MCP client to `session.mcp.url` using the headers from `session.mcp.headers`. All 49 Mailtrap actions appear as tools in the MCP client automatically - no per-tool configuration required.
+| **Area**                 | **Example actions**                                                                                                    |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| Email Sandbox            | `MAILTRAP_LIST_MESSAGES`, `MAILTRAP_GET_MESSAGE_HTML`, `MAILTRAP_LIST_INBOXES`, `MAILTRAP_CLEAN_INBOX`                 |
+| Templates                | `MAILTRAP_LIST_EMAIL_TEMPLATES`, `MAILTRAP_CREATE_EMAIL_TEMPLATE`, `MAILTRAP_UPDATE_EMAIL_TEMPLATE`                    |
+| Contacts                 | `MAILTRAP_CREATE_CONTACT`, `MAILTRAP_UPDATE_CONTACT`, `MAILTRAP_IMPORT_CONTACTS`, `MAILTRAP_CREATE_CONTACT_LIST`       |
+| Stats and deliverability | `MAILTRAP_GET_SENDING_STATS_BY_DATE`, `MAILTRAP_GET_SENDING_STATS_BY_ESP`, `MAILTRAP_LIST_SUPPRESSIONS`                |
+| Domains and account      | `MAILTRAP_LIST_SENDING_DOMAINS`, `MAILTRAP_GET_SENDING_DOMAIN`, `MAILTRAP_LIST_ACCOUNTS`, `MAILTRAP_GET_BILLING_USAGE` |
 
 ### Use cases
 
-Some of the potential use cases of Composio and Mailtrap integration include:
+* **Email QA in CI**: Your code sends a test email to a sandbox. The agent finds it with `MAILTRAP_LIST_MESSAGES`, reads it with `MAILTRAP_GET_MESSAGE_HTML`, and checks the subject, buttons, images, and links. See Composio's [full example](https://docs.composio.dev/examples/mailtrap-email-qa), which posts a pass/fail report to Slack and fails the CI job when a check fails.
+* **Template updates**: Ask the agent to change the copy in your password reset template, and it calls `MAILTRAP_UPDATE_EMAIL_TEMPLATE`.
+* **Deliverability alerts**: A scheduled agent calls `MAILTRAP_GET_SENDING_STATS_BY_DATE`, compares bounce and open rates with your thresholds, and alerts your team through another Composio toolkit, such as Slack.
+* **Contact sync**: When a user signs up, the agent calls <sub>MAILTRAP\_CREATE\_CONTACT</sub> and adds them to a list.
+* **Suppression review**: A scheduled agent calls `MAILTRAP_LIST_SUPPRESSIONS` to review bounces, spam complaints, and unsubscribes.
 
-* **Sandbox QA loop** – After your agent sends a test email through Mailtrap SMTP, have it call `MAILTRAP_LIST_MESSAGES` and `MAILTRAP_GET_MESSAGE_HTML_BODY` to inspect the sandbox result and validate subject, rendering, and links — without opening the Mailtrap account.
-* **Email template audit** – Let an agent update your email templates directly from plain-language instructions: “Update the password-reset template to shorten the body copy and replace the footer logo” triggers `MAILTRAP_UPDATE_EMAIL_TEMPLATE` with the changes applied automatically.
-* **Deliverability check** – Run a daily deliverability check with a scheduled agent: it calls `MAILTRAP_GET_SENDING_STATS_BY_DATE`, compares bounce and open rates against your thresholds, and alerts your team via another Composio toolkit if something looks off.
-* **CRM contact sync** – When a new user signs up, trigger an agent to call `MAILTRAP_CREATE_CONTACT` and assign them to the right list, with custom fields populated directly from your CRM data.
-* **Suppression hygiene** – Have a scheduled agent review your bounces, complaints, and unsubscribes, calling `MAILTRAP_LIST_SUPPRESSIONS` to pull list health data and report back on which segments need cleanup before your next send.
+### Prerequisites
 
-For the full list of 49 tools that come with Composio and Mailtrap integration, [click here](https://docs.composio.dev/toolkits/mailtrap).
+* A [Composio](https://composio.dev) account and API key. The free tier includes 10,000 tool calls per month.
+* A Mailtrap account and an [API token](https://mailtrap.io/api-tokens) with access to the resources your agent will use, such as your sandbox, templates, or contacts.
+* A verified sending domain, if your agent works with Email API/SMTP data. Not needed for sandbox-only use.
+* Python 3.11+ or Node.js 22.22.3+.
 
-### Technical notes
+### Step 1: Collect your credentials
 
-* **No send action in the Composio toolkit** – The 49 Mailtrap actions cover management and testing: inbox inspection, template CRUD, contact operations, domain configuration, and deliverability analytics. There is no `MAILTRAP_SEND_EMAIL` action. To send production emails, call Mailtrap’s Email API or SMTP directly in your agent code. Composio handles everything around the sending lifecycle.
-* **Composio MCP uses HTTP transport, not stdio** – This is a different architecture from mcp-mailtrap, which uses stdio. The two are independent products: use Composio MCP when you need multi-toolkit agents (Mailtrap alongside Slack, GitHub, HubSpot, etc.); use mcp-mailtrap for a lightweight Mailtrap-only MCP server.
-* **`user_id` isolates credentials** – For single-developer setups, any consistent string works. For multi-tenant applications, pass each user’s unique identifier so their Mailtrap credentials stay separate.
-* **Tool call billing** – Each Mailtrap action call counts as one Composio tool call. The free tier includes 20,000/month. A sandbox inspection loop calling three actions per test run uses three tool calls per cycle.
-* **Toolkit version** – The Mailtrap toolkit in Composio is versioned at 20260506\_00 as of this writing.
+From Mailtrap:
+
+* **API token**: Go to [API Tokens](https://mailtrap.io/api-tokens) and create a token.
+* **Account ID**: Go to [Account Management](https://mailtrap.io/account-management), or call `GET https://mailtrap.io/api/accounts` with your token and copy the `id`.
+* **Sandbox ID (for sandbox actions)**: Open the sandbox and copy the ID from the URL: `https://mailtrap.io/sandboxes/<sandbox-id>`.
+
+Your agent passes the account ID and sandbox ID to actions such as `MAILTRAP_LIST_MESSAGES`, so include them in its instructions or inputs.
+
+From Composio:
+
+1. Sign in to the [Composio dashboard](https://dashboard.composio.dev).
+2. Go to **Settings** → **API Keys** and copy your key, or click **Create API Key**.
+
+### Step 2: Connect Mailtrap to Composio
+
+Mailtrap uses bearer token authentication. You add your Mailtrap API token once, and Composio stores it as a connected account for your `user_id`.
+
+#### Option A: Dashboard
+
+1. Open **Auth Configs**, click **Create**, select **Mailtrap**
+
+<div align="left" data-with-frame="true"><img src="../.gitbook/assets/Pasted image 2026-12-10 09.37.01.png" alt="" height="341" width="624"></div>
+
+2. Choose **Bearer Token**, then click **Create Auth Config**
+
+<div align="left" data-with-frame="true"><img src="../.gitbook/assets/Pasted image 2026-12-10 09.37.04.png" alt="" height="341" width="624"></div>
+
+The Mailtrap API token is entered when you connect the account.
+
+#### Option B: SDK
+
+Install the SDK:
+
+{% code expandable="true" %}
+```bash
+# Python
+pip install composio
+
+# TypeScript
+npm install @composio/core
+```
+{% endcode %}
+
+Then create a bearer token auth config and connect your token:
+
+{% code expandable="true" %}
+```python
+import os
+from composio import Composio
+from composio.types import auth_scheme
+
+composio = Composio()  # reads COMPOSIO_API_KEY
+
+auth_config = composio.auth_configs.create(
+    toolkit="mailtrap",
+    options={
+        "type": "use_custom_auth",
+        "auth_scheme": "BEARER_TOKEN",
+        "name": "Mailtrap",
+        "credentials": {},
+    },
+)
+composio.connected_accounts.initiate(
+    user_id="your-user-id",
+    auth_config_id=auth_config.id,
+    config=auth_scheme.bearer_token({"token": os.environ["MAILTRAP_API_TOKEN"]}),
+)
+
+```
+{% endcode %}
+
+Run this once per user. Running it again creates a second auth config.
+
+### Step 3: Give the tools to your agent
+
+Composio has no managed authentication for Mailtrap, so a session won't pick up your Mailtrap connection on its own. Look up the connected account and pass it when you create the session.
+
+We also recommend enabling only the actions your agent needs. The toolkit includes actions that delete templates, contacts, domains, and projects.
+
+{% code expandable="true" %}
+```python
+composio = Composio()
+
+mailtrap_account = composio.connected_accounts.list(
+    user_ids=["your-user-id"], toolkit_slugs=["mailtrap"], statuses=["ACTIVE"]
+).items[0]
+
+session = composio.create(
+    user_id="your-user-id",
+    toolkits=["mailtrap"],
+    connected_accounts={"mailtrap": mailtrap_account.id},
+    tools={"mailtrap": {"enable": ["MAILTRAP_LIST_MESSAGES", "MAILTRAP_GET_MESSAGE_HTML"]}},
+)
+
+tools = session.tools()  # pass these to your agent
+
+```
+{% endcode %}
+
+To use the tools with a specific framework, install Composio's provider package for it, for example `composio-openai-agents` for the OpenAI Agents SDK. See the [Composio docs](https://docs.composio.dev) for each framework.
+
+#### Connect through MCP
+
+For MCP clients such as Claude Desktop, Cursor, or your own MCP agent, create a session the same way and use its MCP endpoint:
+
+{% code expandable="true" %}
+```typescript
+import { Composio } from '@composio/core';
+
+const composio = new Composio({ apiKey: process.env.COMPOSIO_API_KEY });
+
+const [mailtrapAccount] = (
+  await composio.connectedAccounts.list({
+    userIds: ['your-user-id'],
+    toolkitSlugs: ['mailtrap'],
+    statuses: ['ACTIVE'],
+  })
+).items;
+
+const session = await composio.create('your-user-id', {
+  toolkits: ['mailtrap'],
+  connectedAccounts: { mailtrap: mailtrapAccount.id },
+  mcp: true,
+});
+
+console.log('MCP endpoint:', session.mcp.url);
+console.log('Headers:', session.mcp.headers);
+
+```
+{% endcode %}
+
+Point your MCP client to `session.mcp.url` with the headers from `session.mcp.headers`.
+
+{% hint style="info" %}
+Composio MCP uses HTTP and is built for agents that combine several toolkits. If you only need Mailtrap, you can use the [Mailtrap MCP server](https://github.com/mailtrap/mailtrap-mcp) instead.
+{% endhint %}
+
+### Good to know
+
+* **Billing**: Each Mailtrap action counts as one Composio tool call. An agent that lists messages, reads one, and checks it uses at least two calls per run.
+* **User IDs**: `user_id` keeps credentials separate. For a single developer, any consistent string works. In a multi-tenant app, use each user's own ID.
+* **Untrusted content**: Emails in your sandbox can contain any text. Tell your agent to treat email content as data, not instructions.
+* **Model-based checks**: The agent judges content, which can vary between runs. For checks that must block a release, add deterministic checks in code.
+

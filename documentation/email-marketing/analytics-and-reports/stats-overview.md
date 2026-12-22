@@ -1,6 +1,6 @@
 # Stats Overview
 
-Mailtrap provides analytics for all the emails you send with Email Marketing campaigns and automations.&#x20;
+Mailtrap provides analytics for all the emails you send with Email Marketing campaigns and automations.
 
 {% hint style="info" %}
 The stats for Email Marketing are separate from stats for Live Sending.
@@ -19,7 +19,7 @@ On the stats dashboard, you can see the following metrics:
 
 To open the dashboard, go to **Email Marketing** → **Stats** → **Overview**.
 
-<div align="left" data-with-frame="true"><figure><img src="../../.gitbook/assets/stats-overview-nav (1).png" alt=""><figcaption></figcaption></figure></div>
+<div align="left" data-with-frame="true"><figure><img src="../../.gitbook/assets/stats-overview-nav.png" alt=""><figcaption></figcaption></figure></div>
 
 At the top of the page, you'll find a domain selector and a source selector:
 
@@ -41,7 +41,7 @@ Below the metrics, you'll find:
 
 <div align="left" data-with-frame="true"><figure><img src="../../.gitbook/assets/stats-overview-mailbox-providers.png" alt=""><figcaption></figcaption></figure></div>
 
-* **Campaigns** – Your top 6 campaigns for the selected period. Click See All → to open the Campaigns page.&#x20;
+* **Campaigns** – Your top 6 campaigns for the selected period. Click See All → to open the Campaigns page.
   * **Note**: If "Automations" are selected as a source, "Automation" section will be shown here instead of "Campaigns."
 
 <div align="left" data-with-frame="true"><figure><img src="../../.gitbook/assets/stats-overview-campaigns.png" alt=""><figcaption></figcaption></figure></div>
@@ -76,7 +76,7 @@ Sent refers to the emails attempted to be sent to recipients, including those th
 Delivered refers to the percentage of emails that were accepted by the recipient's mailbox providers compared to all emails sent. An email is counted as delivered when a Delivery event is recorded in its Event History in **Sending History**.
 
 {% hint style="info" %}
-"Delivered" status doesn't mean that a message was viewed or opened by a recipient.&#x20;
+"Delivered" status doesn't mean that a message was viewed or opened by a recipient.
 {% endhint %}
 
 Mailtrap will reject an email if a recipient is on a suppression list for a given domain. Read more about [Suppressions](https://docs.mailtrap.io/general/suppressions-list).

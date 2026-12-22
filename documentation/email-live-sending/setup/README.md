@@ -52,6 +52,8 @@ Furthermore, if your emails mention, promote, or link to another domain that bel
 
 **Example:**
 
+{% tabs %}
+{% tab title="Global" %}
 ```bash
 curl -X POST "https://send.api.mailtrap.io/api/send" \
   -H "Authorization: Bearer YOUR_API_TOKEN" \
@@ -63,6 +65,26 @@ curl -X POST "https://send.api.mailtrap.io/api/send" \
     "text": "This is a test email"
   }'
 ```
+{% endtab %}
+
+{% tab title="EU" %}
+```bash
+curl -X POST "https://send.api.eu.mailtrap.io/api/send" \
+  -H "Authorization: Bearer YOUR_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "from": {"email": "hello@example.com"},
+    "to": [{"email": "user@example.com"}],
+    "subject": "Test Email",
+    "text": "This is a test email"
+  }'
+```
+{% endtab %}
+{% endtabs %}
+
+{% hint style="info" %}
+Mailtrap has two regions: Global and EU. If your account is in the EU, use the hosts listed in EU Data Residency.
+{% endhint %}
 
 #### When to use SMTP
 

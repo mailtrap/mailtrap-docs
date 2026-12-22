@@ -22,13 +22,17 @@ Get started with Email Sandbox quickly and easily. This section covers everythin
 
 #### 2. Get Your Credentials
 
-* SMTP Host: `sandbox.smtp.mailtrap.io`
-* SMTP Port: `2525` (or `25`, `465`, `587`)
-* Username: Your sandbox username
-* Password: Your sandbox password
+* **SMTP Host**:
+  * **Global**: `sandbox.smtp.mailtrap.io`
+  * **EU**: `sandbox.smtp.eu.mailtrap.io`
+* **SMTP Port**: `2525` (or `25`, `465`, `587`)
+* **Username**: Your sandbox username
+* **Password**: Your sandbox password
 
 #### 3. Configure Your Application
 
+{% tabs %}
+{% tab title="Global" %}
 ```javascript
 // Example Node.js configuration
 const nodemailer = require('nodemailer');
@@ -42,6 +46,24 @@ const transporter = nodemailer.createTransport({
   }
 });
 ```
+{% endtab %}
+
+{% tab title="EU" %}
+```javascript
+// Example Node.js configuration
+const nodemailer = require('nodemailer');
+
+const transporter = nodemailer.createTransport({
+  host: 'sandbox.smtp.eu.mailtrap.io',
+  port: 2525,
+  auth: {
+    user: 'your_username',
+    pass: 'your_password'
+  }
+});
+```
+{% endtab %}
+{% endtabs %}
 
 #### 4. Send Test Email
 

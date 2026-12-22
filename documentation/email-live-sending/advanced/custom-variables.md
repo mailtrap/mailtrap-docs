@@ -27,10 +27,12 @@ To set custom variables, you only need to set the unique argument in the followi
 
 Here’s a code snippet, to show you where to look for it, and how to set the variable. Note that this applies when you set Mailtrap as your SMTP server.
 
+{% tabs %}
+{% tab title="Global" %}
 {% code title="cURL Example with Custom Variables" %}
 ```bash
 curl --ssl-reqd \
-  --url 'smtp://send.smtp.mailtrap.io:587' \
+  --url 'smtp://live.smtp.mailtrap.io:587' \
   --user 'api:49ad7a716f18d9c64xxxxx' \
   --mail-from 'example@mailtrap.io' \
   --mail-rcpt 'email@exampledomain.com' \
@@ -50,6 +52,38 @@ You are awesome!
 EOF
 ```
 {% endcode %}
+{% endtab %}
+
+{% tab title="EU" %}
+{% code title="cURL Example with Custom Variables" %}
+```bash
+curl --ssl-reqd \
+  --url 'smtp://live.smtp.eu.mailtrap.io:587' \
+  --user 'api:49ad7a716f18d9c64xxxxx' \
+  --mail-from 'example@mailtrap.io' \
+  --mail-rcpt 'email@exampledomain.com' \
+  --upload-file - <<EOF
+From: Mailtrap Example <example@mailtrap.io>
+To: Mailtrap Sandbox
+Subject: custom header
+X-MT-Custom-Variables: {"variable name":"variable value"}
+Content-Type: multipart/alternative; boundary="boundary-string"
+
+--boundary-string
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+
+You are awesome!
+EOF
+```
+{% endcode %}
+{% endtab %}
+{% endtabs %}
+
+{% hint style="info" %}
+Mailtrap has two regions: Global and EU. If your account is in the EU, use the hosts listed in EU Data Residency.
+{% endhint %}
 
 As you can see, you only need to add the variable name and value in the given format. The exemplary mail has one variable; and you can add more, of course.
 

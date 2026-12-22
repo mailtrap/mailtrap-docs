@@ -7,9 +7,12 @@ description: Learn about Mailtrap's GDPR compliance measures and data storage lo
 
 ### Where does Mailtrap store data?
 
-Mailtrap data is hosted in the USA on AWS (us-east-1) and Google servers in the US.
+Mailtrap data is hosted on AWS, and depending on the data region you choose when you sign up, your data is stored in:
 
-We plan to offer EU-based data storage in 2026.
+* **Global**: United States (us-east-1)
+* **EU**: Frankfurt, Germany (eu-central-1)
+
+For more details, see our <a href="https://mailtrap.io/privacy/" target="_blank">Privacy Policy</a>.
 
 ### Is Mailtrap GDPR compliant?
 
