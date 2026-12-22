@@ -1,0 +1,19 @@
+documentation/email-live-sending/setup/sending-limits.md
+  s_e9f794d0d16cf9::t_2e482693654c5f 38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "847e6c298c6a4de84ea1199f3a613568d77136fd",
+  "prompts": {},
+  "sessions": {
+    "s_e9f794d0d16cf9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7c1ac896-626e-42b5-9782-c7c7bcc3336d",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Alex Shchyhol <oleksandr.shchyhol@railsware.com>"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+documentation/general/suppressions-list/subscription-topics-unsubscribe-groups.md
+  s_472f0bf1b4afe7::t_a0eba835e5e9b2 72,146
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c8b68b95402be1c83b0aba5a3c31c2a7240594cc",
+  "prompts": {},
+  "sessions": {
+    "s_472f0bf1b4afe7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a1483009-1c7e-4f8d-a2eb-d171dfdc2f96",
+        "model": "unknown"
+      },
+      "human_author": "IzikAJ <izikaj@gmail.com>"
+    }
+  }
+}

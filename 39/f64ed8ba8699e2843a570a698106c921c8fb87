@@ -1,0 +1,21 @@
+documentation/email-marketing/campaigns/attachments.md
+  s_50756548ffb30c::t_af81ca1b71489a 74,103,115
+documentation/email-marketing/automations.md
+  s_50756548ffb30c::t_af81ca1b71489a 238-239
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "39f64ed8ba8699e2843a570a698106c921c8fb87",
+  "prompts": {},
+  "sessions": {
+    "s_50756548ffb30c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "852de526-3756-42ef-ac6a-0e79207d3d2c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "IzikAJ <izikaj@gmail.com>"
+    }
+  }
+}
