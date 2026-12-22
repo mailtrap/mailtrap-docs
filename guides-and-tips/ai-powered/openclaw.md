@@ -1,5 +1,7 @@
 ---
-description: Email Sandbox Automation for OpenClaw
+description: >-
+  Install the Mailtrap plugin for OpenClaw from ClawHub and test your agent's
+  email safely in Email Sandbox.
 cover: ../.gitbook/assets/openclaw-cover.png
 coverY: 0
 ---
@@ -8,15 +10,15 @@ coverY: 0
 
 When talking about [OpenClaw](https://openclaw.ai/) and security, people often mention API access, file permissions, network restrictions, and similar. However, email seems to be often overlooked in this discussion.
 
-At first glance, emails are just another integration. But unlike internal actions, once a message leaves OpenClaw, sensitive information is already in the hands of the attacker
+At first glance, emails are just another integration. But unlike internal actions, once a message leaves OpenClaw, sensitive information is already in the hands of the attacker.
 
-This guide shows you how to integrate [Email Sandbox](https://mailtrap.io/email-sandbox/) with OpenClaw so your agent can **send emails safely to a sandbox** inbox instead of real recipients. This way, you will give your AI agents the capability to:
+This guide shows you how to install the Mailtrap plugin for OpenClaw and connect it to [Email Sandbox](https://mailtrap.io/email-sandbox/), so your agent can **send emails safely to a sandbox** inbox instead of real recipients. This way, you will give your AI agents the capability to:
 
-* **Route agent SMTP to Email Sandbox**: Change a few configuration settings, and all your agents' outgoing email goes to your Email Sandbox.
+* **Route agent email to Email Sandbox**: Install one plugin, add your credentials, and your agent's test emails go to your Email Sandbox.
 * **Inspect via UI or API**: Review emails in Mailtrap's web interface or fetch them programmatically before you move to production.
-* **Zero risk to real recipients**: No matter what the agent does, emails stay contained within the Sandbox.
+* **Keep real recipients safe**: With an API token limited to your Sandbox, the agent's emails stay contained within the Sandbox.
 
-**Note**: Mailtrap offers a free, 4000 email/month Live Sending plan.
+**Note**: Email Sandbox has its own plans, separate from sending. An agent fills a Sandbox fast, so for regular testing choose Basic (500 test emails a month), Team (5,000 a month, up to 5 Sandboxes) or Business (50,000 a month, up to 50 Sandboxes). The Free plan keeps only 10 emails in a single Sandbox. See [Pricing Plans](https://docs.mailtrap.io/account-and-organization/billing/plans).
 
 ### Why use Email Sandbox with OpenClaw?
 
@@ -44,15 +46,15 @@ Security researchers sent an email containing hidden instructions to an OpenClaw
 {% endtab %}
 {% endtabs %}
 
-**How Email Sandbox helps**: Your agent "sends" emails normally, but instead of reaching real recipients, every message lands in your Mailtrap inbox where you can inspect it safely.
+**How Email Sandbox helps**: With an API token limited to your Sandbox, your agent "sends" emails normally, but instead of reaching real recipients, they land in your Mailtrap Sandbox, where you can inspect them safely.
 
 ### How to connect Email Sandbox to OpenClaw
 
 Before we begin, make sure you have:
 
-* OpenClaw [installed and running](https://docs.openclaw.ai/)
-* A free [Mailtrap account](https://mailtrap.io/)
-* A [Mailtrap API token](https://docs.mailtrap.io/api-tokens) and Sandbox ID
+* OpenClaw 2026.11.1 or later, [installed and running](https://docs.openclaw.ai/)
+* A free [Mailtrap account](https://mailtrap.io/) in the Global region. The plugin doesn't work with [EU accounts](https://docs.mailtrap.io/general/eu-data-residency) (`eu.mailtrap.io`) yet.
+* A [Mailtrap API token](https://docs.mailtrap.io/general/api-tokens), your Mailtrap account ID and a Sandbox ID
 
 ### Getting your Mailtrap credentials
 
@@ -62,55 +64,112 @@ Log in to your Mailtrap account
 {% endstep %}
 
 {% step %}
-Go to **Settings** → **API Tokens**, and create a new key
+Go to **Settings** → **API Tokens**, and create a new key. To keep the agent in the Sandbox, give the token **Admin** access to your Sandbox only.
 
-<figure><img src="../.gitbook/assets/unnamed.png" alt=""><figcaption></figcaption></figure>
+\[screenshot]
 {% endstep %}
 
 {% step %}
 Navigate to **Sandboxes** and select your inbox (or create a new one)
 
-<figure><img src="../.gitbook/assets/unnamed (1).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/unnamed (1).png" alt="Selecting a Sandbox in Mailtrap"><figcaption></figcaption></figure>
 {% endstep %}
 
 {% step %}
 Note your **Sandbox ID** from the URL bar
 
-<figure><img src="../.gitbook/assets/unnamed (2).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/unnamed (2).png" alt="Sandbox ID in the browser URL bar"><figcaption></figcaption></figure>
+{% endstep %}
+
+{% step %}
+Go to **Settings** → **Account Settings** → **Account Details** and note your **Account ID**
 {% endstep %}
 {% endstepper %}
 
-### Step 1. Install the Mailtrap skill
+### Step 1. Install the Mailtrap plugin from ClawHub
 
-We have prepared an OpenClaw skill so that you can start sending to the Sandbox right away. Currently, it’s [available as a GitHub Gist](https://gist.github.com/leonid-shevtsov/2c41917c14e8e134e88284520122bd5d).
+The Mailtrap plugin for OpenClaw is published on [ClawHub](https://clawhub.ai/mailtrap/plugins/mailtrap). It adds Mailtrap's agent skills and the Mailtrap MCP server, so your agent can start sending to the Sandbox right away.
 
-To install it:
+To install it, simply run:
 
-1. Download the [skill file](https://gist.github.com/leonid-shevtsov/2c41917c14e8e134e88284520122bd5d#file-skill-md) (**SKILL.md**).
-2. Place it in your OpenClaw workspace's skills directory.
+```bash
+openclaw plugins install clawhub:@mailtrap/openclaw
+openclaw plugins enable mailtrap
+```
+
+**Note**: In scripts, Docker and CI, add `--accept-capabilities` to the install command.
 
 ### Step 2. Add the Mailtrap credentials
 
-* Set **skills.entries.email\_sandbox.env** in **\~/.openclaw/openclaw.json** to include `MAILTRAP_API_TOKEN` and `MAILTRAP_INBOX_ID`.
-* Replace `your-api-token-here` and `your-inbox-id-here` with your actual Mailtrap credentials.
+Next, add your credentials to `~/.openclaw/.env`:
+
+```bash
+MAILTRAP_API_TOKEN=your-api-token
+MAILTRAP_ACCOUNT_ID=your-account-id
+MAILTRAP_SANDBOX_ID=your-sandbox-id
+```
+
+`MAILTRAP_SANDBOX_ID` tells the agent which Sandbox to use by default. Then, restart the gateway:
+
+```bash
+openclaw gateway restart
+```
+
+{% hint style="info" %}
+The plugin reads only these three values from that file. If you run OpenClaw with a custom `OPENCLAW_STATE_DIR` or `OPENCLAW_HOME`, follow the `mcp.servers.mailtrap` setup in the [plugin README](https://github.com/mailtrap/mailtrap-openclaw#fallback-mcpserversmailtrap) instead.
+{% endhint %}
 
 ### Step 3. Verify the integration
 
-If you followed everything correctly so far, your OpenClaw agent should be able to send emails using the `email_sandbox` skill. To verify the integration, try sending a test email.
+First, check that the plugin and its skills are loaded:
 
-For example, here’s an email AI tried to send for us in our Sandbox:
+```bash
+openclaw plugins inspect mailtrap --runtime
+openclaw skills list
+```
 
-<figure><img src="../.gitbook/assets/Screenshot 2026-02-17 at 17.28.08.png" alt=""><figcaption></figcaption></figure>
+The first command should show the plugin as `loaded` and list the `mailtrap` MCP server. On newer OpenClaw versions, you'll see `CLI status: loaded` and `Gateway status: active` instead of `Status: loaded`. The second command should show the Mailtrap skills as `ready`.
+
+Then, ask your agent to send a test email to your Sandbox with a prompt like this one:
+
+```bash
+Send a test email to my Mailtrap Sandbox and show me the newest message there.
+```
+
+For example, here's an email AI tried to send for us in our Sandbox:
+
+\[screenshot]
 
 The email never left Sandbox and no real recipient received it.
 
-### What else can the Email Sandbox skill do?
+#### More prompt examples
 
-The `email_sandbox` skill supports the following request parameters:
+Inspect Sandbox messages:
 
-<table><thead><tr><th>Parameter</th><th>Type</th><th width="187">Required</th><th>Description</th></tr></thead><tbody><tr><td><code>from</code></td><td>object</td><td>Yes ✅</td><td><p>Sender info: <code>{"email": "...",</code><br><code>"name": "..."}</code></p><p>(name is optional)</p></td></tr><tr><td><code>to</code></td><td>string</td><td>Yes ✅</td><td>Recipients: <code>[{"email": "..."}]</code></td></tr><tr><td><code>subject</code></td><td>string</td><td>Yes ✅</td><td>Email subject line</td></tr><tr><td><code>text</code></td><td>string</td><td>Yes ✅</td><td>Plain text body</td></tr><tr><td><code>html</code></td><td>string</td><td>No ☑️</td><td>HTML body (alternative to plain text)</td></tr><tr><td><code>category</code></td><td>string</td><td>No ☑️</td><td>Category for organizing emails in Mailtrap</td></tr></tbody></table>
+```bash
+Show me the last 5 emails in my Mailtrap Sandbox.
+```
 
-For the complete API specification, see the[ Mailtrap API documentation](https://api-docs.mailtrap.io/docs/mailtrap-api-docs/bcf61cdc1547e-send-email-including-templates).
+Check your Sandboxes:
+
+```bash
+List my Mailtrap Sandboxes and show how many messages each one has.
+```
+
+\[screenshot]
+
+### What else can the Mailtrap plugin do?
+
+Besides the Sandbox, the plugin gives your agent the rest of Mailtrap through the [Mailtrap MCP server](https://www.npmjs.com/package/mcp-mailtrap) and [Mailtrap's agent skills](https://github.com/mailtrap/mailtrap-skills):
+
+* **Sending**: live email through the Email API, including templates, plus email logs.
+* **Templates**: create, update and delete email templates.
+* **Contacts**: manage contacts, contact lists and fields.
+* **Inbound email**: create Inbound inboxes, read their messages, and reply to or forward them.
+* **Account setup**: sending domains, suppressions and webhooks.
+* **Campaigns and account access**: email campaigns, statistics, API tokens and permissions.
+
+The agent can do anything its API token allows, including sending to real recipients. Limit the token to what the agent needs, and keep testing in the Sandbox until you trust its behavior.
 
 ### Troubleshooting
 
@@ -119,25 +178,24 @@ For the complete API specification, see the[ Mailtrap API documentation](https:/
 If no emails are landing in your Sandbox:
 
 1. Verify your `MAILTRAP_API_TOKEN` is correct.
-2. Check that `MAILTRAP_INBOX_ID` matches your inbox.
-3. Ensure the skill environment variables are properly configured in **openclaw.json**.
-4. Check the OpenClaw logs for any error messages from the curl command.
+2. Check that `MAILTRAP_SANDBOX_ID` matches your Sandbox.
+3. Ensure the variables are in `~/.openclaw/.env`, then restart the gateway with `openclaw gateway restart`.
+4. Run `openclaw logs` and look for errors from the `mailtrap` MCP server.
 {% endtab %}
 
 {% tab title="Authentication errors" %}
 If you see a 401 or 403 error:
 
 1. Regenerate your API token in Mailtrap.
-2. Update the token in your OpenClaw configuration.
-3. Restart OpenClaw to pick up the new configuration.
+2. Update `MAILTRAP_API_TOKEN` in `~/.openclaw/.env`.
+3. Restart the gateway with `openclaw gateway restart`.
 {% endtab %}
 
-{% tab title="Invalid JSON errors" %}
-If the API returns a JSON parsing error:
+{% tab title="Plugin not loaded" %}
+If `openclaw plugins inspect mailtrap --runtime` doesn't show the plugin as `loaded`, or shows a `Gateway status` other than `active`:
 
-1. Check for unescaped special characters in the email content.
-2. Use the `jq` approach shown above for complex content.
-3. Ensure all required fields (`from`, `to`, `subject`, `text`) are present.
+1. Check that you run OpenClaw 2026.11.1 or later.
+2. Run `openclaw plugins enable mailtrap`, then `openclaw gateway restart`.
 {% endtab %}
 {% endtabs %}
 
@@ -145,7 +203,8 @@ For more information and details on Email Sandbox and OpenClaw, feel free to con
 
 * [OpenClaw Documentation](https://docs.openclaw.ai/)
 * [OpenClaw GitHub Repository](https://github.com/openclaw/openclaw)
-* [Mailtrap OpenClaw Skill (GitHub Gist)](https://gist.github.com/leonid-shevtsov/2c41917c14e8e134e88284520122bd5d)
+* [Mailtrap plugin for OpenClaw on ClawHub](https://clawhub.ai/mailtrap/plugins/mailtrap)
+* [Mailtrap plugin for OpenClaw source code (GitHub)](https://github.com/mailtrap/mailtrap-openclaw)
 * [Mailtrap API Documentation](https://api-docs.mailtrap.io/)
 * [Mailtrap Sandbox API - Send Email](https://api-docs.mailtrap.io/docs/mailtrap-api-docs/bcf61cdc1547e-send-email-including-templates)
 
@@ -153,6 +212,6 @@ For more information and details on Email Sandbox and OpenClaw, feel free to con
 
 Once you've verified the integration works, you can:
 
-* **Iterate on your workflows**: Build automations that involve email, confident that nothing goes out accidentally.
+* **Iterate on your workflows**: Build automations that involve email, and test them with an API token limited to your Sandbox, so that nothing goes out accidentally.
 * **Review agent behavior**: Check what emails your agent attempts to send before trusting it with real email.
-* **Move on to production**: When you're confident in your agent's email behavior, you can switch from the Sandbox API to Mailtrap's Email API for real delivery.
+* **Move on to production**: When you're confident in your agent's email behavior, give its API token access to your sending domain so it can send real email through Mailtrap's Email API.
