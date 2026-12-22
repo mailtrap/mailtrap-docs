@@ -90,7 +90,7 @@ import { generateText, isStepCount } from "ai";
 import { mailtrapTools } from "mailtrap-ai-sdk";
 
 const { text } = await generateText({
-  model: "openai/gpt-5-mini",
+  model: "openai/gpt-6-luna",
   tools: mailtrapTools(),
   stopWhen: isStepCount(5),
   prompt: "Send a welcome email to jane@example.com and tell her about our free trial.",
@@ -120,7 +120,7 @@ import { generateText, isStepCount } from "ai";
 import { mailtrapInboundTools } from "mailtrap-ai-sdk";
 
 const { text } = await generateText({
-  model: "openai/gpt-5-mini",
+  model: "openai/gpt-6-luna",
   tools: mailtrapInboundTools({ inboxId: 42 }),
   toolApproval: { replyToInboundMessage: "user-approval" },
   stopWhen: isStepCount(5),
