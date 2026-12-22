@@ -1,0 +1,23 @@
+documentation/SUMMARY.md
+  s_03316471f1fb05::t_378e2fd22e403c 118
+documentation/email-marketing/campaigns/README.md
+  s_03316471f1fb05::t_b0ee15a53ae430 11
+documentation/email-marketing/campaigns/attachments.md
+  s_03316471f1fb05::t_1e82545f0c62ff 8,17-18,28-29,44,59,66
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ce904bde615472f5ceb63c4ed15f046438b971f5",
+  "prompts": {},
+  "sessions": {
+    "s_03316471f1fb05": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "abbac77f-71ac-436c-b525-a2fa26d7a62b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "IzikAJ <izikaj@gmail.com>"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+api-docs/README.md
+  s_10283f368a61f9::t_807ed4824cdca0 11,17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2fb38b97dd837cee9cddab430d42954f28cf9fb8",
+  "prompts": {},
+  "sessions": {
+    "s_10283f368a61f9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "66a836e2-1b6f-427b-bf8e-0b5c799e8e6b",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Volodymyr Pihol <volodymyr.pihol@railsware.com>"
+    }
+  }
+}

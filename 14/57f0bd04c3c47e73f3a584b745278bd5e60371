@@ -1,0 +1,14 @@
+api-docs/SUMMARY.md
+  h_68cfe63f45e040 20,32,44,59,71,86,98,113,128,143
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1457f0bd04c3c47e73f3a584b745278bd5e60371",
+  "prompts": {},
+  "humans": {
+    "h_68cfe63f45e040": {
+      "author": "Volodymyr Pihol <volodymyr.pihol@railsware.com>"
+    }
+  }
+}

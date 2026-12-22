@@ -1,0 +1,37 @@
+.github/workflows/build-eu-api-docs.yml
+  s_10283f368a61f9::t_aeb8cc91fb300e 1-32
+README.md
+  s_10283f368a61f9::t_0e33bff5e551e3 52-61
+api-docs-eu/README.md
+  s_10283f368a61f9::t_bf2c2542a964db 1-182
+api-docs-eu/SUMMARY.md
+  s_10283f368a61f9::t_9002caafe86038 1-144
+api-docs-eu/authentication.md
+  s_10283f368a61f9::t_3899d8d6bdaec5 1-43
+api-docs-eu/openapi-specs.md
+  s_10283f368a61f9::t_e399783a8c724b 1-14
+api-docs-eu/rate-limits.md
+  s_10283f368a61f9::t_d49fae62e45200 1-36
+api-docs-eu/templates/overview.md
+  s_10283f368a61f9::t_82530b374cfd6a 1-238
+api-docs/README.md
+  s_10283f368a61f9::t_29d1005afeae82 169-182,445-458
+scripts/build-eu-api-docs.mjs
+  s_10283f368a61f9::t_5d412e3999fcc3 1-55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "952d90a80c34f09bf81261031cb3e5c3f8622e8e",
+  "prompts": {},
+  "sessions": {
+    "s_10283f368a61f9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "66a836e2-1b6f-427b-bf8e-0b5c799e8e6b",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Volodymyr Pihol <volodymyr.pihol@railsware.com>"
+    }
+  }
+}
