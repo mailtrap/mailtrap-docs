@@ -1,15 +1,14 @@
 ---
 description: >-
-  Send the Managed Better Auth emails of Neon preview branches to Mailtrap
-  Email Sandbox, and read sign-in codes from the Sandbox API in end-to-end
-  tests.
+  Send the Managed Better Auth emails of Neon preview branches to Mailtrap Email
+  Sandbox, and read sign-in codes from the Sandbox API in end-to-end tests.
 ---
 
 # Test Managed Better Auth emails on Neon branches with Email Sandbox
 
 Every [Neon branch](https://neon.com/docs/introduction/branching) has its own copy of your database and its own [Managed Better Auth settings](https://neon.com/docs/auth/branching-authentication), including the email provider. This guide keeps your production branch on Email Live Sending and points each preview branch at [Email Sandbox](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/getting-started/email-sandbox), so the sign-up and sign-in emails your preview environments and tests send are caught in a sandbox instead of reaching real inboxes.
 
-It also shows an end-to-end test that signs in on a preview branch with an email code it reads from the [Sandbox API](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/email-sandbox/sandbox-api-integration).
+It also shows an end-to-end test that signs in on a preview branch with an email code it reads from the [Sandbox API](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/email-sandbox/setup/sandbox-api-integration).
 
 {% hint style="danger" %}
 A new branch starts with its parent's Managed Better Auth settings, including the email provider and the webhooks. A preview branch created from production sends real emails, through Email Live Sending or through your production webhook handler, until you switch it to Email Sandbox.
@@ -32,12 +31,12 @@ Before we start, you'll need:
 
 Go to **Sandboxes**, open your sandbox, and under the **Integration** tab, select **SMTP**. See [Sandbox SMTP integration](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/email-sandbox/setup/sandbox-smtp-integration) for details.
 
-| Field    | Value                                                                    |
-| -------- | ------------------------------------------------------------------------ |
+| Field    | Value                                                                          |
+| -------- | ------------------------------------------------------------------------------ |
 | Host     | `sandbox.smtp.mailtrap.io`, or `sandbox.smtp.eu.mailtrap.io` for an EU account |
-| Port     | `587`                                                                    |
-| Username | The sandbox's username                                                   |
-| Password | The sandbox's password                                                   |
+| Port     | `587`                                                                          |
+| Username | The sandbox's username                                                         |
+| Password | The sandbox's password                                                         |
 
 You also need the sandbox ID for the test. List your sandboxes with their IDs:
 
@@ -225,12 +224,12 @@ node sign-in-e2e.mjs
 
 The test prints `Signed in as test+pr-123-4567890123-1@yourdomain.com`. The code email appears in your sandbox, and nothing appears in Email Logs under **Live Sending**.
 
-| Variable             | Value                                                                  |
-| -------------------- | ---------------------------------------------------------------------- |
-| `NEON_AUTH_BASE_URL` | The Managed Better Auth URL of the preview branch                      |
-| `APP_ORIGIN`         | A trusted domain of the branch, such as your production URL            |
+| Variable             | Value                                                                                                                               |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `NEON_AUTH_BASE_URL` | The Managed Better Auth URL of the preview branch                                                                                   |
+| `APP_ORIGIN`         | A trusted domain of the branch, such as your production URL                                                                         |
 | `TEST_EMAIL`         | An address that only this test run uses, from the pull request number and the run's ID and attempt. The email stays in the sandbox. |
-| `MAILTRAP_API_URL`   | Optional. `https://eu.mailtrap.io` for an account in the EU region     |
+| `MAILTRAP_API_URL`   | Optional. `https://eu.mailtrap.io` for an account in the EU region                                                                  |
 
 Managed Better Auth rejects requests from origins that aren't [trusted domains](https://neon.com/docs/auth/guides/configure-domains) of the branch. A new branch copies the trusted domains of its parent, so your production URL works. To use the URL of your app's preview instead, add it to the branch first:
 
@@ -247,4 +246,4 @@ The sandbox rejects emails over your plan's [limit per 10 seconds](https://app.g
 
 ### Learn more
 
-For an overview of the ways to use Mailtrap with Neon, see [Neon](README.md). For more about the settings a new branch copies, see [Branching authentication](https://neon.com/docs/auth/branching-authentication) in the Neon docs. For more ways to test with the Sandbox API, see [Sandbox API integration](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/email-sandbox/sandbox-api-integration).
+For an overview of the ways to use Mailtrap with Neon, see [Neon](./). For more about the settings a new branch copies, see [Branching authentication](https://neon.com/docs/auth/branching-authentication) in the Neon docs. For more ways to test with the Sandbox API, see [Sandbox API integration](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/email-sandbox/setup/sandbox-api-integration).

@@ -66,23 +66,25 @@ Log in to your Mailtrap account
 {% step %}
 Go to **Settings** → **API Tokens**, and create a new key. To keep the agent in the Sandbox, give the token **Admin** access to your Sandbox only.
 
-\[screenshot]
+<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/G4-credentials-sandbox-only-token.png" alt="" width="375"><figcaption></figcaption></figure></div>
 {% endstep %}
 
 {% step %}
 Navigate to **Sandboxes** and select your inbox (or create a new one)
 
-<figure><img src="../.gitbook/assets/unnamed (1).png" alt="Selecting a Sandbox in Mailtrap"><figcaption></figcaption></figure>
+<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-22 at 19.45.26 (1).png" alt=""><figcaption></figcaption></figure></div>
 {% endstep %}
 
 {% step %}
 Note your **Sandbox ID** from the URL bar
 
-<figure><img src="../.gitbook/assets/unnamed (2).png" alt="Sandbox ID in the browser URL bar"><figcaption></figcaption></figure>
+<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-22 at 19.49.28.png" alt=""><figcaption></figcaption></figure></div>
 {% endstep %}
 
 {% step %}
 Go to **Settings** → **Account Settings** → **Account Details** and note your **Account ID**
+
+<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-22 at 19.46.42.png" alt=""><figcaption></figcaption></figure></div>
 {% endstep %}
 {% endstepper %}
 
@@ -97,7 +99,9 @@ openclaw plugins install clawhub:@mailtrap/openclaw
 openclaw plugins enable mailtrap
 ```
 
-**Note**: In scripts, Docker and CI, add `--accept-capabilities` to the install command.
+{% hint style="info" %}
+In scripts, Docker and CI, add `--accept-capabilities` to the install command.
+{% endhint %}
 
 ### Step 2. Add the Mailtrap credentials
 
@@ -138,7 +142,7 @@ Send a test email to my Mailtrap Sandbox and show me the newest message there.
 
 For example, here's an email AI tried to send for us in our Sandbox:
 
-\[screenshot]
+<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/G1-step3-sandbox-email.png" alt=""><figcaption></figcaption></figure></div>
 
 The email never left Sandbox and no real recipient received it.
 
@@ -156,7 +160,7 @@ Check your Sandboxes:
 List my Mailtrap Sandboxes and show how many messages each one has.
 ```
 
-\[screenshot]
+<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/G3-step3-list-sandboxes.png" alt=""><figcaption></figcaption></figure></div>
 
 ### What else can the Mailtrap plugin do?
 
