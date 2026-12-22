@@ -69,7 +69,7 @@ Each step containing an email must have a non-deleted topic available for its se
 <div align="left" data-with-frame="true"><img src="../../.gitbook/assets/Pasted image 2026-11-17 13.42.09.png" alt="" height="331" width="478"></div>
 
 {% hint style="info" %}
-An active or paused automation is read-only. To change a topic, click **Edit** in the banner to move the automation back to draft first. The automation stops sending until you activate it again.
+An active or paused automation is read-only. To change a topic, click **Disable & Edit** in the banner to move the automation back to draft first. The automation stops sending until you activate it again.
 {% endhint %}
 
 When an automation is disabled, a topic that still matches the step’s domain remains locked. You can replace it if it is missing, deleted, or unavailable for that domain, so the automation can be turned on again.
