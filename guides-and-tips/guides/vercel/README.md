@@ -8,16 +8,17 @@ coverY: 0
 
 # Vercel
 
-You can integrate Mailtrap with Vercel in two ways, through:
+You can integrate Mailtrap with Vercel in three ways, through:
 
 * Environment variables added to your project
 * Vercel Connect, which supplies Mailtrap credentials at runtime
+* Vercel AI SDK tools, which let your AI agents send, read, and reply to email
 
-Both let your Vercel apps send emails through Mailtrap, test them in Email Sandbox, receive inbound email, and use the Mailtrap API.
+With these options, your Vercel apps can send emails through Mailtrap, test them in Email Sandbox, receive inbound email, and use the Mailtrap API.
 
 ### Integration options
 
-Mailtrap offers two main integration approaches with Vercel:
+Mailtrap offers three main integration approaches with Vercel:
 
 #### **Native Vercel integration (environment variables)**
 
@@ -53,6 +54,29 @@ See the Vercel Connect guide for detailed setup instructions.
 [connect.md](connect.md)
 {% endcontent-ref %}
 
+#### **Vercel AI SDK (tools for AI agents)**
+
+Install the `mailtrap-ai-sdk` package and add its ready-made tools to your AI SDK agent, so it can send emails and handle incoming ones without you writing the tools yourself. This approach is ideal for agents built with the AI SDK that need to work with email.
+
+**Key features**:
+
+* Tools for sending emails and templates, testing in Email Sandbox, and reading and replying to inbound email
+* Works with any model the AI SDK supports, in any Node.js app
+* Lets you give the agent all the tools or only the ones it needs, and limit it to one inbox
+* Supports the AI SDK’s tool approval, so a person can approve emails before they’re sent
+
+The tools need a Mailtrap API token. Set it as the `MAILTRAP_API_TOKEN` environment variable, or pass it in code with the `token` option, for example when you get it from Vercel Connect.
+
+{% hint style="info" %}
+The native Vercel integration saves the token as `MAILTRAP_API_KEY`. To send emails with it, pass it in code: `mailtrapSendingTools({ token: process.env.MAILTRAP_API_KEY })`. This token is generated for your sending domain, so for the inbound tools, use a token with access to your inboxes.
+{% endhint %}
+
+See the Vercel AI SDK guide for detailed setup instructions.
+
+{% content-ref url="ai-sdk.md" %}
+[ai-sdk.md](ai-sdk.md)
+{% endcontent-ref %}
+
 #### Which integration should you choose?
 
 **Choose the native integration if you**:
@@ -66,10 +90,18 @@ See the Vercel Connect guide for detailed setup instructions.
 
 * Don’t want the API key stored in environment variables
 * Are building an AI agent that sends or reads emails without the model seeing the API key
-* Built your app with v0 or the AI SDK
+* Built your app with v0
 * Need the Inbound Email API, for example to give an agent its own email address
 * Want to rotate the API key in one place without redeploying
 
+**Choose the Vercel AI SDK tools if you**:
+
+* Are building an agent with the AI SDK and want it to send, read, or reply to emails
+* Want ready-made email tools instead of writing your own on top of the Mailtrap API
+* Want a person to approve emails before the agent sends them
+
+You can combine the AI SDK tools with either of the other two options, which supply the API token the tools use.
+
 #### Getting started
 
-Both integration guides above contain step-by-step instructions, screenshots, and code examples. Choose the option that best fits your use case and follow the corresponding guide.
+The integration guides above contain step-by-step instructions and code examples. Choose the option that best fits your use case and follow the corresponding guide.
