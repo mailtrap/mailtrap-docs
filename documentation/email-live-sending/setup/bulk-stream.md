@@ -55,14 +55,14 @@ The main difference from a user perspective is the endpoint/host you use:[https:
 {% tab title="Global" %}
 | Stream        | SMTP Host               | API Base URL                       |
 | ------------- | ----------------------- | ---------------------------------- |
-| Transactional | `live.smtp.mailtrap.io` | `https://bulk.api.mailtrap.io/api` |
-| Bulk          | `bulk.smtp.mailtrap.io` | `https://bulk.api.eu.mailtrap.io`  |
+| Transactional | `live.smtp.mailtrap.io` | `https://send.api.mailtrap.io/api` |
+| Bulk          | `bulk.smtp.mailtrap.io` | `https://bulk.api.mailtrap.io/api` |
 {% endtab %}
 
 {% tab title="EU" %}
 | Stream        | SMTP Host                  | API Base URL                          |
 | ------------- | -------------------------- | ------------------------------------- |
-| Transactional | `live.smtp.mailtrap.io`    | `https://send.api.eu.mailtrap.io/api` |
+| Transactional | `live.smtp.eu.mailtrap.io` | `https://send.api.eu.mailtrap.io/api` |
 | Bulk          | `bulk.smtp.eu.mailtrap.io` | `https://bulk.api.eu.mailtrap.io/api` |
 {% endtab %}
 {% endtabs %}
@@ -119,7 +119,7 @@ To send emails via Bulk Stream SMTP, use the bulk-specific credentials:
 
 * **Host**:&#x20;
   * **Global**: `bulk.smtp.mailtrap.io`
-  * **EU**: `bulk.api.eu.mailtrap.io`
+  * **EU**: `bulk.smtp.eu.mailtrap.io`
 * **Port**: 587 (or 25, 2525, 465 with SSL)
 * **Authentication**: Your stream-specific username and password
 
