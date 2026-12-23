@@ -27,7 +27,7 @@ The tools work with any model the AI SDK supports, and in any Node.js app (Next.
 | `getInboundMessage`     | Reads one received email                                                    |
 | `replyToInboundMessage` | Replies to a received email in its thread                                   |
 
-## Set up
+## How to set up Vercel AI SDK
 
 {% stepper %}
 {% step %}
@@ -67,7 +67,9 @@ bun add mailtrap-ai-sdk ai zod
 {% endtab %}
 {% endtabs %}
 
+{% hint style="info" %}
 It needs Node.js 22 or later and AI SDK 6 or 7. The examples on this page use AI SDK 7; on AI SDK 6, write `stopWhen: stepCountIs(5)`.
+{% endhint %}
 {% endstep %}
 
 {% step %}
@@ -157,19 +159,13 @@ The call then returns the approval requests instead of sending; see [Tool approv
 
 Pass options to `mailtrapTools()`, `mailtrapSendingTools()`, `mailtrapInboundTools()` or to a single tool:
 
-| Option            | Environment variable  | Description                                                                                                           |
-| ----------------- | --------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `token`           | `MAILTRAP_API_TOKEN`  | API token                                                                                                             |
+| Option            | Environment variable  | Description                                                                                                                                    |
+| ----------------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `token`           | `MAILTRAP_API_TOKEN`  | API token                                                                                                                                      |
 | `from`            | `DEFAULT_FROM_EMAIL`  | Sender for the send tools, as an address or `{ email, name }`. When set, the model can't choose another; when not set, the model must pass one |
-| `sandboxId`       | `MAILTRAP_SANDBOX_ID` | Sandbox for `sendSandboxEmail`                                                                                        |
-| `inboxId`         |                       | Limits the inbound tools to one inbox and leaves out `listInboundInboxes`                                             |
-| `maxBodyLength`   |                       | Longest email body returned to the model (default 20 000 characters)                                                  |
-| `maxThreadLength` |                       | Most body text returned for a whole thread (default 40 000 characters)                                                |
+| `sandboxId`       | `MAILTRAP_SANDBOX_ID` | Sandbox for `sendSandboxEmail`                                                                                                                 |
+| `inboxId`         |                       | Limits the inbound tools to one inbox and leaves out `listInboundInboxes`                                                                      |
+| `maxBodyLength`   |                       | Longest email body returned to the model (default 20 000 characters)                                                                           |
+| `maxThreadLength` |                       | Most body text returned for a whole thread (default 40 000 characters)                                                                         |
 
 For the full reference, see the [package README](https://github.com/mailtrap/mailtrap-ai-sdk#readme).
-
-## Related
-
-* [MCP Server](https://app.gitbook.com/s/S3xyr7ba7aGO19rc8dSK/for-ai-agents/tools/mcp-server): Mailtrap tools for MCP clients such as Claude, Cursor and VS Code
-* [Node.js SDK](../../sdk/nodejs-integration.md): send email from your own code, without an agent
-* [Vercel Connect](connect.md): supply the Mailtrap API token to your Vercel app at runtime
