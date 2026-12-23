@@ -99,11 +99,11 @@ If Google Postmaster is integrated, this section provides Gmail-specific deliver
 
 * Domain reputation status (for example, High)
 * Spam reported rate
-* Deliverability error trends over time
+* Delivery error trends over time
 
 These insights help diagnose issues affecting Gmail inbox placement.
 
-<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/reputation monitoring 4.png" alt="" width="563"><figcaption></figcaption></figure></div>
+<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-23 at 17.06.30.png" alt=""><figcaption></figcaption></figure></div>
 
 #### 4. Domain Setup Status
 
@@ -237,9 +237,8 @@ If your subscription includes more than 50 domains:
 
 * You can choose which domains receive full monitoring.
 * Domains outside the selected 50 receive limited monitoring (sending statistics only).
-* Additional fully monitored domains can be added through a paid add-on.
 
-When upgrading to Enterprise, the system automatically selects the 50 highest-volume sending domains for full monitoring. You can change this selection at any time.
+When your plan changes, Mailtrap automatically selects your highest-volume sending domains for full monitoring, up to your plan's limit. You can change this selection at any time.
 
 #### Other plans
 
