@@ -344,8 +344,10 @@ You have two options:
 
 ### Troubleshooting
 
-{% tabs %}
-{% tab title="The agent didn't reply" %}
+<details>
+
+<summary><strong>The agent didn't reply</strong></summary>
+
 Run `openclaw logs` and look for lines that contain `mailtrap:`. Add `--limit 1000` to see older lines.
 
 **`mailtrap: message dropped`** means the message was ignored on purpose. The line includes a reason:
@@ -377,9 +379,13 @@ Dropped messages aren't processed again, so send a new email after you fix the c
 * The email came from the inbox's own address or from the channel's `from` address. These are ignored, even if they match `allowFrom`.
 * The agent finished without an answer.
 * The channel isn't running, or `inboxId` isn't the inbox you wrote to. Check with `openclaw channels status --probe`, and check that the plugin is loaded with `openclaw plugins inspect mailtrap --runtime`.
-{% endtab %}
 
-{% tab title="The channel doesn't start" %}
+</details>
+
+<details>
+
+<summary><strong>The channel doesn't start</strong></summary>
+
 If `openclaw channels status --probe` shows the account as `stopped`, and the line also says `not configured`, then `apiToken` or `inboxId` is missing. Set both values for the account. The log doesn't mention this.
 
 If the line doesn't say `not configured`, run `openclaw logs` and look for a line with `channel exited:`, which gives the reason:
@@ -390,38 +396,66 @@ If the line doesn't say `not configured`, run `openclaw logs` and look for a lin
 * **Any other error from Mailtrap**: check that `apiToken` is correct and not expired, and that the account isn't an EU account.
 
 The gateway tries to start the channel again up to 10 times. If it's still stopped after you fix the cause, run `openclaw gateway restart`.
-{% endtab %}
 
-{% tab title="Install fails" %}
+</details>
+
+<details>
+
+<summary><strong>Install fails</strong></summary>
+
 If the install fails with "requires capability consent", it ran without a terminal to answer the prompt. Add `--accept-capabilities` to `openclaw plugins install`.
-{% endtab %}
 
-{% tab title="Provenance warning" %}
+</details>
+
+<details>
+
+<summary><strong>Provenance</strong> <strong>warning</strong></summary>
+
 ClawHub currently shows a "provenance-invalid" trust warning for the plugin. The plugin still loads and works.
-{% endtab %}
 
-{% tab title="A command was blocked" %}
+</details>
+
+<details>
+
+<summary><strong>A command was blocked</strong></summary>
+
 If the agent tried to run a command and said it was blocked, that's expected: only the tools on the allow list work on email turns (see [Security](email-channel.md#security)). If the agent can't use any tool at all, see [Code Mode](email-channel.md#code-mode).
-{% endtab %}
-{% endtabs %}
+
+</details>
 
 ### FAQ
 
-#### Can the agent email people who didn't write to it?
+<details>
+
+<summary><strong>Can the agent email people who didn't write to it?</strong></summary>
 
 Not while it's answering email: the only email that goes out is the reply to the sender. In other channels, the agent can send email with the Mailtrap MCP tools if you gave them a token that can send.
 
-#### Does the email channel replace the Mailtrap MCP tools?
+</details>
+
+<details>
+
+<summary><strong>Does the email channel replace the Mailtrap MCP tools?</strong></summary>
 
 No, the plugin includes both. The MCP tools let the agent send email and manage Mailtrap when you ask it in another channel. The email channel lets people reach the agent by email.
 
-#### Polling or webhook: which should I use?
+</details>
+
+<details>
+
+<summary><strong>Polling or webhook: which should I use?</strong></summary>
 
 Polling needs no public URL, and the agent starts on a new email within about 30 seconds. Use a webhook when the gateway has a public HTTPS address and you want replies to start right away.
 
-#### Can I connect more than one inbox?
+</details>
+
+<details>
+
+<summary><strong>Can I connect more than one inbox?</strong></summary>
 
 Yes. Add one entry per inbox under `channels.mailtrap.accounts`, each with its own token, inbox ID and allowlist.
+
+</details>
 
 ### What's next
 

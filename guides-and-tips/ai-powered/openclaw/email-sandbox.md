@@ -78,7 +78,7 @@ Before we begin, make sure you have:
 
 {% stepper %}
 {% step %}
-Log in to your Mailtrap account
+Log in to your Mailtrap account.
 {% endstep %}
 
 {% step %}
@@ -88,19 +88,19 @@ Go to **Settings** → **API Tokens**, and create a new key. To keep the agent i
 {% endstep %}
 
 {% step %}
-Navigate to **Sandboxes** and select your inbox (or create a new one)
+Navigate to **Sandboxes** and select your inbox (or create a new one).
 
 <div align="left" data-with-frame="true"><figure><img src="../../.gitbook/assets/Screenshot 2026-12-22 at 19.45.26 (1).png" alt=""><figcaption></figcaption></figure></div>
 {% endstep %}
 
 {% step %}
-Note your **Sandbox ID** from the URL bar
+Note your **Sandbox ID** from the URL bar.
 
 <div align="left" data-with-frame="true"><figure><img src="../../.gitbook/assets/Screenshot 2026-12-22 at 19.49.28.png" alt=""><figcaption></figcaption></figure></div>
 {% endstep %}
 
 {% step %}
-Go to **Settings** → **Account Settings** → **Account Details** and note your **Account ID**
+Go to **Settings** → **Account Settings** → **Account Details** and note your **Account ID.**
 
 <div align="left" data-with-frame="true"><figure><img src="../../.gitbook/assets/Screenshot 2026-12-22 at 19.46.42.png" alt=""><figcaption></figcaption></figure></div>
 {% endstep %}

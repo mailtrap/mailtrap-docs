@@ -2,7 +2,7 @@
 description: >-
   Connect OpenClaw to Mailtrap to test your agent's emails in Email Sandbox, and
   give the agent its own email address with the email channel.
-cover: ../../.gitbook/assets/openclaw-cover (1).png
+cover: ../../.gitbook/assets/openclaw-cover.png
 coverY: 0
 ---
 
@@ -12,12 +12,12 @@ coverY: 0
 
 With the plugin, you can:
 
-* Catch the emails your agent sends while you test it in Email Sandbox, so they never reach real recipients
-* Give your agent its own email address with Mailtrap Inbound, so people can email it and get a reply
+* Catch the emails your agent sends while you test it in Email Sandbox, so they never reach real recipients.
+* Give your agent its own email address with Mailtrap Inbound, so people can email it and get a reply.
 
 ### Integration options
 
-The Mailtrap plugin supports two main setups. You install it once from ClawHub, and you can use either setup or both:
+The Mailtrap plugin supports two main setups. You install it once from ClawHub, and you can use either setup or both.
 
 ### Test your agent's emails with Email Sandbox
 
@@ -25,10 +25,10 @@ Connect your agent to Mailtrap's tools and let it send test emails to your Sandb
 
 **Key features:**
 
-* Send test emails and read them back with simple prompts
-* Keep the agent in the Sandbox with an API token limited to it
-* Inspect every message in Mailtrap or through the agent
-* Move on to live sending, templates and contacts when you're ready
+* Send test emails and read them back with simple prompts.
+* Keep the agent in the Sandbox with an API token limited to it.
+* Inspect every message in Mailtrap or through the agent.
+* Move on to live sending, templates and contacts when you're ready.
 
 See the Email Sandbox guide for detailed setup instructions.
 
