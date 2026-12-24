@@ -2,6 +2,8 @@
 description: >-
   Send Neon Managed Better Auth emails through Mailtrap, and catch the emails
   your Neon preview branches send in Email Sandbox.
+cover: ../../.gitbook/assets/neon-cover.png
+coverY: 0
 ---
 
 # Neon
