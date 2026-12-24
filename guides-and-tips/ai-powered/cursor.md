@@ -1,27 +1,27 @@
 ---
 title: <i class="fa-code">:code:</i> Cursor and Mailtrap Integration
 description: >-
-  Integrate Mailtrap with the Cursor code editor to send transactional and
+  Integrate Mailtrap with the Grok Build code editor to send transactional and
   promotional emails directly from your AI-powered development environment.
-cover: ../.gitbook/assets/cursor-cover.png
+cover: ../.gitbook/assets/grok-build-cover.png
 coverY: 0
 ---
 
-# Cursor
+# Grok Build (ex Cursor)
 
-[Cursor](https://cursor.com/) is an AI coding platform that understands your entire codebase and lets you write, edit, and refactor code across multiple files with natural language commands.
+[Grok Build](https://grok.com/product/build) is an AI coding platform that understands your entire codebase and lets you write, edit, and refactor code across multiple files with natural language commands.
 
 In this guide, you’ll learn how to:
 
-* [Integrate Mailtrap with your Cursor project](cursor.md#integrate-mailtrap-with-your-cursor-project) – Prompt the Cursor AI to connect to the Mailtrap Email API and start sending emails within minutes.
-* [Add Mailtrap MCP to Cursor](cursor.md#add-mailtrap-mcp-to-cursor) – Connect and get data from your account, as opposed to UI and calling API directly.
-* [Install Mailtrap Skills in Cursor](cursor.md#install-mailtrap-skills-in-cursor) – Give your Cursor AI agent context on everything Mailtrap related.
+* [Integrate Mailtrap with your Grok Build project](cursor.md#integrate-mailtrap-with-your-cursor-project) – Prompt Grok Build to connect to the Mailtrap Email API and start sending emails within minutes.
+* [Add Mailtrap MCP to Grok Build](cursor.md#add-mailtrap-mcp-to-cursor) – Connect and get data from your account, as opposed to UI and calling API directly.
+* [Install Mailtrap Skills in Grok Build](cursor.md#install-mailtrap-skills-in-cursor) – Give your Grok Build AI agent context on everything Mailtrap related.
 
 _Click on any of the links above to jump ahead to the detailed step-by-step section._
 
 **Note**: Mailtrap offers a free, 4000 email/month Live Sending plan.
 
-### Integrate Mailtrap with your Cursor project
+### Integrate Mailtrap with your Grok Build project
 
 #### Step 1. Get your API token
 
@@ -33,7 +33,7 @@ Go to [API Tokens](https://mailtrap.io/settings/api-tokens) → create a new tok
 
 #### Step 2. Verify your domain
 
-Before you start sending emails with Mailtrap, you first need to verify your domain. The process takes \~15 minutes, and you can do it manually, by following our [step-by-step guide](https://docs.mailtrap.io/email-api-smtp/setup/sending-domain) or programmatically, by prompting the Cursor AI assistant.
+Before you start sending emails with Mailtrap, you first need to verify your domain. The process takes \~15 minutes, and you can do it manually, by following our [step-by-step guide](https://docs.mailtrap.io/email-api-smtp/setup/sending-domain) or programmatically, by prompting the Grok AI assistant.
 
 * Add your domain to Mailtrap (the response will include all DNS records you need to add)
 
@@ -230,15 +230,15 @@ Each record in the `dns_records` array has a `status` field: `pass`, `fail`, or 
 After DNS verification, newly added domains undergo a compliance check. Your domain's `compliance_status` will progress from `under_review` → `awaiting_questionnaire` → `compliant`. If the status stays at `awaiting_questionnaire`, check your domain details in [Sending Domains](https://mailtrap.io/domains) — you may need to click **Fill in Compliance Form** and provide additional information about your sending practices.
 {% endhint %}
 
-#### Step 3. Prompt the Cursor AI assistant
+#### Step 3. Prompt the Grok Build assistant
 
-You can prompt Cursor to integrate Mailtrap into your project, have AI install the right SDK (if available), and help to write the actual sending code with a prompt like this one:
+You can prompt Grok Build to integrate Mailtrap into your project, have AI install the right SDK (if available), and help to write the actual sending code with a prompt like this one:
 
 > Integrate Mailtrap into my project, so that it can send emails through the Mailtrap email API. For this, use my Mailtrap API token and sending address. Make sure to safely store my credentials in an .env file
 
 **Important**: Don't forget to add your actual Mailtrap API token and the sending email address to the prompt.
 
-Cursor AI will then go through the Mailtrap documentation, integrate the email API, and safely store your credentials in a **.env** file. Then, you can proceed to test the configuration. For instance, here’s our contact form email in our Gmail inbox we used as our `to` address:
+Grok Build will then go through the Mailtrap documentation, integrate the email API, and safely store your credentials in a **.env** file. Then, you can proceed to test the configuration. For instance, here’s our contact form email in our Gmail inbox we used as our `to` address:
 
 <figure><img src="../.gitbook/assets/cursor new.png" alt=""><figcaption></figcaption></figure>
 
@@ -246,15 +246,15 @@ And here is the same email in the [Mailtrap Email Logs](https://docs.mailtrap.io
 
 <figure><img src="../.gitbook/assets/cursor new.png" alt=""><figcaption></figcaption></figure>
 
-### Add Mailtrap MCP to Cursor
+### Add Mailtrap MCP to Grok Build
 
 **Note**: Before you start, make sure to install the [latest Node.js version](https://nodejs.org/en) since [Mailtrap MCP](https://www.npmjs.com/package/mcp-mailtrap) is implemented as a Node.js command line utility.
 
-To add Mailtrap MCP to Cursor, simply [click here](https://cursor.com/en-US/install-mcp?name=mailtrap\&config=eyJlbnYiOnsiTUFJTFRSQVBfQVBJX1RPS0VOIjoieW91cl9tYWlsdHJhcF9hcGlfdG9rZW4iLCJERUZBVUxUX0ZST01fRU1BSUwiOiJ5b3VyX3NlbmRlckBleGFtcGxlLmNvbSIsIk1BSUxUUkFQX0FDQ09VTlRfSUQiOiJ5b3VyX2FjY291bnRfaWQiLCJNQUlMVFJBUF9TQU5EQk9YX0lEIjoieW91cl9zYW5kYm94X2lkIn0sImNvbW1hbmQiOiJucHggLXkgbWNwLW1haWx0cmFwIn0%3D) or press the quick install button on the official Mailtrap MCP page:
+To add Mailtrap MCP to Grok Build, simply [click here](https://cursor.com/en-US/install-mcp?name=mailtrap\&config=eyJlbnYiOnsiTUFJTFRSQVBfQVBJX1RPS0VOIjoieW91cl9tYWlsdHJhcF9hcGlfdG9rZW4iLCJERUZBVUxUX0ZST01fRU1BSUwiOiJ5b3VyX3NlbmRlckBleGFtcGxlLmNvbSIsIk1BSUxUUkFQX0FDQ09VTlRfSUQiOiJ5b3VyX2FjY291bnRfaWQiLCJNQUlMVFJBUF9TQU5EQk9YX0lEIjoieW91cl9zYW5kYm94X2lkIn0sImNvbW1hbmQiOiJucHggLXkgbWNwLW1haWx0cmFwIn0%3D) or press the quick install button on the official Mailtrap MCP page:
 
 <figure><img src="../.gitbook/assets/cursor install.png" alt=""><figcaption></figcaption></figure>
 
-You will then be taken to the following Cursor settings page, where you will have to insert your Mailtrap credentials:
+You will then be taken to the following Grok Build settings page, where you will have to insert your Mailtrap credentials:
 
 <figure><img src="../.gitbook/assets/cursor cred.png" alt=""><figcaption></figcaption></figure>
 
@@ -275,11 +275,15 @@ Once you insert your Mailtrap credentials, make sure to hit the **Install** butt
 * **Templates**: list, create, update, delete email templates
 * **Sending domains**: list, create, delete domains, plus get verification status and DNS setup instructions
 
-### Install Mailtrap Skills in Cursor
+### Install Mailtrap Skills in Grok Build
 
-With [Mailtrap Skills](https://github.com/mailtrap/mailtrap-skills), your Cursor AI agent can get correct Mailtrap endpoints, auth patterns, and stream choices without you having to leave the editor. To install them, simply copy symlink the skill folders into the skills directory your agent reads. For example:
+With [Mailtrap Skills](https://github.com/mailtrap/mailtrap-skills), your Grok Build agent can get correct Mailtrap endpoints, auth patterns, and stream choices without you having to leave the editor. To install them, simply copy symlink the skill folders into the skills directory your agent reads. For example:
 
-* **Cursor (project)**: `.cursor/skills/` in your repo, e.g. `ln -s /path/to/mailtrap-skills/skills/* .cursor/skills/`
-* **Cursor (user)**: `~/.cursor/skills/` for global availability
+* **Grok Build (project)**: `.cursor/skills/` in your repo, e.g. `ln -s /path/to/mailtrap-skills/skills/* .cursor/skills/`
+* **Grok Build (user)**: `~/.cursor/skills/` for global availability
 
 **Note**: Mailtrap Skills are not a substitute for [docs.mailtrap.io](http://docs.mailtrap.io) or the [developer API documentation](https://docs.mailtrap.io/developers).
+
+{% hint style="info" %}
+Using Grok Build in the terminal? Put the skills in `~/.agents/skills/` instead. Both the desktop app and the terminal version read that folder.
+{% endhint %}
