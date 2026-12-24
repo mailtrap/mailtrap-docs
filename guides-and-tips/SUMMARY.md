@@ -77,7 +77,7 @@
 * [Claude](ai-powered/claude.md)
 * [Cline](ai-powered/cline.md)
 * [Codex](ai-powered/codex.md)
-* [Grok Build (ex Cursor)](ai-powered/cursor.md)
+* [Grok Build (ex Cursor)](ai-powered/grok-build.md)
 * [Devin AI (ex Windsurf)](ai-powered/windsurf.md)
 * [GitHub Copilot](ai-powered/github-copilot.md)
 * [Leap.new](ai-powered/leap-new.md)

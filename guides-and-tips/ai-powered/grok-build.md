@@ -13,9 +13,9 @@ coverY: 0
 
 In this guide, you’ll learn how to:
 
-* [Integrate Mailtrap with your Grok Build project](cursor.md#integrate-mailtrap-with-your-cursor-project) – Prompt Grok Build to connect to the Mailtrap Email API and start sending emails within minutes.
-* [Add Mailtrap MCP to Grok Build](cursor.md#add-mailtrap-mcp-to-cursor) – Connect and get data from your account, as opposed to UI and calling API directly.
-* [Install Mailtrap Skills in Grok Build](cursor.md#install-mailtrap-skills-in-cursor) – Give your Grok Build AI agent context on everything Mailtrap related.
+* [Integrate Mailtrap with your Grok Build project](grok-build.md#integrate-mailtrap-with-your-grok-build-project) – Prompt Grok Build to connect to the Mailtrap Email API and start sending emails within minutes.
+* [Add Mailtrap MCP to Grok Build](grok-build.md#add-mailtrap-mcp-to-cursor) – Connect and get data from your account, as opposed to UI and calling API directly.
+* [Install Mailtrap Skills in Grok Build](grok-build.md#install-mailtrap-skills-in-grok-build) – Give your Grok Build AI agent context on everything Mailtrap related.
 
 _Click on any of the links above to jump ahead to the detailed step-by-step section._
 
