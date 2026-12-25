@@ -10,7 +10,7 @@ description: >-
 Mailtrap takes security and privacy seriously. We implement industry-leading security measures to protect your data and ensure compliance with global privacy regulations.
 
 {% hint style="info" %}
-For a detailed overview, feel free to consult the official [Mailtrap Trust Center](https://trust.mailtrap.io/).
+For a detailed overview, feel free to consult the official [Mailtrap Trust Center](https://trust.railsware.com/?product=mailtrap).
 {% endhint %}
 
 ## Security features

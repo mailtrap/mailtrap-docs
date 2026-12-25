@@ -12,6 +12,6 @@ Our current SOC 2 Type II report covers the period from **September 1, 2025 to N
 
 Our next audit period is already underway and will cover **December 1, 2025 to November 30, 2026**, continuing our commitment to ongoing, independent verification of our security controls rather than a one-time assessment.
 
-**Requesting the report**: Because SOC 2 reports contain detailed information about internal security controls, Mailtrap's SOC 2 Type II report is available upon request under a mutual NDA. You can request it through our [Trust Center](https://trust.mailtrap.io/).
+**Requesting the report**: Because SOC 2 reports contain detailed information about internal security controls, Mailtrap's SOC 2 Type II report is available upon request under a mutual NDA. You can request it through our [Trust Center](https://trust.railsware.com/?product=mailtrap).
 
 This report demonstrates that Mailtrap not only implements strong security practices but sustains them consistently over time, giving customers independent assurance around how we manage and protect their data.

@@ -105,7 +105,7 @@ Discover the full range of features and capabilities across our email platform.
 {% endcolumns %}
 
 {% hint style="info" %}
-For a detailed overview of Mailtrap's security and privacy practices, consult the official [Trust Center](https://trust.mailtrap.io/).
+For a detailed overview of Mailtrap's security and privacy practices, consult the official [Trust Center](https://trust.railsware.com/?product=mailtrap).
 {% endhint %}
 
 ## Guides & integrations
