@@ -105,7 +105,7 @@ The **Subscription preferences update** event type is available for the Bulk Str
 Click the **Run Test** button to test the webhook setup. The code represents a dummy payload of the webhook structure and how to read it correctly. If your endpoint responds with a 200 code, you'll see a confirmation in the app. All other response codes show an error during a test.
 
 {% hint style="info" %}
-One popular way to test webhooks outside your system is [Webhook.site](https://webhook.site/#!/view/d24cebd2-99cc-46f3-8685-c779017f39a0), but don't use it for production.
+Popular ways to test webhooks outside your system include [Webhook.site](https://webhook.site/) and [Hookdeck Inspect](https://inspect.hookdeck.com/webhooks/mailtrap), though neither should be used for production.
 {% endhint %}
 {% endstep %}
 
