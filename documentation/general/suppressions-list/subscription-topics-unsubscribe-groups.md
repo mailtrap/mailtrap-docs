@@ -69,7 +69,7 @@ Each step containing an email must have a non-deleted topic available for its se
 <div align="left" data-with-frame="true"><img src="../../.gitbook/assets/Pasted image 2026-11-17 13.42.09.png" alt="" height="331" width="478"></div>
 
 {% hint style="info" %}
-You can also change topics while an automation is active or paused.
+An active or paused automation is read-only. To change a topic, click **Disable & Edit** in the banner to move the automation back to draft first. The automation stops sending until you activate it again. Contacts whose next step is due while the automation is stopped leave the flow.
 {% endhint %}
 
 When an automation is disabled, a topic that still matches the step’s domain remains locked. You can replace it if it is missing, deleted, or unavailable for that domain, so the automation can be turned on again.
@@ -143,7 +143,7 @@ A deleted topic:
 
 A new topic with the same name does not inherit the old topic’s preferences. Recipients who unsubscribed only from the deleted topic are subscribed to the new one. Full unsubscribes still apply.
 
-A draft campaign or disabled automation referencing a deleted topic must be assigned an available topic before it can send or be turned on. An active automation referencing a deleted topic cannot be saved until the affected step has an available topic for its domain.
+A draft campaign or disabled automation referencing a deleted topic must be assigned an available topic before it can send or be turned on.
 
 ### Existing accounts and the General topic
 
