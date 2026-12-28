@@ -1,6 +1,13 @@
+---
+description: Learn how to move your email templates from another provider.
+---
+
 # Migrate templates
 
-Mailtrap uses Handlebars as its template engine. If your current provider also uses Handlebars (SendGrid, Mailgun, Amazon SES), most of your template markup ports directly. If your provider uses a different syntax (Brevo, Postmark, Mandrill with merge tags), you will need to convert your templates before importing them.
+Mailtrap uses Handlebars as its template engine.&#x20;
+
+* **If your current provider also uses Handlebars** (e.g., SendGrid, Mailgun, Amazon SES, etc.), most of your template markup ports directly.&#x20;
+* **If your provider uses a different syntax** (e.g., Brevo, Postmark, Mandrill, etc.), you will need to convert your templates before importing them.
 
 This guide walks you through the full migration process: exporting templates from your current provider, converting syntax where needed, creating templates in Mailtrap, and updating your send calls.
 
@@ -25,12 +32,12 @@ Copy the HTML source of each template you want to migrate. You need the raw HTML
 
 How you export depends on your provider:
 
-* SendGrid: Open a template in the Design Editor, switch to the Code Editor tab, and copy the HTML. Or use the `GET /v3/templates/{template_id}` API endpoint.
-* Mailgun: Open the template in the Mailgun dashboard, copy the HTML from the editor. Or use the Templates API to list and retrieve templates.
-* Mandrill: Navigate to Outbound > Templates, open a template, and copy the HTML source. Or use the `POST /api/1.0/templates/info.json` endpoint.
-* Postmark: Open the template in the Postmark dashboard and copy the HTML. Or use `GET /templates/{templateId}` via the API.
-* Brevo: Open the template editor in Brevo, switch to the HTML view, and copy the source. Or use `GET /v3/smtp/templates/{templateId}` via the API.
-* Amazon SES: Use the `GetTemplate` API action or the AWS CLI (`aws sesv2 get-email-template --template-name your-template`).
+* **SendGrid**: Open a template in the Design Editor, switch to the Code Editor tab, and copy the HTML. Or use the `GET /v3/templates/{template_id}` API endpoint.
+* **Mailgun**: Open the template in the Mailgun dashboard, copy the HTML from the editor. Or use the Templates API to list and retrieve templates.
+* **Mandrill**: Navigate to Outbound > Templates, open a template, and copy the HTML source. Or use the `POST /api/1.0/templates/info.json` endpoint.
+* **Postmark**: Open the template in the Postmark dashboard and copy the HTML. Or use `GET /templates/{templateId}` via the API.
+* **Brevo**: Open the template editor in Brevo, switch to the HTML view, and copy the source. Or use `GET /v3/smtp/templates/{templateId}` via the API.
+* **Amazon** **SES**: Use the `GetTemplate` API action or the AWS CLI (`aws sesv2 get-email-template --template-name your-template`).
 
 If you have many templates, scripting the export via API is faster than copying manually.
 
@@ -273,16 +280,9 @@ Once your template HTML is ready and converted to Handlebars, create the templat
 
 #### Use the Mailtrap UI
 
-1. Navigate to **Email Live Sending** → **Email Templates**.
-2. Click **New Template**.
-3. Choose an editor:
-
-* **Drag & Drop Editor** - build templates visually without code
-* **HTML Editor** - paste your converted HTML directly
-
-4. Enter the **Template name**, **Subject**, and **Category**.
-5. Paste your converted HTML into the editor.
-6. Save the template. The template UUID appears in the template details. You will need it for your send calls.
+1. Create a template with the **HTML Editor**.
+2. Paste your converted HTML into the editor and click **Save**.
+3. Copy the **Template UUID** from the template's **Details** tab. Your send calls use it.
 
 #### Using the Templates API
 

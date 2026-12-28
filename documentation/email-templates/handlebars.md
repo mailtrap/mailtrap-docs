@@ -15,6 +15,10 @@ For instance, you may have a client business name stored under the JSON property
 
 The main benefit of using this syntax is that you don't have to update your code base. The dynamic templating happens fast and outside the code base.
 
+{% hint style="info" %}
+To learn how to send or test your email templates, click here.
+{% endhint %}
+
 ### Supported Handlebars features
 
 Handlebars supports a bunch of features, not just the variable replacement. Mailtrap templates support the standard set of helpers:
@@ -418,43 +422,3 @@ The following example contains the majority of Handlebars helpers explained abov
   </body>
 </html>
 ```
-
-### Testing templates with Handlebars
-
-In the quick tutorial below, we assume you've activated both Email Sandbox and Email Live Sending.
-
-{% stepper %}
-{% step %}
-Navigate to **Email Live Sending** > **Templates** in the menu on the left.
-{% endstep %}
-
-{% step %}
-Select your email template and click the **Integration** tab.
-{% endstep %}
-
-{% step %}
-Copy the code under the **Integration** tab (cURL, or any other based on your preference).
-
-To test the template, you only need to change the Sending API endpoint:
-
-* **Global**: `send.api.mailtrap.io` to Sandbox API `sandbox.api.mailtrap.io`&#x20;
-* **EU**: `send.api.eu.mailtrap.io` to Sandbox API `sandbox.api.eu.mailtrap.io`
-
-Then simply add the `inbox_id` to the end of the endpoint URL.
-
-<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/SCR-20260919-tcrd.png" alt="" width="563"><figcaption></figcaption></figure></div>
-{% endstep %}
-
-{% step %}
-Run the template test and check the associated inbox to preview the template under sandbox.
-
-<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/SCR-20260919-tjkm.png" alt="" width="563"><figcaption></figcaption></figure></div>
-{% endstep %}
-{% endstepper %}
-
-**Important notes:**
-
-* Pay attention that the `Authorization: Bearer` (API token) token is related to the Inbox you're targeting. You can check (and copy-paste) the token under Settings > API Tokens.
-* Your `inbox_id` is in the Inbox URL.
-
-For more details on template debugging, see [Debugging](debugging.md).
