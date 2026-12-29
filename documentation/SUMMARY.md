@@ -39,6 +39,7 @@
 * [Templates](email-templates/README.md)
   * [Drag & Drop Editor](general/email-templates/drag-and-drop-editor/README.md)
     * [Display conditions](general/email-templates/drag-and-drop-editor/display-conditions.md)
+    * [Content blocks](general/email-templates/drag-and-drop-editor/content-blocks.md)
   * [HTML Editor](general/email-templates/html-editor/README.md)
     * [Images](general/email-templates/html-editor/images.md)
     * [Test Data](general/email-templates/html-editor/test-data.md)
