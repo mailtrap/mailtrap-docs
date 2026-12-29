@@ -117,10 +117,8 @@
 ## <i class="fa-cart-arrow-up">:cart-arrow-up:</i> Email Marketing
 
 * [Overview](email-marketing/overview.md)
-* [Campaign management](email-marketing/campaigns/README.md)
-  * [Email throttling](email-marketing/campaigns/email-throttling.md)
-  * [Campaign scheduling](email-marketing/campaign-management/scheduling.md)
-  * [Email templates](email-marketing/email-templates.md)
+* [Email throttling](email-marketing/email-throttling.md)
+* [Campaign scheduling](email-marketing/scheduling.md)
 * [Analytics & reports](email-marketing/analytics-and-reports/README.md)
   * [Stats Overview](email-marketing/analytics-and-reports/stats-overview.md)
   * [Sending History](email-marketing/analytics-and-reports/sending-history.md)

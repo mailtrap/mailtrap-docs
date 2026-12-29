@@ -118,7 +118,7 @@ To edit, pause, or delete an active webhook, go back to the Webhooks tab and sel
 {% endstep %}
 {% endstepper %}
 
-**If you choose Campaigns**, you will receive events of the emails your [campaigns](../email-marketing/campaigns/) send, with their `campaign_id`. Their **Unsubscribe** events also reach the Bulk Stream webhooks of Email Live Sending. Events of [automation](../email-marketing/automations.md) emails go to Bulk Stream webhooks, not to Campaigns ones.
+**If you choose Campaigns**, you will receive events of the emails your [campaigns](/broken/pages/KQJeQwYsPTM10vTdzzLK) send, with their `campaign_id`. Their **Unsubscribe** events also reach the Bulk Stream webhooks of Email Live Sending. Events of [automation](../email-marketing/automations.md) emails go to Bulk Stream webhooks, not to Campaigns ones.
 
 {% hint style="warning" %}
 Mailtrap webhooks are delivered only on ports 443 (for HTTPS) or 80 (for HTTP). Please be sure to use these ports only.
