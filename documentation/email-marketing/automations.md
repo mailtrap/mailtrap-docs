@@ -87,7 +87,7 @@ Each contact can only enter the same automation once every 24 hours.
 {% tab title="Actions" %}
 Here are the operations you can perform on your contacts in the automation builder:
 
-* **Send email** — Deliver personalized messages to your contacts.
+* **Send email** — Deliver personalized messages to your contacts. Note that you can also attach files to the email.
 * **Update Contact Field** — Modify contact properties (e.g., email, last name, state, etc.).
 * **Unsubscribe Contact** — Unsubscribe a contact from receiving your marketing emails.
 * **Add to List(s)** — Assign a contact to one or more lists.
@@ -101,6 +101,23 @@ To control the flow and timing of your automations, you can use:
 * **Conditional Split** — Branch the workflow automation based on criteria (fields and events).
 {% endtab %}
 {% endtabs %}
+
+#### Attach files to an email
+
+Each **Send email** step can have its own files, for example an e-book after someone joins a list, or a calendar invite for a webinar.
+
+Steps:
+
+1. Open a draft automation and click a **Send email** step. The step must have an email: enter the subject or choose a template first.
+2. In the step sidebar, below **Design**, click **Attach Files**. You can also click **Attach Files** in the header of the email editor.
+
+<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-29 at 15.33.20.png" alt="" width="563"><figcaption></figcaption></figure></div>
+
+When the email has files, the **Attachments** row in the sidebar shows their number and size, for example **2 files, 842 kB**. To change the files, click the number of files or **Edit**. In the editor header, the button shows the number of files, for example **Attach Files (2)**.
+
+{% hint style="info" %}
+The limits and file checks are the same as for campaigns: up to 5 files per email, 1 MB per file; PDF, PNG, JPG, GIF, TXT, ICS.
+{% endhint %}
 
 ## Triggering via API Event
 

@@ -72,5 +72,5 @@ Create/modify the design and click **Finish**.
 {% endstepper %}
 
 {% hint style="info" %}
-The number of email templates depends on your plan, and the limit applies to your whole organization (all accounts combined).
+The number of email templates depends on your plan, and the limit applies to your whole organization (all accounts combined). Furthermore, saved templates don't keep attachments. To send files, add them in the campaign's **Design** step or in the automation's **Send email** step.
 {% endhint %}

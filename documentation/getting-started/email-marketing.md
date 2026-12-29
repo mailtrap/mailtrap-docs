@@ -25,10 +25,28 @@ You'll be taken to the Design step, where you can choose between Drag & Drop and
 {% endstep %}
 
 {% step %}
+Attach files (optional)
+
+To send files with the campaign, such as a catalog, a price list or an event invitation, click **Attach Files** below the editor. In the **Attachments** window, click **Browse files** or drag files to the window, then click **Done**.&#x20;
+
+<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-29 at 15.24.51.png" alt="" width="563"><figcaption></figcaption></figure></div>
+
+When the campaign has files, the button shows their number, for example **Attach Files (2)**. To remove a file, open the window again and click the **×** next to it.
+
+{% hint style="info" %}
+Up to 5 files per campaign, up to 1 MB per file.
+
+Allowed file types: PDF, PNG, JPG, GIF, TXT, ICS.
+{% endhint %}
+{% endstep %}
+
+{% step %}
 Create your campaign design, click **Save**, and then **Continue**.
 
 {% hint style="info" %}
 Instead of continuing to the next step, you can click **Send Test** to send a test to one email address to check the design in your email client, click **Share** to get a preview link for your teammates, or click **Finish Later** to return to the campaign **Details**, where you can change any of the parameters you set in previous steps.
+
+If the campaign has files, **Send Test** → **Email address** sends the test with the files. **Device Previews** sends the test to Email Sandbox without the files, so to check the files, send a test to your own address.
 {% endhint %}
 {% endstep %}
 
