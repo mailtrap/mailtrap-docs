@@ -105,5 +105,11 @@ Review the contacts that match your criteria before saving.
 **Save and Activate**
 
 Save your segment to start using it in campaigns.
+
+You can also list, create, update and delete segments with the Mailtrap API, and list the contacts of a segment with `GET /api/contacts?segment_id=<id>`. Use it to build segments from your own code, or let an AI agent manage them through the Mailtrap MCP server.
+
+Note that a segment stores its conditions, not a list of contacts. The API returns the contacts that match at the moment you ask. To get only the contacts a campaign would reach, add `&status=subscribed`.
+
+See the [Contact Segments API reference](https://docs.mailtrap.io/developers/email-marketing/contacts/contact-segments) for the condition format, operators and examples.
 {% endstep %}
 {% endstepper %}

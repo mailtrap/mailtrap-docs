@@ -12,7 +12,7 @@ The MCP server provides tools for:
 * **Sandbox testing** – Send test emails to your sandbox, retrieve and view messages.
 * **Template management** – Create, list, update, and delete email templates.
 * **Domains, stats, and logs** – Manage sending domains, read sending stats and email logs, and manage suppressions, tracking opt-outs, and webhooks.
-* **Email Marketing** – Manage contacts, contact lists, fields, imports and exports, and email campaigns, and read campaign stats.
+* **Email Marketing** – Manage contacts, contact lists, segments, fields, imports and exports, and email campaigns, and read campaign stats.
 * **Inbound Email** – Manage inbound folders and inboxes, and read, reply to, and forward received messages and threads.
 * **Account management** – Manage API tokens, permissions, accounts, sub-accounts, organizations, company info, and billing usage.
 

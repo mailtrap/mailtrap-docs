@@ -1,4 +1,4 @@
-# Mailtrap CLI app
+# CLI app
 
 Mailtrap CLI is a command-line tool for accessing Mailtrap features that allow you to send emails, inspect sandbox inboxes, monitor deliverability stats, and administer domains, templates, contacts, and more, all from your terminal.
 
@@ -177,6 +177,20 @@ mailtrap contacts create \
   --last-name "Doe" \
   --list-ids "101"
 ```
+{% endstep %}
+
+{% step %}
+### Create a segment
+
+{% code expandable="true" %}
+```
+mailtrap contact-segments create \
+  --name "Acme contacts" \
+  --conditions '[[{"name":"email","operator":"ends_with","value":"@acme.com"}]]'
+
+mailtrap contacts list --segment-id <SEGMENT_ID> --status subscribed
+```
+{% endcode %}
 {% endstep %}
 
 {% step %}
