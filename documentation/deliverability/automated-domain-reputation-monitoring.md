@@ -236,7 +236,7 @@ Full monitoring includes:
 If your subscription includes more than 50 domains:
 
 * You can choose which domains receive full monitoring.
-* Domains outside the selected 50 receive limited monitoring (sending statistics only).
+* Domains outside the selected 50 get the same limited monitoring as lower plans (sending statistics, bounce categories and domain setup status).
 
 When your plan changes, Mailtrap automatically selects your highest-volume sending domains for full monitoring, up to your plan's limit. You can change this selection at any time.
 
@@ -247,15 +247,15 @@ Lower-tier plans include limited monitoring consisting of:
 * Sending statistics
 * Per-stream and mailbox-provider views
 * Basic dashboard
-* Email notifications based on sending statistics
+* Domain Setup Status (including DNS record checks)
+* Email notifications based on sending statistics, bounce categories, and DNS checks
+* Bounce Categories
 
 The following features are not available:
 
-* Bounce Categories
 * Blocklist Monitor
 * Google Postmaster integration
-* Advanced risk signals
-* Domain Health Status
+* Security & Abuse Monitoring
 
 {% hint style="info" %}
 Domain Reputation Monitoring is designed for domains sending significant email volume. Your domain must send at least **1,000 emails per week** to generate monitoring insights.

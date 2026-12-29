@@ -13,7 +13,7 @@ What the customer can choose:
 
 * **Domain**: one sending domain or all domains. There are no event checkboxes: the customer gets every status change.
 * **What each event contains**: which check changed and its new status (e.g. reputation\_monitor.domain\_monitor.hetrix\_tools\_domain\_blacklist.blacklisted), account ID, sending domain ID and name, a severity level (e.g. warning), and a timestamp.
-* **Availability**: Needs the Reputation Monitoring paid feature, with Extended Monitoring turned on for the domain. Turning Extended Monitoring off disables these webhooks for that domain.
+* **Availability**: existing webhooks keep sending events for sending stats, bounce categories and DNS records. Only events for blocklists, Google Postmaster, Google Web Risk and abuse signals stop.
 
 <div align="left" data-with-frame="true"><figure><img src="../../.gitbook/assets/reputation monitor webhooks.png" alt="" width="563"><figcaption></figcaption></figure></div>
 
