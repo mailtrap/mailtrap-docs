@@ -215,6 +215,10 @@ Once the step has a design, click **Share** to get a link to the email's preview
 
 <div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-29 at 13.29.11 (1).png" alt="" width="563"><figcaption></figcaption></figure></div>
 
+Or, you can find it in the **Content** section of your **Send Email** action.&#x20;
+
+<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/automation-share-button-live-sending.png" alt="" width="563"><figcaption></figcaption></figure></div>
+
 In the **Share preview** dialog, click **Copy** and send the link to your teammates. In **Edit Design**, Mailtrap saves your changes first. Note that&#x20;
 
 * The link never expires and always shows the latest saved version of the email.
