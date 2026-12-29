@@ -117,6 +117,17 @@
 ## <i class="fa-cart-arrow-up">:cart-arrow-up:</i> Email Marketing
 
 * [Overview](email-marketing/overview.md)
+* [Templates](email-marketing/email-templates/README.md)
+  * [Drag & Drop Editor](email-marketing/email-templates/drag-and-drop-editor/README.md)
+    * [Display conditions](email-marketing/email-templates/drag-and-drop-editor/display-conditions.md)
+    * [Content blocks](email-marketing/email-templates/drag-and-drop-editor/content-blocks.md)
+  * [HTML Editor](email-marketing/email-templates/html-editor/README.md)
+    * [Images](email-marketing/email-templates/html-editor/images.md)
+    * [Test Data](email-marketing/email-templates/html-editor/test-data.md)
+  * [Send a test email](email-marketing/email-templates/send-a-test-email.md)
+  * [Integration](email-marketing/email-templates/integration.md)
+  * [Migrate templates](email-marketing/email-templates/migrate-templates.md)
+  * [Handlebars guide](email-marketing/email-templates/handlebars.md)
 * [Email throttling](email-marketing/email-throttling.md)
 * [Campaign scheduling](email-marketing/scheduling.md)
 * [Analytics & reports](email-marketing/analytics-and-reports/README.md)
