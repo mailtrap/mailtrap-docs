@@ -96,9 +96,8 @@ Discover the full range of features and capabilities across our email platform.
 {% column width="33%" %}
 <i class="fa-cart-arrow-up">:cart-arrow-up:</i> **Email Marketing**
 
-* [Campaign Management](/broken/pages/KQJeQwYsPTM10vTdzzLK)
 * [Contacts Management](email-marketing/contacts/)
-* [Email Templates](/broken/pages/XCrIa1Ik7LXPWOZHbdAV)
+* [Email Templates](email-templates/)
 * [Statistics](email-marketing/analytics-and-reports/statistics.md)
 * [Segments](email-marketing/contacts/segments.md)
 {% endcolumn %}
