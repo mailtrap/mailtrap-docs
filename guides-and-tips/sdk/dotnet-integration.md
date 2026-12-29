@@ -23,7 +23,7 @@ The [Mailtrap .NET SDK](https://github.com/mailtrap/mailtrap-dotnet) is a modern
 * Transactional email sending
 * Batch email sending
 * Template management
-* Contact management
+* [Contacts and segment management](https://github.com/mailtrap/mailtrap-dotnet/tree/main/examples/Mailtrap.Example.ContactSegments)
 * Sandbox testing
 * Account management
 * Async/await pattern support

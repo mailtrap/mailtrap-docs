@@ -23,7 +23,7 @@ The [Mailtrap Java SDK](https://github.com/mailtrap/mailtrap-java) is a robust, 
 * Transactional email sending
 * Batch email sending
 * Template management
-* Contact management
+* [Contacts and segment management](https://github.com/mailtrap/mailtrap-java/blob/main/examples/java/io/mailtrap/examples/contactsegments/ContactSegmentsExample.java)
 * Sandbox testing
 * Account management
 * Thread-safe operations

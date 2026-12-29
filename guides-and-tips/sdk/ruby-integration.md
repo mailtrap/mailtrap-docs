@@ -18,7 +18,7 @@ Mailtrap can be integrated with Ruby apps and projects for email sending.
 
 #### SDK integration
 
-> The Mailtrap Ruby SDK has been significantly expanded. It now covers the full Mailtrap feature set — from batch sending and sandbox testing to contact management, templates, and more.
+> The Mailtrap Ruby SDK has been significantly expanded. It now covers the full Mailtrap feature set — from batch sending and sandbox testing to contact and segments management, templates, and more.
 
 The [Mailtrap Ruby SDK](https://github.com/mailtrap/mailtrap-ruby) provides an idiomatic Ruby interface for sending transactional and bulk emails. The SDK supports:
 
@@ -28,7 +28,7 @@ The [Mailtrap Ruby SDK](https://github.com/mailtrap/mailtrap-ruby) provides an i
 * [ActionMailer](https://github.com/mailtrap/mailtrap-ruby/blob/main/examples/action_mailer.rb) integration for Rails applications
 * Comprehensive error handling
 * Sandbox email sending and messages CRUD
-* Contacts management
+* [Contacts and segments management](https://github.com/mailtrap/mailtrap-ruby/blob/main/examples/contact_segments_api.rb)
 * Inboxes and Projects management
 * Account management
 

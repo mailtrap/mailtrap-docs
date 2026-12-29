@@ -23,7 +23,7 @@ The [Mailtrap Python SDK](https://github.com/mailtrap/mailtrap-python) is a Pyth
 * Transactional email sending
 * Batch email sending
 * Template management
-* Contact management
+* [Contacts and segments management](https://github.com/mailtrap/mailtrap-python/blob/main/examples/contacts/contact_segments.py)
 * Sandbox testing
 * Account management
 * Type hints for better IDE support

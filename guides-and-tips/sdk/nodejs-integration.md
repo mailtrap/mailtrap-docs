@@ -24,7 +24,7 @@ The [Mailtrap Node.js SDK](https://github.com/mailtrap/mailtrap-nodejs) provides
 * [Nodemailer](https://github.com/mailtrap/mailtrap-nodejs?tab=readme-ov-file#nodemailer-transport)
 * Batch email sending
 * Template management
-* Contact management
+* [Contacts and segment management](https://github.com/mailtrap/mailtrap-nodejs/blob/main/examples/contact-segments/everything.ts)
 * Sandbox testing
 * Account management
 
