@@ -19,11 +19,11 @@ Before sending your email templates to production, it's important to test them i
 
 {% @arcade/embed flowId="9uF1XI537kgKMP1RyZxw" url="https://app.arcade.software/share/9uF1XI537kgKMP1RyZxw" %}
 
-* Navigate to Templates in the menu on the left.
+* Navigate to **Templates** in the menu on the left.
 * Click the template you want to call using the API.
-* Open the Integration tab.
-* Toggle the switch to Sandbox.
-* And click Integrate.
+* Open the **Integration** tab.
+* Toggle the switch to **Sandbox**.
+* And click **Integrate**.
 * Select the desired sandbox from the dropdown menu to reveal its credentials. Copy the Host, API Token, Template UUID, and Sandbox ID. Alternatively, you can also use one of the pre-made Code Samples.
 * Paste the code into your project and customize it if needed. Then, run the code to send an email to the selected Email Testing sandbox.
 * Finally, check the sandbox you specified in the script.
@@ -38,10 +38,10 @@ Once you've created, customized, and tested your email template, you can integra
 
 {% @arcade/embed flowId="o6ZYucIUk0B04K4hWaQy" url="https://app.arcade.software/share/o6ZYucIUk0B04K4hWaQy" %}
 
-* Navigate to Templates in the menu on the left.
+* Navigate to **Templates** in the menu on the left.
 * Click the template you want to call using the API.
-* Open the Integration tab.
-* With Live Sending toggled on, click Integrate under Transactional Stream or Bulk Stream.
+* Open the **Integration** tab.
+* With **Live Sending** toggled on, click Integrate under Transactional Stream or Bulk Stream.
 * Copy the necessary credentials, such as Host, API Token, and Template UUID.
 * Alternatively, under Code Samples, choose the desired language and copy the sample configuration already containing the necessary credentials. Mailtrap's official SDKs ([Node.js](https://github.com/railsware/mailtrap-nodejs), [Python](https://github.com/railsware/mailtrap-python), [PHP](https://github.com/railsware/mailtrap-php), and [Ruby](https://github.com/railsware/mailtrap-ruby)) also support the templates feature.
 * Paste the code into your project and customize it if needed. Then, run the code to send an email to the email address you indicated in your script.

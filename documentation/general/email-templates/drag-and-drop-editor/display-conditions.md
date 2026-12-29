@@ -31,7 +31,7 @@ Display conditions are part of the Drag & Drop Editor. In the HTML Editor, write
 * In the **Display condition** window, open **Choose a condition** and pick a field.
 * Pick a rule, like **Is** or **Contains**, and enter a value. To add another rule, click **Add rule**.&#x20;
 
-<div align="left" data-with-frame="true"><img src="../../../.gitbook/assets/Pasted image 2026-12-28 08.57.21.png" alt="" height="391" width="624"></div>
+<div align="left" data-with-frame="true"><img src="../../../.gitbook/assets/Pasted image 2026-12-28 08.57.21.png" alt="" width="563"></div>
 
 {% hint style="info" %}
 A contact gets the row or block only if they match every rule.
@@ -45,7 +45,7 @@ A contact gets the row or block only if they match every rule.
 
 * **If you're using the drag-and-drop editor**, use Send Test to check which rows and blocks a contact gets. Just make sure to enter real values for every field your rules check.
 
-<div align="left" data-with-frame="true"><img src="../../../.gitbook/assets/Pasted image 2026-12-28 08.57.26.png" alt="" height="246" width="450"></div>
+<div align="left" data-with-frame="true"><img src="../../../.gitbook/assets/Pasted image 2026-12-28 08.57.26.png" alt="" width="563"></div>
 
 * **If you're testing templates sent through the API**, pass every variable your rules check in `template_variables`. A variable you leave out counts as missing, and so does one passed as a list or an object.
 

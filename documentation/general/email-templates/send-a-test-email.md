@@ -16,13 +16,13 @@ You find **Send Test** in these places:
 {% tab title="Templates" %}
 The template page and both Drag-and-Drop and HTML editors.
 
-<div align="left" data-with-frame="true"><figure><img src="../../.gitbook/assets/Screenshot 2026-12-28 at 15.21.48.png" alt=""><figcaption></figcaption></figure></div>
+<div align="left" data-with-frame="true"><figure><img src="../../.gitbook/assets/Screenshot 2026-12-28 at 15.21.48.png" alt="" width="563"><figcaption></figcaption></figure></div>
 {% endtab %}
 
 {% tab title="Campaigns" %}
 The **Design** step and the campaign page.
 
-<div align="left" data-with-frame="true"><figure><img src="../../.gitbook/assets/Screenshot 2026-12-28 at 15.25.52.png" alt=""><figcaption></figcaption></figure></div>
+<div align="left" data-with-frame="true"><figure><img src="../../.gitbook/assets/Screenshot 2026-12-28 at 15.25.52.png" alt="" width="563"><figcaption></figcaption></figure></div>
 {% endtab %}
 
 {% tab title="Automations" %}
@@ -52,11 +52,11 @@ Each test email counts toward your sending quota.
 * Fill in your variables.
 * Click **Send Email to Sandbox**.&#x20;
 
-<div align="left" data-with-frame="true"><figure><img src="../../.gitbook/assets/Screenshot 2026-12-28 at 15.38.54.png" alt=""><figcaption></figcaption></figure></div>
+<div align="left" data-with-frame="true"><figure><img src="../../.gitbook/assets/Screenshot 2026-12-28 at 15.38.54.png" alt="" width="563"><figcaption></figcaption></figure></div>
 
 The message opens in that sandbox, where you can click on **Test on Devices** and see how your email looks on 100+ different devices .
 
-<div align="left" data-with-frame="true"><figure><img src="../../.gitbook/assets/Screenshot 2026-12-28 at 15.39.04.png" alt=""><figcaption></figcaption></figure></div>
+<div align="left" data-with-frame="true"><figure><img src="../../.gitbook/assets/Screenshot 2026-12-28 at 15.39.04.png" alt="" width="563"><figcaption></figcaption></figure></div>
 
 {% hint style="info" %}
 Device Previews is a paid add-on in Sandbox. For more information, read our [dedicated article](../../email-sandbox/testing/device-previews.md).
