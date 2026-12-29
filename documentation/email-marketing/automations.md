@@ -190,6 +190,20 @@ Customize your email content and settings.
 
 Add your subject line, choose a template, and personalize with merge tags.
 {% endstep %}
+
+{% step %}
+Share a preview
+
+Once the step has a design, click **Share** to get a link to the email's preview. You'll find it in the step's Design block next to **Preview**, in the **Edit Design** header, and in the step preview.&#x20;
+
+<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-29 at 13.29.11 (1).png" alt="" width="563"><figcaption></figcaption></figure></div>
+
+In the **Share preview** dialog, click **Copy** and send the link to your teammates. In **Edit Design**, Mailtrap saves your changes first. Note that&#x20;
+
+* The link never expires and always shows the latest saved version of the email.
+* Only people signed in to Mailtrap with access to this account can open it.
+* Only users who can edit the automation see **Share**. In the step's Design block, Share is disabled until the automation is saved.
+{% endstep %}
 {% endstepper %}
 
 ### Adding delays and additional steps

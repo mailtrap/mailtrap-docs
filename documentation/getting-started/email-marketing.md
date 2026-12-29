@@ -28,8 +28,26 @@ You'll be taken to the Design step, where you can choose between Drag & Drop and
 Create your campaign design, click **Save**, and then **Continue**.
 
 {% hint style="info" %}
-Instead of continuing to the next step, you can click **Send Test** to send a test to one email address to check the design in your email client or click **Finish Later** to return to the campaign **Details**, where you can change any of the parameters you set in previous steps.
+Instead of continuing to the next step, you can click **Send Test** to send a test to one email address to check the design in your email client, click **Share** to get a preview link for your teammates, or click **Finish Later** to return to the campaign **Details**, where you can change any of the parameters you set in previous steps.
 {% endhint %}
+{% endstep %}
+
+{% step %}
+Share a preview of your campaign
+
+Click **Share** next to **Send Test**, or in the campaign preview.&#x20;
+
+<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-29 at 12.59.02.png" alt="" width="563"><figcaption></figcaption></figure></div>
+
+In the **Share preview** dialog, click **Copy** and send the link to your teammates.&#x20;
+
+<div align="left" data-with-frame="true"><figure><img src="../.gitbook/assets/Screenshot 2026-12-29 at 12.59.08.png" alt="" width="563"><figcaption></figcaption></figure></div>
+
+Mailtrap saves your design first, so the link shows what you see. Note that:
+
+* The link never expires and always shows the latest saved version of your email.
+* Only people signed in to Mailtrap with access to this account can open it.
+* Only users who can edit the campaign see **Share**.
 {% endstep %}
 
 {% step %}
