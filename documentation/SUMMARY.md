@@ -47,6 +47,7 @@
   * [Integration](general/email-templates/integration.md)
   * [Migrate templates](email-templates/migrate-templates.md)
   * [Handlebars guide](email-templates/handlebars.md)
+* [Device Previews](general/device-previews.md)
 * [EU Data Residency](general/eu-data-residency.md)
 * [FAQ](faq.md)
 
@@ -101,7 +102,6 @@
   * [Spam & Blacklist reports](email-sandbox/testing/spam-blacklist-reports.md)
   * [Bounce Emulator](email-sandbox/testing/bounce-rate.md)
   * [Load Testing](email-sandbox/testing/load-testing.md)
-  * [Device Previews](email-sandbox/testing/device-previews.md)
 * [Sandbox management](email-sandbox/management/README.md)
   * [Searching messages](email-sandbox/searching-messages.md)
   * [Automatic forwarding](email-sandbox/automatic-email-forwarding.md)

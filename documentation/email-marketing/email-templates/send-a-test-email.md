@@ -59,5 +59,5 @@ The message opens in that sandbox, where you can click on **Test on Devices** an
 <div align="left" data-with-frame="true"><figure><img src="../../.gitbook/assets/Screenshot 2026-12-28 at 15.39.04.png" alt=""><figcaption></figcaption></figure></div>
 
 {% hint style="info" %}
-Device Previews is a paid add-on in Sandbox. For more information, read our [dedicated article](../../email-sandbox/testing/device-previews.md).
+Device Previews is a paid add-on in Sandbox. For more information, read our [dedicated article](../../general/device-previews.md).
 {% endhint %}
